@@ -92,17 +92,17 @@ const TOKEN_EMPTY = 'tok-client-empty';
 const CLIENTS = {
   [TOKEN_A]: {
     contacts: [
-      { name: 'Ada Alvarez', phone: '5125550101', email: 'ada@a.example', company: 'Alvarez Co' },
-      { name: 'Amos Ash', phone: '5125550102', email: 'amos@a.example', company: 'Ash LLC' },
-      { name: 'Ava Austin', phone: '5125550103', email: 'ava@a.example', company: 'Austin Inc' },
+      { contact_id: 'contact_a1', name: 'Ada Alvarez', phone: '\u2022\u2022\u2022\u2022\u2022\u20220101', email: 'a\u2022\u2022\u2022@a.example', company: 'Alvarez Co', phone_key: '5125550101' },
+      { contact_id: 'contact_a2', name: 'Amos Ash', phone: '\u2022\u2022\u2022\u2022\u2022\u20220202', email: 'a\u2022\u2022\u2022@a.example', company: 'Ash LLC', phone_key: '5125550102' },
+      { contact_id: 'contact_a3', name: 'Ava Austin', phone: '\u2022\u2022\u2022\u2022\u2022\u20220203', email: 'a\u2022\u2022\u2022@a.example', company: 'Austin Inc', phone_key: '5125550103' },
     ],
     eventPrefix: 'alpha',
   },
   [TOKEN_B]: {
     contacts: [
-      { name: 'Zara Zane', phone: '5125550201', email: 'zara@b.example', company: 'Zane Group' },
-      { name: 'Zeke Zorn', phone: '5125550202', email: 'zeke@b.example', company: 'Zorn Co' },
-      { name: 'Zoe Zulu', phone: '5125550203', email: 'zoe@b.example', company: 'Zulu Ltd' },
+      { contact_id: 'contact_b1', name: 'Zara Zane', phone: '\u2022\u2022\u2022\u2022\u2022\u20220201', email: 'z\u2022\u2022\u2022@b.example', company: 'Zane Group', phone_key: '5125550201' },
+      { contact_id: 'contact_b2', name: 'Zeke Zorn', phone: '\u2022\u2022\u2022\u2022\u2022\u20220202', email: 'z\u2022\u2022\u2022@b.example', company: 'Zorn Co', phone_key: '5125550202' },
+      { contact_id: 'contact_b3', name: 'Zoe Zulu', phone: '\u2022\u2022\u2022\u2022\u2022\u20220203', email: 'z\u2022\u2022\u2022@b.example', company: 'Zulu Ltd', phone_key: '5125550203' },
     ],
     eventPrefix: 'bravo',
   },
@@ -178,7 +178,10 @@ function createMockApi() {
         const qstr = (params.get('search') || '').trim().toLowerCase();
         let rows = cfg.contacts;
         if (qstr) {
-          rows = rows.filter((c) => [c.name, c.phone, c.email, c.company]
+          // PII-1: masking is a response projection, so the server-side search
+          // still matches the RAW values. Mirror that here by filtering on the
+          // phone_key (the raw digits) instead of the masked display string.
+          rows = rows.filter((c) => [c.name, c.phone_key || c.phone, c.email, c.company]
             .some((f) => String(f || '').toLowerCase().includes(qstr)));
         }
         const page = Number(params.get('page') || 1);

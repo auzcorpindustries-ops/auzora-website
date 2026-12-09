@@ -1328,6 +1328,33 @@ input[type="checkbox"] { accent-color: var(--accent); }
 .support-timeline-meta { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted); margin-bottom: 5px; }
 @media (max-width: 900px) { .support-shell { grid-template-columns: 1fr; } }
 
+/* ── PII-4: masked contact fields + per-field reveal ───────────────────────
+   The value is whatever the API returned (already masked by PII-1); the
+   button is the only way to see more, and it is a real button so it is
+   keyboard reachable and announces its own state. */
+.pii-field { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; vertical-align: middle; }
+.pii-value { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.pii-reveal {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; flex: 0 0 20px; padding: 0;
+  background: none; border: 1px solid transparent; border-radius: 5px;
+  color: var(--muted); cursor: pointer; line-height: 1;
+  transition: color .12s ease, border-color .12s ease;
+}
+.pii-reveal:hover:not(:disabled) { color: var(--accent); border-color: var(--border); }
+.pii-reveal:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pii-reveal[aria-pressed="true"] { color: var(--accent); border-color: var(--border); }
+.pii-reveal:disabled { cursor: progress; opacity: .7; }
+.pii-reveal svg { display: block; width: 13px; height: 13px; }
+.pii-spinner {
+  display: inline-block; width: 11px; height: 11px; border-radius: 50%;
+  border: 1.5px solid var(--muted); border-top-color: transparent;
+  animation: pii-spin .7s linear infinite;
+}
+@keyframes pii-spin { to { transform: rotate(360deg); } }
+.pii-msg { font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+.pii-msg.is-error { color: var(--red); }
+
 </style>
 </head>
 <body>
@@ -5291,6 +5318,9 @@ function showPage(name) {
       return;
     }
   }
+  // PII-4: a view/tab change restores masked state for every field on the page
+  // we are leaving.
+  piiResetAll();
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
   document.getElementById('page-' + name).classList.add('active');
@@ -12336,6 +12366,168 @@ function updateLeadStats(grouped) {
   set('stat-leads-attention', needsAttention);
 }
 
+// ── PII-4: masked contact fields + per-field reveal (client portal) ─────────
+//
+// PII-1 (atlas-ai src/services/leadContactMask.js) masks phone/email on every
+// lead- and contact-facing read, so this browser NEVER receives the raw value.
+// PII-2 exposes the only way back to one: POST /portal/leads/:leadId/reveal and
+// POST /portal/contacts/:contactId/reveal, body {"field":"phone"|"email"},
+// answered with {"field","value"} under no-store headers.
+//
+// Everything below renders what the API sent and adds ONE independent
+// reveal/hide control per field. Three rules are load-bearing:
+//
+//   1. Nothing here derives a display value. `latest.phone` / `c.phone` ARE the
+//      masked strings; there is no cached raw value to fall back to, and this
+//      code never tries to rebuild one.
+//   2. A revealed value lives ONLY in the text node it was painted into. It is
+//      never assigned to a JS variable, never put on an object, never written
+//      to an attribute and never cached. `data-masked` holds the MASKED string
+//      (already on screen), which is all piiHide needs to restore it.
+//   3. Revealed state is transient BY CONSTRUCTION: it lives in the DOM, so any
+//      re-render drops it. piiResetAll() additionally forces every visible field
+//      back to masked on Esc, view change, modal close, collapse and refresh,
+//      and invalidates any reveal still in flight.
+const PII_EYE_SVG =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+  + '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+const PII_EYE_OFF_SVG =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+  + '<path d="M9.9 4.24A9.1 9.1 0 0 1 12 4c6.5 0 10 8 10 8a18.4 18.4 0 0 1-2.16 3.19M6.61 6.61A18.4 18.4 0 0 0 2 12s3.5 7 10 7a9.1 9.1 0 0 0 5.39-1.61"/>'
+  + '<path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="m2 2 20 20"/></svg>';
+const PII_SPINNER_HTML = '<span class="pii-spinner" aria-hidden="true"></span>';
+
+// Monotonic request id: a reveal that resolves after a reset or a re-render must
+// not paint over the masked value that reset just restored.
+let piiRevealSeq = 0;
+
+function piiHtml(str) {
+  return escapeHtml(str == null ? '' : String(str));
+}
+
+/**
+ * Render one masked contact field with its reveal/hide toggle.
+ *
+ * @param {'lead'|'contact'} kind  which reveal endpoint owns the id
+ * @param {string} id              lead_id / contact_id (an identifier, not PII)
+ * @param {'phone'|'email'} field
+ * @param {string} maskedValue     EXACTLY what the API returned — never re-derived
+ */
+function piiFieldHtml(kind, id, field, maskedValue) {
+  const masked = maskedValue == null ? '' : String(maskedValue);
+  const label = field === 'email' ? 'email' : 'phone';
+  // No id or no value → nothing to reveal, so no control. A plain masked string
+  // beats a button whose only possible outcome is a 404.
+  if (!masked || !id) return `<span class="pii-value">${piiHtml(masked)}</span>`;
+  return `<span class="pii-field" data-pii-kind="${piiHtml(kind)}" data-pii-id="${piiHtml(id)}" data-pii-field="${label}">`
+    + `<span class="pii-value" data-masked="${piiHtml(masked)}">${piiHtml(masked)}</span>`
+    + `<button type="button" class="pii-reveal" aria-label="Reveal ${label}" aria-pressed="false" title="Reveal ${label}">${PII_EYE_SVG}</button>`
+    + `<span class="pii-msg" role="status" aria-live="polite"></span>`
+    + `</span>`;
+}
+
+// Force one field back to masked. Safe on an already-masked field, and the
+// dropped data-pii-req is what cancels an in-flight reveal.
+function piiHide(wrap) {
+  const btn = wrap.querySelector('.pii-reveal');
+  const valueEl = wrap.querySelector('.pii-value');
+  const msgEl = wrap.querySelector('.pii-msg');
+  wrap.removeAttribute('data-pii-req');
+  if (valueEl) valueEl.textContent = valueEl.getAttribute('data-masked') || '';
+  if (btn) {
+    const label = wrap.getAttribute('data-pii-field') === 'email' ? 'email' : 'phone';
+    btn.disabled = false;
+    btn.innerHTML = PII_EYE_SVG;
+    btn.setAttribute('aria-pressed', 'false');
+    btn.setAttribute('aria-label', 'Reveal ' + label);
+    btn.title = 'Reveal ' + label;
+  }
+  if (msgEl) { msgEl.textContent = ''; msgEl.classList.remove('is-error'); }
+}
+
+// Every visible field back to masked.
+function piiResetAll() {
+  const wraps = document.querySelectorAll('.pii-field');
+  for (let i = 0; i < wraps.length; i++) piiHide(wraps[i]);
+}
+
+function piiFail(msgEl, status) {
+  if (!msgEl) return;
+  // Quiet, human wording. The response body is never shown: it is an error dump,
+  // and on a 404 it would confirm whether another tenant's id exists.
+  msgEl.textContent = status === 429 ? 'Too many reveals — wait a moment'
+    : status === 404 ? 'Not available'
+      : status === 403 ? 'Not permitted'
+        : 'Could not reveal';
+  msgEl.classList.add('is-error');
+}
+
+async function piiToggle(btn) {
+  const wrap = btn.closest('.pii-field');
+  if (!wrap) return;
+  const field = wrap.getAttribute('data-pii-field') === 'email' ? 'email' : 'phone';
+  const kind = wrap.getAttribute('data-pii-kind') === 'contact' ? 'contact' : 'lead';
+  const id = wrap.getAttribute('data-pii-id');
+  const valueEl = wrap.querySelector('.pii-value');
+  const msgEl = wrap.querySelector('.pii-msg');
+
+  if (btn.getAttribute('aria-pressed') === 'true') { piiHide(wrap); return; }
+  if (!id || !valueEl || btn.disabled) return;
+
+  const reqId = String(++piiRevealSeq);
+  wrap.setAttribute('data-pii-req', reqId);
+  btn.disabled = true;
+  btn.innerHTML = PII_SPINNER_HTML;
+  if (msgEl) { msgEl.textContent = ''; msgEl.classList.remove('is-error'); }
+
+  const path = kind === 'contact'
+    ? `/portal/contacts/${encodeURIComponent(id)}/reveal`
+    : `/portal/leads/${encodeURIComponent(id)}/reveal`;
+
+  try {
+    const res = await fetch(API + path, {
+      method: 'POST',
+      headers: { 'X-Portal-Token': portalToken, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ field }),
+      cache: 'no-store',
+    });
+    // Re-rendered, reset, or superseded while in flight → drop the answer.
+    if (!wrap.isConnected || wrap.getAttribute('data-pii-req') !== reqId) return;
+    if (!res.ok) { piiHide(wrap); piiFail(msgEl, res.status); return; }
+    // The revealed value goes STRAIGHT into the text node: one expression, no
+    // intermediate variable, no cache, no attribute. After this statement the
+    // only place it exists is the row the client asked to see it in.
+    valueEl.textContent = String((await res.json()).value || '');
+    if (!valueEl.textContent) { piiHide(wrap); piiFail(msgEl, 0); return; }
+    btn.disabled = false;
+    btn.innerHTML = PII_EYE_OFF_SVG;
+    btn.setAttribute('aria-pressed', 'true');
+    btn.setAttribute('aria-label', 'Hide ' + field);
+    btn.title = 'Hide ' + field;
+  } catch (e) {
+    if (!wrap.isConnected || wrap.getAttribute('data-pii-req') !== reqId) return;
+    piiHide(wrap);
+    piiFail(msgEl, 0);
+  }
+}
+
+// One delegated listener, in the CAPTURE phase: the eye button sits inside the
+// lead cell whose onclick opens the timeline, and stopping propagation before
+// the click reaches that ancestor is what keeps "reveal" from also opening the
+// modal.
+document.addEventListener('click', (e) => {
+  const btn = e.target && e.target.closest ? e.target.closest('.pii-reveal') : null;
+  if (!btn) return;
+  e.preventDefault();
+  e.stopPropagation();
+  piiToggle(btn);
+}, true);
+
+// Esc puts everything back to masked (PII-4 requirement 3).
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') piiResetAll();
+});
+
 // Format elapsed time since an ISO timestamp — human-readable "3 minutes ago"
 function formatTimeSinceLabel(isoTs) {
   if (!isoTs) return 'N/A';
@@ -12362,10 +12554,17 @@ function renderObLeads() {
     return;
   }
 
-  // Group leads by normalized phone number
+  // Group leads by the server's phone_key — the last 10 digits computed from the
+  // RAW number in PII-1. The `phone` we now receive is MASKED, so slicing digits
+  // out of it would group every lead sharing a last-4 into one person. A backend
+  // older than PII-1 sends no phone_key; there the legacy last-10-of-phone rule
+  // still applies so grouping never silently merges everyone.
+  const groupKey = (l) => l.phone_key
+    || (l.phone || '').replace(/\D/g, '').slice(-10)
+    || 'no-phone';
   const groups = {};
   for (const l of leads) {
-    const key = (l.phone || 'no-phone').replace(/\D/g, '').slice(-10) || 'no-phone';
+    const key = groupKey(l);
     if (!groups[key]) groups[key] = [];
     groups[key].push(l);
   }
@@ -12386,9 +12585,35 @@ function renderObLeads() {
 
   const rows = grouped.map((group, idx) => {
     const latest = group[0];
-    const phone = latest.phone || '—';
+    // PII-4: both values arrive MASKED from the API (PII-1). They are display
+    // strings — nothing here re-derives or unmasks them.
+    const phone = latest.phone || '';
     const email = latest.email || '';
     const name = latest.name || '';
+
+    // PII-4: the Lead cell renders each masked field with its own reveal
+    // control. With a name, the name is the title and both fields sit under it;
+    // without one, the first available field takes the title line (the old
+    // name || email || phone fallback) and the other goes underneath. Showing
+    // the phone even when a name exists is deliberate: a masked phone the client
+    // cannot see is a phone they cannot reveal.
+    const emailFieldHtml = email ? piiFieldHtml('lead', latest.lead_id, 'email', email) : '';
+    const phoneFieldHtml = phone ? piiFieldHtml('lead', latest.lead_id, 'phone', phone) : '';
+    const leadTitleStyle = 'font-weight:600;font-size:14px;cursor:pointer;color:var(--accent);';
+    const leadSub = (html, color) => `<div style="font-size:12px;margin-top:2px;color:${color};">${html}</div>`;
+    let leadPrimaryHtml;
+    let leadSecondaryHtml;
+    if (name) {
+      leadPrimaryHtml = `<div style="${leadTitleStyle}" onclick="showLeadTimeline('${latest.lead_id}')">${escapeHtml(name)}</div>`;
+      leadSecondaryHtml = (emailFieldHtml ? leadSub(emailFieldHtml, 'var(--accent2)') : '')
+        + (phoneFieldHtml ? leadSub(phoneFieldHtml, 'var(--muted)') : '');
+    } else {
+      const fields = [];
+      if (emailFieldHtml) fields.push(emailFieldHtml);
+      if (phoneFieldHtml) fields.push(phoneFieldHtml);
+      leadPrimaryHtml = `<div style="${leadTitleStyle}" onclick="showLeadTimeline('${latest.lead_id}')">${fields.length ? fields[0] : '—'}</div>`;
+      leadSecondaryHtml = fields.slice(1).map(f => leadSub(f, 'var(--muted)')).join('');
+    }
     // Opt-out is sticky per person — aggregate across the whole group so the row
     // badge agrees with the Opted Out tile (see isLeadOptedOut / updateLeadStats).
     const optedOut = group.some(isLeadOptedOut);
@@ -12497,8 +12722,8 @@ function renderObLeads() {
     <tr>
       <td style="color:var(--muted);">${idx + 1}</td>
       <td>
-        <div style="font-weight:600;font-size:14px;cursor:pointer;color:var(--accent);" onclick="showLeadTimeline('${latest.lead_id}')">${name || email || phone}</div>
-        ${name ? (email ? `<div style="color:var(--accent2);font-size:12px;margin-top:2px;">${email}</div>` : '') : (email && phone ? `<div style="color:var(--muted);font-size:12px;margin-top:2px;">${phone}</div>` : '')}
+        ${leadPrimaryHtml}
+        ${leadSecondaryHtml}
         <div style="color:var(--muted);font-size:11px;margin-top:2px;">Last: ${lastDate}</div>
       </td>
       <td>${latest.service ? `<span style="font-size:13px;color:var(--text);">${latest.service}</span>` : '<span style="color:var(--muted);">—</span>'}</td>
@@ -12575,6 +12800,11 @@ async function refreshCapturedLeads() {
   const statusEl = document.getElementById('ob-leads-refresh-status');
   if (!listEl) return;
   if (btn && btn.disabled) return; // a refresh is already in flight
+
+  // PII-4: a refresh always restores masked state — revealed fields go back to
+  // masked and any reveal still in flight is cancelled (piiResetAll drops the
+  // request id the answer is matched against).
+  piiResetAll();
 
   const prevPage = obLeadsPage;       // pagination survives the refresh
   const prevScrollY = window.scrollY; // and so does the client's place on the page
@@ -12679,12 +12909,14 @@ async function deleteLead(leadId) {
 // sharing this lead's normalized phone. Mirrors deleteLead's confirm-first +
 // error-toast contract; the confirm states the blast radius up front.
 async function deleteContact(leadId) {
-  // Blast radius from the same grouping the table uses (last-10-digit phone).
-  const norm = (p) => ((p || 'no-phone').replace(/\D/g, '').slice(-10) || 'no-phone');
+  // Blast radius from the same grouping the table uses — phone_key, the
+  // server-side last-10-digits key. `phone` is masked now (PII-4), so counting
+  // by digits sliced out of it would over-count across contacts.
+  const norm = (l) => (l && l.phone_key) || 'no-phone';
   const contacts = Array.isArray(obLeadsAll) ? obLeadsAll : [];
   const anchor = contacts.find(l => l.lead_id === leadId);
-  const key = anchor ? norm(anchor.phone) : null;
-  const count = anchor ? contacts.filter(l => norm(l.phone) === key).length : 1;
+  const key = anchor ? norm(anchor) : null;
+  const count = anchor ? contacts.filter(l => norm(l) === key).length : 1;
   if (!confirm(`Permanently delete this contact and all ${count} interaction${count === 1 ? '' : 's'}? This cannot be undone.`)) return;
   try {
     const res = await fetch(`${API}/portal/leads/contact/${leadId}`, {
@@ -13534,7 +13766,7 @@ async function viewCampaign(id) {
       const attempts = l.outbound_call_count ? ` (${l.outbound_call_count}×)` : '';
       return `
       <tr>
-        <td style="font-weight:600;">${l.phone || '—'}</td>
+        <td style="font-weight:600;">${l.phone ? piiFieldHtml('lead', l.lead_id, 'phone', l.phone) : '—'}</td>
         <td>${l.name || '—'}</td>
         <td><span style="color:${color};font-weight:600;font-size:12px;">${status}${attempts}</span></td>
         <td style="color:var(--muted);font-size:12px;">${l.next_attempt_at ? 'Retry: ' + new Date(l.next_attempt_at).toLocaleString() : '—'}</td>
@@ -13559,6 +13791,7 @@ async function viewCampaign(id) {
 
 function closeCmpModal() {
   document.getElementById('cmp-modal').style.display = 'none';
+  piiResetAll(); // PII-4: modal close restores masked state
 }
 
 async function startCampaign(id) {
@@ -13649,7 +13882,7 @@ async function loadSmsCampaigns() {
     </tr></thead><tbody>${campaigns.map(c => {
       const s = c.stats || {};
       return `<tr style="cursor:pointer;" onclick="viewSmsCampaign('${c.campaign_id}')">
-        <td><strong>${esc(c.name)}</strong></td>
+        <td><strong>${escapeHtml(c.name)}</strong></td>
         <td>${campaignStatusBadge(c.status)}</td>
         <td>${s.sent || 0}/${s.total || 0}</td>
         <td>${s.delivered || 0}</td>
@@ -13695,8 +13928,8 @@ async function viewSmsCampaign(id) {
     document.getElementById('sms-cmp-modal-leads').innerHTML = leads.length ? `<table class="lead-table"><thead><tr>
       <th>Phone</th><th>Name</th><th>SMS Status</th><th>Sent At</th>
     </tr></thead><tbody>${leads.map(l => `<tr>
-      <td>${esc(l.phone)}</td>
-      <td>${esc(l.name || '—')}</td>
+      <td>${l.phone ? piiFieldHtml('lead', l.lead_id, 'phone', l.phone) : '—'}</td>
+      <td>${escapeHtml(l.name || '—')}</td>
       <td>${campaignStatusBadge(l.sms_status || 'pending')}</td>
       <td style="font-size:11px;color:var(--muted);">${l.sms_sent_at ? new Date(l.sms_sent_at).toLocaleString() : '—'}</td>
     </tr>`).join('')}</tbody></table>` : '<p style="color:var(--muted);">No leads in this campaign.</p>';
@@ -13719,6 +13952,7 @@ async function viewSmsCampaign(id) {
 
 function closeSmsCmpModal() {
   document.getElementById('sms-cmp-modal').style.display = 'none';
+  piiResetAll(); // PII-4: modal close restores masked state
 }
 
 async function startSmsCampaign(id) {
@@ -13850,6 +14084,9 @@ applyTheme(localStorage.getItem('atlas_theme') || 'light');
 
 // ── CAMPAIGN TAB TOGGLE ──────────────────────────────────────────────────────
 function switchCampaignTab(tab) {
+  // PII-4: switching between the call and SMS panels restores masked state for
+  // whichever list is being hidden.
+  piiResetAll();
   document.getElementById('cmp-call-panel').style.display = tab === 'call' ? 'flex' : 'none';
   document.getElementById('cmp-sms-panel').style.display = tab === 'sms' ? 'flex' : 'none';
   document.querySelectorAll('.cmp-tab').forEach(t => {
@@ -15310,6 +15547,7 @@ async function loadContactsSearch() {
   const box = document.getElementById('contacts-results');
   const status = document.getElementById('contacts-search-status');
   if (!input || !box) return;
+  piiResetAll(); // PII-4: a new search restores masked state before it repaints
   const q = (input.value || '').trim();
 
   // Empty query → the intentional empty state: nothing listed.
@@ -15352,12 +15590,15 @@ async function loadContactsSearch() {
 
 // Shared row renderer — used by both search results and the contact book so
 // the styling is identical. Matches the portal's existing table look.
+// PII-4: phone/email are the MASKED values the API sent (PII-1); each gets its
+// own reveal control keyed on the contact id, so revealing one never touches
+// the other.
 function renderContactsTable(contacts) {
   const rows = contacts.map(c => `
     <tr>
       <td style="font-weight:600;font-size:14px;">${escapeHtml(c.name) || '<span style="color:var(--muted);">—</span>'}</td>
-      <td>${escapeHtml(c.phone) || '<span style="color:var(--muted);">—</span>'}</td>
-      <td>${escapeHtml(c.email) || '<span style="color:var(--muted);">—</span>'}</td>
+      <td>${c.phone ? piiFieldHtml('contact', c.contact_id, 'phone', c.phone) : '<span style="color:var(--muted);">—</span>'}</td>
+      <td>${c.email ? piiFieldHtml('contact', c.contact_id, 'email', c.email) : '<span style="color:var(--muted);">—</span>'}</td>
       <td>${escapeHtml(c.company) || '<span style="color:var(--muted);">—</span>'}</td>
     </tr>`).join('');
   return `<div class="table-wrap" style="background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;">
@@ -15375,6 +15616,7 @@ async function toggleContactsBook() {
   if (!book || !btn) return;
   if (contactsBookOpen) {
     contactsBookOpen = false;
+    piiResetAll(); // PII-4: collapsing the contact book restores masked state
     book.style.display = 'none';
     book.innerHTML = '';
     btn.textContent = 'View all';
@@ -15441,6 +15683,7 @@ function contactsBookNext() {
 function resetContactsModule() {
   contactsBookOpen = false;
   contactsBookPage = 1;
+  piiResetAll(); // PII-4: re-entering Analytics restores masked state
   const input = document.getElementById('contacts-search');
   const box = document.getElementById('contacts-results');
   const book = document.getElementById('contacts-book');
