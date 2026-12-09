@@ -7,7 +7,7 @@
 <title>Client Portal — Sonello</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -19,69 +19,69 @@
 :root {
   /* Sonello "Frequency" — light (default). Variable NAMES are unchanged from
      v2 so every existing rule/test that reads them keeps working. */
-  --bg: #F4F8F4; --surface: rgba(255,255,255,.62); --surface2: rgba(255,255,255,.45); --panel: rgba(255,255,255,.45);
-  --border: rgba(38,91,70,.12); --head: rgba(255,255,255,.35); --glass: rgba(255,255,255,.78);
-  --accent: #265B46; --accent2: #478C67;
-  --grad: linear-gradient(135deg,#0C1D1B 0%,#265B46 60%,#7CBC8B 100%);
-  --green: #478C67; --yellow: #8A5A12; --orange: #8A5A12; --red: #9C3B2F;
-  --blue: #2F5F8F; --purple: #265B46; --pink: #7CBC8B;
-  --text: #0C1D1B; --muted: #4A5E57; --faint: #5B6E67; --tint: rgba(38,91,70,.05);
+  --bg: #EEF8F3; --surface: rgba(255,255,255,.62); --surface2: rgba(255,255,255,.45); --panel: rgba(255,255,255,.45);
+  --border: rgba(20,107,85,.12); --head: rgba(255,255,255,.35); --glass: rgba(255,255,255,.78);
+  --accent: #146B55; --accent2: #3FB8A0;
+  --grad: linear-gradient(135deg,#071A1C 0%,#146B55 60%,#6EDC9F 100%);
+  --green: #3FB8A0; --yellow: #8A5A12; --orange: #8A5A12; --red: #9C3B2F;
+  --blue: #2F5F8F; --purple: #146B55; --pink: #6EDC9F;
+  --text: #071A1C; --muted: #3B5653; --faint: #566E6A; --tint: rgba(20,107,85,.05);
   /* Form-field tokens for the workflow-parameter (Customize) editor and any
      panel reading var(--field). Both themes define them, and color-scheme
      makes native <select>/<input> pickers follow the theme. */
-  --field: rgba(255,255,255,.7); --field-border: rgba(38,91,70,.22); --border-strong: rgba(16,24,38,0.18);
+  --field: rgba(255,255,255,.7); --field-border: rgba(20,107,85,.22); --border-strong: rgba(7,26,28,0.18);
   color-scheme: light;
   --dchart-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  --shadow: 0 14px 36px rgba(12,29,27,.08);
-  --btn-shadow: 0 10px 22px rgba(38,91,70,.20);
-  --font: 'Hanken Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --font-display: 'Outfit', 'Hanken Grotesk', system-ui, sans-serif;
+  --shadow: 0 14px 36px rgba(7,26,28,.08);
+  --btn-shadow: 0 10px 22px rgba(20,107,85,.20);
+  --font: 'Neue Haas Unica W1G', 'Neue Haas Unica', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Neue Haas Unica W1G', 'Neue Haas Unica', 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   /* Surfaces the redesign layer composes from. */
-  --page-bg: radial-gradient(900px 520px at 88% -8%, rgba(124,188,139,.38), transparent 62%), radial-gradient(760px 560px at -4% 104%, rgba(124,188,139,.30), transparent 62%), linear-gradient(160deg,#F4F8F4,#E4EFE7);
+  --page-bg: radial-gradient(900px 520px at 88% -8%, rgba(110,220,159,.38), transparent 62%), radial-gradient(760px 560px at -4% 104%, rgba(110,220,159,.30), transparent 62%), linear-gradient(160deg,#EEF8F3,#E2F3EA);
   --glass-card: linear-gradient(180deg, rgba(255,255,255,.86), rgba(255,255,255,.5));
   --glass-card-border: rgba(255,255,255,.95);
-  --glass-shadow: 0 0 0 1px rgba(38,91,70,.07), 0 14px 36px rgba(12,29,27,.08), inset 0 1px #fff;
+  --glass-shadow: 0 0 0 1px rgba(20,107,85,.07), 0 14px 36px rgba(7,26,28,.08), inset 0 1px #fff;
   --glass-blur: blur(16px);
   --surface-solid: #FFFFFF;
-  --btn-bg: #265B46; --btn-bg-hover: #1E4A39; --btn-text: #FFFFFF;
-  --ok-text: #265B46; --ok-bg: rgba(124,188,139,.18); --ok-border: rgba(38,91,70,.26);
+  --btn-bg: #146B55; --btn-bg-hover: #0E5A47; --btn-text: #FFFFFF;
+  --ok-text: #146B55; --ok-bg: rgba(110,220,159,.18); --ok-border: rgba(20,107,85,.26);
   --warn-text: #8A5A12; --warn-bg: #F6EBD3; --warn-border: rgba(138,90,18,.30);
   --bad-text: #9C3B2F; --bad-bg: #F6DDD8; --bad-border: rgba(156,59,47,.30);
-  --icon-green: #265B46; --icon-green-bg: rgba(38,91,70,.10);
+  --icon-green: #146B55; --icon-green-bg: rgba(20,107,85,.10);
   --icon-blue: #2F5F8F; --icon-blue-bg: rgba(70,120,190,.16);
-  --icon-grey: #4A5E57; --icon-grey-bg: rgba(38,91,70,.07);
+  --icon-grey: #3B5653; --icon-grey-bg: rgba(20,107,85,.07);
   --icon-amber: #8A5A12; --icon-amber-bg: rgba(138,90,18,.14);
-  --nav-active-bg: rgba(124,188,139,.30); --nav-active-text: #0C1D1B;
-  --focus: #265B46; --focus-ring: rgba(38,91,70,.18);
+  --nav-active-bg: rgba(110,220,159,.30); --nav-active-text: #071A1C;
+  --focus: #146B55; --focus-ring: rgba(20,107,85,.18);
 }
 :root.dark {
-  --bg: #0A1816; --surface: rgba(124,188,139,.08); --surface2: rgba(124,188,139,.06); --panel: rgba(124,188,139,.06);
-  --border: rgba(190,235,200,.14); --head: rgba(124,188,139,.06); --glass: rgba(10,24,22,.66);
-  --accent: #7CBC8B; --accent2: #478C67;
-  --grad: linear-gradient(135deg,#0C1D1B 0%,#265B46 60%,#7CBC8B 100%);
-  --green: #7CBC8B; --yellow: #E6C07A; --orange: #E6C07A; --red: #F0A598;
-  --blue: #9CC0F0; --purple: #7CBC8B; --pink: #478C67;
-  --text: #E3EFE6; --muted: #A9BDB2; --faint: #7F958A; --tint: rgba(124,188,139,.08);
-  --field: rgba(255,255,255,.05); --field-border: rgba(190,235,200,.26); --border-strong: rgba(255,255,255,0.18);
+  --bg: #071A1C; --surface: rgba(110,220,159,.08); --surface2: rgba(110,220,159,.06); --panel: rgba(110,220,159,.06);
+  --border: rgba(168,235,207,.14); --head: rgba(110,220,159,.06); --glass: rgba(7,26,28,.66);
+  --accent: #6EDC9F; --accent2: #3FB8A0;
+  --grad: linear-gradient(135deg,#071A1C 0%,#146B55 60%,#6EDC9F 100%);
+  --green: #6EDC9F; --yellow: #E6C07A; --orange: #E6C07A; --red: #F0A598;
+  --blue: #9CC0F0; --purple: #6EDC9F; --pink: #3FB8A0;
+  --text: #EEF8F3; --muted: #B4CCC4; --faint: #8CA8A0; --tint: rgba(110,220,159,.08);
+  --field: rgba(255,255,255,.05); --field-border: rgba(168,235,207,.26); --border-strong: rgba(255,255,255,0.18);
   color-scheme: dark;
   --shadow: 0 18px 40px rgba(0,0,0,.28);
   --btn-shadow: 0 12px 26px rgba(0,0,0,.30);
-  --page-bg: radial-gradient(900px 560px at 90% -10%, rgba(124,188,139,.30), transparent 62%), radial-gradient(800px 600px at 0% 105%, rgba(71,140,103,.34), transparent 62%), linear-gradient(150deg,#0C1D1B,#12332A 60%,#0F2B23);
-  --glass-card: linear-gradient(180deg, rgba(124,188,139,.17), rgba(124,188,139,.05));
-  --glass-card-border: rgba(190,235,200,.20);
-  --glass-shadow: 0 18px 40px rgba(0,0,0,.28), inset 0 1px rgba(190,235,200,.16);
-  --surface-solid: #0E2420;
-  --btn-bg: #7CBC8B; --btn-bg-hover: #93CFA1; --btn-text: #0C1D1B;
-  --ok-text: #7CBC8B; --ok-bg: rgba(124,188,139,.14); --ok-border: rgba(124,188,139,.34);
+  --page-bg: radial-gradient(900px 560px at 90% -10%, rgba(110,220,159,.30), transparent 62%), radial-gradient(800px 600px at 0% 105%, rgba(63,184,160,.34), transparent 62%), linear-gradient(150deg,#071A1C,#0E3B3A 60%,#0B2A2B);
+  --glass-card: linear-gradient(180deg, rgba(110,220,159,.17), rgba(110,220,159,.05));
+  --glass-card-border: rgba(168,235,207,.20);
+  --glass-shadow: 0 18px 40px rgba(0,0,0,.28), inset 0 1px rgba(168,235,207,.16);
+  --surface-solid: #0A2224;
+  --btn-bg: #6EDC9F; --btn-bg-hover: #8FE6B5; --btn-text: #071A1C;
+  --ok-text: #6EDC9F; --ok-bg: rgba(110,220,159,.14); --ok-border: rgba(110,220,159,.34);
   --warn-text: #E6C07A; --warn-bg: rgba(230,192,122,.14); --warn-border: rgba(230,192,122,.34);
   --bad-text: #F0A598; --bad-bg: rgba(240,165,152,.14); --bad-border: rgba(240,165,152,.34);
-  --icon-green: #7CBC8B; --icon-green-bg: rgba(124,188,139,.14);
+  --icon-green: #6EDC9F; --icon-green-bg: rgba(110,220,159,.14);
   --icon-blue: #9CC0F0; --icon-blue-bg: rgba(120,170,225,.16);
-  --icon-grey: #A9BDB2; --icon-grey-bg: rgba(169,189,178,.12);
+  --icon-grey: #B4CCC4; --icon-grey-bg: rgba(180,204,196,.12);
   --icon-amber: #E6C07A; --icon-amber-bg: rgba(230,192,122,.14);
-  --nav-active-bg: rgba(124,188,139,.18); --nav-active-text: #E3EFE6;
-  --focus: #7CBC8B; --focus-ring: rgba(124,188,139,.22);
+  --nav-active-bg: rgba(110,220,159,.18); --nav-active-text: #EEF8F3;
+  --focus: #6EDC9F; --focus-ring: rgba(110,220,159,.22);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -102,11 +102,11 @@ input[type=range] { width: 100%; accent-color: var(--purple); }
 .login-left {
   flex: 1.3; position: relative; overflow: hidden; height: 100vh;
   display: flex; flex-direction: column; align-items: flex-start;
-  background: linear-gradient(150deg,#0C1D1B,#12332A 60%,#0F2B23);
+  background: linear-gradient(150deg,#071A1C,#0E3B3A 60%,#0B2A2B);
 }
 .login-left::before {
   content: ''; position: absolute; inset: 0;
-  background: radial-gradient(620px 420px at 78% 12%, rgba(124,188,139,.55), transparent 65%), radial-gradient(520px 520px at 18% 92%, rgba(124,188,139,.32), transparent 62%);
+  background: radial-gradient(620px 420px at 78% 12%, rgba(110,220,159,.55), transparent 65%), radial-gradient(520px 520px at 18% 92%, rgba(110,220,159,.32), transparent 62%);
   mix-blend-mode: overlay;
 }
 .login-left-brand {
@@ -141,7 +141,7 @@ input[type=range] { width: 100%; accent-color: var(--purple); }
   text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
 }
 .login-right-inner input {
-  width: 100%; background: var(--field); border: 1px solid rgba(38,91,70,0.08);
+  width: 100%; background: var(--field); border: 1px solid rgba(20,107,85,0.08);
   border-radius: 10px; padding: 12px 14px; font-size: 14px; color: var(--text);
   outline: none; transition: border-color .2s;
 }
@@ -156,11 +156,11 @@ input[type=range] { width: 100%; accent-color: var(--purple); }
 .login-btn:disabled { opacity: .6; cursor: not-allowed; filter: none; }
 .login-error { color: var(--red); font-size: 12px; margin-top: 12px; text-align: center; }
 .login-divider { display: flex; align-items: center; gap: 10px; margin: 18px 0; }
-.login-divider > div { flex: 1; height: 1px; background: rgba(38,91,70,0.08); }
+.login-divider > div { flex: 1; height: 1px; background: rgba(20,107,85,0.08); }
 .login-divider > span { font-size: 11px; color: var(--faint); }
 .google-btn {
   width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
-  border: 1px solid rgba(38,91,70,0.12); background:var(--surface); border-radius: 10px;
+  border: 1px solid rgba(20,107,85,0.12); background:var(--surface); border-radius: 10px;
   padding: 12px; font-size: 14px; font-weight: 600; color: var(--text);
   cursor: pointer; text-decoration: none; transition: background .2s;
 }
@@ -205,8 +205,8 @@ input[type=range] { width: 100%; accent-color: var(--purple); }
 .topbar-biz { font-size: 12px; color: var(--muted); }
 .agent-status {
   display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600;
-  color: var(--ok-text); background: rgba(124,188,139,0.10);
-  border: 1px solid rgba(124,188,139,0.22); border-radius: 999px; padding: 6px 12px;
+  color: var(--ok-text); background: rgba(110,220,159,0.10);
+  border: 1px solid rgba(110,220,159,0.22); border-radius: 999px; padding: 6px 12px;
 }
 .pulse { width: 6px; height: 6px; background:var(--green); border-radius: 50%; animation: pulse 2s infinite; }
 @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(1.35); } }
@@ -217,14 +217,14 @@ input[type=range] { width: 100%; accent-color: var(--purple); }
   font-size: 12.5px; font-weight: 600; border-radius: 999px; padding: 5px 11px;
 }
 .agent-status-pill-live {
-  color: var(--ok-text); background: rgba(124,188,139,0.10); border: 1px solid rgba(124,188,139,0.22);
+  color: var(--ok-text); background: rgba(110,220,159,0.10); border: 1px solid rgba(110,220,159,0.22);
 }
 .agent-status-pill-setup {
   color: var(--muted); background: var(--surface2); border: 1px solid var(--border);
 }
 .agent-status-pill-setup .pulse { display: none; }
 .bell-btn {
-  width: 42px; height: 42px; border: 1px solid rgba(38,91,70,0.12);
+  width: 42px; height: 42px; border: 1px solid rgba(20,107,85,0.12);
   background: var(--surface); border-radius: 11px; color: var(--muted);
   display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
   transition: border-color .15s, color .15s;
@@ -265,13 +265,13 @@ input[type=range] { width: 100%; accent-color: var(--purple); }
 .sidebar-brand b { font-size: 25px; font-weight: 800; letter-spacing: -.7px; }
 .sidebar-search {
   display: flex; align-items: center; gap: 9px; margin-bottom: 16px;
-  background: var(--surface2); border: 1px solid rgba(38,91,70,0.10);
+  background: var(--surface2); border: 1px solid rgba(20,107,85,0.10);
   border-radius: 10px; padding: 9px 12px; font-size: 14px; color: var(--faint); cursor: text;
 }
 .sidebar-search svg { width: 16px; height: 16px; color: var(--faint); flex-shrink: 0; }
 .sidebar-search kbd {
   margin-left: auto; font-size: 11px; font-weight: 600; font-family: var(--font);
-  color: var(--muted); border: 1px solid rgba(38,91,70,0.12); border-radius: 5px; padding: 1px 5px;
+  color: var(--muted); border: 1px solid rgba(20,107,85,0.12); border-radius: 5px; padding: 1px 5px;
 }
 .nav-group {
   font-size: 10px; font-weight: 700; letter-spacing: .9px; text-transform: uppercase;
@@ -283,10 +283,10 @@ input[type=range] { width: 100%; accent-color: var(--purple); }
   cursor: pointer; border: none; transition: background .15s, color .15s;
   min-height: 40px; /* V3 §7 — 40px minimum hit target */
 }
-.nav-item:hover { color: var(--text); background: rgba(38,91,70,0.035); }
+.nav-item:hover { color: var(--text); background: rgba(20,107,85,0.035); }
 .nav-item.active {
-  color: var(--text); font-weight: 700; background: rgba(38,91,70,0.08);
-  box-shadow: inset 0 0 0 1px rgba(38,91,70,0.16);
+  color: var(--text); font-weight: 700; background: rgba(20,107,85,0.08);
+  box-shadow: inset 0 0 0 1px rgba(20,107,85,0.16);
 }
 .nav-item.active .nav-icon { color: var(--purple); }
 .nav-icon { display: flex; width: 19px; height: 19px; flex-shrink: 0; }
@@ -298,10 +298,10 @@ input[type=range] { width: 100%; accent-color: var(--purple); }
 .conv-bubble.agent { align-self:flex-end;background:var(--btn-bg);color:var(--btn-text);border-bottom-right-radius:4px; }
 .conv-sender-label { font-size:11px;color:var(--muted);margin-bottom:2px;padding:0 4px; }
 .conv-list-item { display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;cursor:pointer;transition:background 0.15s; }
-.conv-list-item:hover { background:rgba(38,91,70,0.05); }
+.conv-list-item:hover { background:rgba(20,107,85,0.05); }
 .conv-list-item.active-takeover { border-color:var(--yellow);background:rgba(138,90,18,0.05); }
 .nav-icon svg { width: 19px; height: 19px; }
-.nav-divider { height: 1px; background: rgba(38,91,70,0.08); margin: 12px 0; }
+.nav-divider { height: 1px; background: rgba(20,107,85,0.08); margin: 12px 0; }
 .sidebar-footer { margin-top: auto; padding-top: 20px; }
 .sidebar-user {
   display: flex; align-items: center; gap: 10px; padding: 9px 10px;
@@ -372,21 +372,21 @@ input[type=range] { width: 100%; accent-color: var(--purple); }
 .stat-icon {
   width: 34px; height: 34px; border-radius: 9px; margin-bottom: 14px;
   display: flex; align-items: center; justify-content: center;
-  background: rgba(38,91,70,.10); color: var(--accent);
+  background: rgba(20,107,85,.10); color: var(--accent);
 }
 .stat-icon svg { width: 17px; height: 17px; }
-.stat-icon.purple { background: rgba(38,91,70,.10); color: var(--purple); }
-.stat-icon.pink { background: rgba(124,188,139,.10); color: var(--pink); }
+.stat-icon.purple { background: rgba(20,107,85,.10); color: var(--purple); }
+.stat-icon.pink { background: rgba(110,220,159,.10); color: var(--pink); }
 .stat-label { font-size: 14.5px; color: var(--muted); text-transform: none; letter-spacing: 0; }
 .stat-value { font-size: 29px; font-weight: 800; letter-spacing: -.8px; margin: 7px 0 9px; }
 .stat-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
 
 /* ── Usage card (pricing ticket F) ── */
-.usage-card { margin-top: 18px; background: var(--card-bg, #fff); border: 1px solid var(--border, rgba(38,91,70,.08)); border-radius: 16px; padding: 20px 22px; }
+.usage-card { margin-top: 18px; background: var(--card-bg, #fff); border: 1px solid var(--border, rgba(20,107,85,.08)); border-radius: 16px; padding: 20px 22px; }
 .usage-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .usage-card-title { font-size: 15px; font-weight: 700; }
 .usage-card-sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
-.usage-plan-badge { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--purple, var(--accent)); background: rgba(38,91,70,.1); border: 1px solid rgba(38,91,70,.25); border-radius: 99px; padding: 3px 10px; margin-top: 6px; }
+.usage-plan-badge { display: inline-block; font-size: 11.5px; font-weight: 700; color: var(--purple, var(--accent)); background: rgba(20,107,85,.1); border: 1px solid rgba(20,107,85,.25); border-radius: 99px; padding: 3px 10px; margin-top: 6px; }
 .usage-card-period { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
 .usage-row { margin-bottom: 12px; }
 .usage-row:last-child { margin-bottom: 0; }
@@ -405,17 +405,17 @@ input[type=range] { width: 100%; accent-color: var(--purple); }
 .usage-overage-rate { font-size: 11.5px; color: var(--muted); }
 .usage-overage-firmcap { font-size: 11.5px; color: var(--accent); }
 .usage-overage-firmcap.is-hidden { display: none; }
-.usage-bar { height: 10px; border-radius: 99px; background: rgba(38,91,70,.07); overflow: hidden; }
+.usage-bar { height: 10px; border-radius: 99px; background: rgba(20,107,85,.07); overflow: hidden; }
 .usage-bar-fill { height: 100%; border-radius: 99px; background: var(--grad); transition: width 500ms ease; min-width: 0; }
 .usage-bar-fill.warn { background: linear-gradient(90deg, var(--yellow), var(--orange)); }
 .usage-bar-fill.over { background: linear-gradient(90deg, var(--red), var(--bad-text)); }
 .usage-card.over .usage-card-title::after { content: " · Over cap"; color: var(--red); font-weight: 700; }
 .usage-unlimited-line { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
-.usage-unlimited-badge { font-size: 11.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--ok-text); background: rgba(124,188,139,.1); border: 1px solid rgba(124,188,139,.3); border-radius: 99px; padding: 4px 12px; }
+.usage-unlimited-badge { font-size: 11.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--ok-text); background: rgba(110,220,159,.1); border: 1px solid rgba(110,220,159,.3); border-radius: 99px; padding: 4px 12px; }
 .usage-unlimited-text { font-size: 13.5px; color: var(--muted); }
 .usage-unlimited-stats { font-size: 13px; color: var(--muted); }
 /* ── SMS add-on block (PRICING-6) ── */
-.usage-sms-addon { border-top: 1px dashed var(--border, rgba(38,91,70,.12)); margin-top: 12px; padding-top: 12px; }
+.usage-sms-addon { border-top: 1px dashed var(--border, rgba(20,107,85,.12)); margin-top: 12px; padding-top: 12px; }
 .usage-sms-addon-label { font-size: 13.5px; font-weight: 600; margin-bottom: 6px; display: flex; justify-content: space-between; gap: 10px; align-items: center; }
 .usage-sms-addon-sub { font-size: 12.5px; color: var(--muted); margin: 0 0 10px; }
 .usage-sms-addon-state { font-size: 12.5px; color: var(--muted); margin-bottom: 8px; }
@@ -426,7 +426,7 @@ input[type=range] { width: 100%; accent-color: var(--purple); }
 .usage-sms-btn { display: inline-block; background: var(--grad); color: #fff; font-size: 12.5px; font-weight: 600; padding: 8px 16px; border-radius: 9px; text-decoration: none; white-space: nowrap; }
 .usage-sms-btn:hover { filter: brightness(1.07); }
 .usage-sms-btn.disabled { cursor: not-allowed; opacity: .6; }
-.usage-sms-coming { font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); background: rgba(38,91,70,.1); border: 1px solid rgba(38,91,70,.25); border-radius: 99px; padding: 4px 12px; white-space: nowrap; }
+.usage-sms-coming { font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); background: rgba(20,107,85,.1); border: 1px solid rgba(20,107,85,.25); border-radius: 99px; padding: 4px 12px; white-space: nowrap; }
 .usage-sms-err { font-size: 12.5px; color: var(--muted); margin: 4px 0 0; }
 @media (max-width: 640px) { .usage-card { padding: 16px; } }
 
@@ -439,7 +439,7 @@ input[type=range] { width: 100%; accent-color: var(--purple); }
    variants (var(--ok-text) 4.5:1 / var(--bad-text) 5.9:1) in light mode. Dark mode inverts
    the relationship — there the bright tokens are the readable ones — so
    :root.dark restores them below. */
-.stat-delta.up { color: var(--ok-text); background: rgba(124,188,139,.10); border: 1px solid rgba(124,188,139,.3); }
+.stat-delta.up { color: var(--ok-text); background: rgba(110,220,159,.10); border: 1px solid rgba(110,220,159,.3); }
 .stat-delta.down { color: var(--bad-text); background: rgba(156,59,47,.08); border: 1px solid rgba(156,59,47,.3); }
 .stat-delta.flat { color: var(--muted); background: var(--tint); border: 1px solid var(--border); }
 :root.dark .stat-delta.up { color: var(--ok-text); }
@@ -467,7 +467,7 @@ input[type=range] { width: 100%; accent-color: var(--purple); }
 .dash-mini-table td { font-size: 13px; padding: 9px 10px; border-bottom: 1px solid var(--border); }
 .dash-mini-table tr:last-child td { border-bottom: none; }
 .dash-agent-line { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--muted); flex-wrap: wrap; }
-.dash-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(124,188,139,.15); flex-shrink: 0; }
+.dash-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(110,220,159,.15); flex-shrink: 0; }
 .dash-agent-phone { font-weight: 700; color: var(--text); font-size: 14px; }
 .dash-chip { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); background: var(--tint); border: 1px solid var(--border); border-radius: 99px; padding: 3px 10px; white-space: nowrap; }
 .dash-chip b { color: var(--text); font-weight: 700; }
@@ -591,10 +591,10 @@ input[type=range] { width: 100%; accent-color: var(--purple); }
 .kpi-card { display: flex; flex-direction: column; border-radius: 14px; padding: 17px 18px 14px; }
 .kpi-card-top { display: flex; align-items: center; gap: 9px; }
 .kpi-card-top .stat-label { font-size: 13.5px; font-weight: 500; min-width: 0; }
-.kpi-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: rgba(38,91,70,.10); color: var(--accent); }
+.kpi-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: rgba(20,107,85,.10); color: var(--accent); }
 .kpi-icon svg { width: 15px; height: 15px; }
-.kpi-icon.violet { background: rgba(38,91,70,.10); color: var(--accent2); }
-.kpi-icon.pink { background: rgba(124,188,139,.10); color: var(--pink); }
+.kpi-icon.violet { background: rgba(20,107,85,.10); color: var(--accent2); }
+.kpi-icon.pink { background: rgba(110,220,159,.10); color: var(--pink); }
 .kpi-icon.orange { background: rgba(138,90,18,.12); color: var(--orange); }
 .kpi-card .stat-value { font-size: 31px; letter-spacing: -1px; line-height: 1.15; margin: 9px 0 0; }
 .kpi-card .stat-kpi-foot { margin-top: 6px; }
@@ -680,16 +680,16 @@ th {
 }
 th:first-child { padding-left: 22px; }
 th:last-child { padding-right: 22px; }
-td { padding: 14px 12px; font-size: 14px; border-bottom: 1px solid rgba(38,91,70,0.06); }
+td { padding: 14px 12px; font-size: 14px; border-bottom: 1px solid rgba(20,107,85,0.06); }
 td:first-child { padding-left: 22px; }
 td:last-child { padding-right: 22px; }
 tr:last-child td { border-bottom: none; }
-tr:hover td { background: rgba(38,91,70,0.02); }
+tr:hover td { background: rgba(20,107,85,0.02); }
 .badge-confirmed, .badge-pending, .badge-unconfirmed {
   display: inline-block; border-radius: 8px; padding: 5px 11px;
   font-size: 13px; font-weight: 600; white-space: nowrap; border: none;
 }
-.badge-confirmed { background: rgba(124,188,139,.12); color: var(--ok-text); }
+.badge-confirmed { background: rgba(110,220,159,.12); color: var(--ok-text); }
 .badge-pending { background: rgba(138,90,18,.13); color: var(--yellow); }
 .badge-unconfirmed { background: rgba(156,59,47,.09); color: var(--red); }
 
@@ -725,7 +725,7 @@ tr.row-unconfirmed:hover td { background: rgba(156,59,47,.07); }
 /* ── CAMPAIGN TABS ─────────────────────────────────────────────────────── */
 .cmp-tabs { display: flex; gap: 5px; background: var(--tint); border-radius: 11px; padding: 4px; }
 .cmp-tab { font-size: 14px; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; color: var(--muted); border: none; background: none; transition: all .15s; }
-.cmp-tab.active { font-weight: 700; color: var(--text); background:var(--surface); box-shadow: 0 1px 2px rgba(38,91,70,0.08); }
+.cmp-tab.active { font-weight: 700; color: var(--text); background:var(--surface); box-shadow: 0 1px 2px rgba(20,107,85,0.08); }
 
 /* ── FORMS ─────────────────────────────────────────────────────────────── */
 .settings-grid {
@@ -738,7 +738,7 @@ tr.row-unconfirmed:hover td { background: rgba(156,59,47,.07); }
   text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;
 }
 .form-group input, .form-group select, .form-group textarea {
-  width: 100%; background: var(--surface2); border: 1px solid rgba(38,91,70,0.14);
+  width: 100%; background: var(--surface2); border: 1px solid rgba(20,107,85,0.14);
   border-radius: 10px; padding: 11px 14px; color: var(--text); font-size: 14px;
   outline: none; transition: border-color .2s;
 }
@@ -754,7 +754,7 @@ tr.row-unconfirmed:hover td { background: rgba(156,59,47,.07); }
 .btn-primary:hover { filter: brightness(1.06); }
 .btn-primary:disabled { opacity: .6; cursor: not-allowed; filter: none; }
 .btn-secondary {
-  display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(38,91,70,0.12);
+  display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(20,107,85,0.12);
   background: var(--surface); border-radius: 11px; padding: 11px 16px; font-size: 14px;
   font-weight: 600; color: var(--text); cursor: pointer; white-space: nowrap;
   transition: border-color .15s, color .15s;
@@ -776,17 +776,17 @@ tr.row-unconfirmed:hover td { background: rgba(156,59,47,.07); }
    calls until custom voice is switched off. */
 .voice-grid.cv-dim { opacity: .45; pointer-events: none; filter: grayscale(.35); }
 .voice-column { display: flex; flex-direction: column; gap: 9px; min-width: 0; padding: 11px; border-radius: 12px; border: 1px solid transparent; }
-.voice-column.left { background: linear-gradient(180deg, rgba(38,91,70,.07), rgba(38,91,70,.02)); border-color: rgba(38,91,70,.14); }
-.voice-column.right { background: linear-gradient(180deg, rgba(38,91,70,.07), rgba(38,91,70,.02)); border-color: rgba(38,91,70,.14); }
+.voice-column.left { background: linear-gradient(180deg, rgba(20,107,85,.07), rgba(20,107,85,.02)); border-color: rgba(20,107,85,.14); }
+.voice-column.right { background: linear-gradient(180deg, rgba(20,107,85,.07), rgba(20,107,85,.02)); border-color: rgba(20,107,85,.14); }
 .voice-card {
   position: relative; overflow: hidden; background: var(--surface);
   border: 1.5px solid var(--border); border-radius: 11px;
   padding: 12px 11px 10px; cursor: pointer; transition: all .15s;
 }
 .voice-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--voice-accent, var(--accent)); }
-.voice-card.selected { border-color: var(--voice-accent, var(--accent)); box-shadow: 0 8px 20px rgba(12,29,27,.08); }
-.voice-card.selected.voice-tone-left { background: rgba(38,91,70,.07); }
-.voice-card.selected.voice-tone-right { background: rgba(38,91,70,.07); }
+.voice-card.selected { border-color: var(--voice-accent, var(--accent)); box-shadow: 0 8px 20px rgba(7,26,28,.08); }
+.voice-card.selected.voice-tone-left { background: rgba(20,107,85,.07); }
+.voice-card.selected.voice-tone-right { background: rgba(20,107,85,.07); }
 .voice-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
 .voice-name-wrap { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .voice-name { font-size: 12px; font-weight: 700; }
@@ -796,7 +796,7 @@ tr.row-unconfirmed:hover td { background: rgba(156,59,47,.07); }
   display: inline-flex; align-items: center; white-space: nowrap;
   padding: 2px 7px; border-radius: 999px; font-size: 9px; font-weight: 700;
   letter-spacing: .4px; text-transform: uppercase;
-  color: var(--purple); background: rgba(38,91,70,.10); border: 1px solid rgba(38,91,70,.24);
+  color: var(--purple); background: rgba(20,107,85,.10); border: 1px solid rgba(20,107,85,.24);
 }
 .voice-badge-locked {
   color: var(--yellow); background: rgba(138,90,18,.10); border: 1px solid rgba(138,90,18,.30);
@@ -804,7 +804,7 @@ tr.row-unconfirmed:hover td { background: rgba(156,59,47,.07); }
 /* PORTAL-VOICE: region flag next to the voice label (full region in tooltip) */
 .voice-region { font-size: 11px; line-height: 1; cursor: help; }
 .voice-badge-configured {
-  color: var(--green); background: rgba(124,188,139,.10); border: 1px solid rgba(124,188,139,.28);
+  color: var(--green); background: rgba(110,220,159,.10); border: 1px solid rgba(110,220,159,.28);
 }
 .voice-locked {
   opacity: 0.55; cursor: not-allowed;
@@ -837,13 +837,13 @@ tr.row-unconfirmed:hover td { background: rgba(156,59,47,.07); }
 }
 .tag-x { cursor: pointer; font-size: 13px; line-height: 1; }
 .s-tags-wrap {
-  background: var(--surface2); border: 1px solid rgba(38,91,70,0.14); border-radius: 10px;
+  background: var(--surface2); border: 1px solid rgba(20,107,85,0.14); border-radius: 10px;
   padding: 8px 10px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;
   cursor: text; min-height: 44px; transition: border-color .2s;
 }
 .s-tags-wrap:focus-within { border-color: var(--purple); }
 .s-tag-pill {
-  background: rgba(38,91,70,.10); border: 1px solid rgba(38,91,70,.22);
+  background: rgba(20,107,85,.10); border: 1px solid rgba(20,107,85,.22);
   border-radius: 999px; padding: 3px 9px; font-size: 12px; font-weight: 600;
   color: var(--purple); display: flex; align-items: center; gap: 5px;
 }
@@ -881,7 +881,7 @@ tr.row-unconfirmed:hover td { background: rgba(156,59,47,.07); }
 .native-cal-day.is-empty { background: transparent; border-color: transparent; cursor: default; }
 .native-cal-day.is-empty:hover { border-color: transparent; }
 .native-cal-day.is-today { border-color: var(--accent); }
-.native-cal-day.is-selected { background: rgba(38,91,70,0.10); border-color: var(--accent); }
+.native-cal-day.is-selected { background: rgba(20,107,85,0.10); border-color: var(--accent); }
 .native-cal-day.is-closed { opacity: 0.45; }
 .native-cal-day.is-blackout { background: rgba(156,59,47,0.08); border-color: rgba(156,59,47,0.3); opacity: 0.5; cursor: not-allowed; position: relative; }
 .native-cal-day.is-blackout:hover { border-color: rgba(156,59,47,0.5); }
@@ -890,10 +890,10 @@ tr.row-unconfirmed:hover td { background: rgba(156,59,47,.07); }
 .native-cal-daynum { font-size: 12px; font-weight: 700; color: var(--text); }
 .native-cal-chip {
   font-size: 10px; line-height: 1.3; padding: 2px 5px; border-radius: 4px;
-  background: rgba(38,91,70,0.15); color: var(--accent);
+  background: rgba(20,107,85,0.15); color: var(--accent);
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-.native-cal-chip.is-google { background: rgba(124,188,139,0.15); color: var(--green); }
+.native-cal-chip.is-google { background: rgba(110,220,159,0.15); color: var(--green); }
 .native-cal-chip.is-unconfirmed { background: rgba(156,59,47,0.12); color: var(--red); border: 1px solid rgba(156,59,47,0.25); }
 .native-cal-more { font-size: 10px; color: var(--muted); }
 .native-cal-key { display: flex; gap: 16px; flex-wrap: wrap; font-size: 11px; color: var(--muted); margin-top: 10px; }
@@ -907,7 +907,7 @@ tr.row-unconfirmed:hover td { background: rgba(156,59,47,.07); }
 .hours-times { display: flex; gap: 8px; align-items: center; min-width: 0; }
 .hours-times input[type="time"] {
   flex: 1 1 112px; min-width: 112px;
-  background: var(--surface2); border: 1px solid rgba(38,91,70,0.14); border-radius: 8px;
+  background: var(--surface2); border: 1px solid rgba(20,107,85,0.14); border-radius: 8px;
   padding: 7px 8px; color: var(--text); font-size: 13px; outline: none;
 }
 .hours-times input[type="time"]:focus { border-color: var(--purple); }
@@ -915,8 +915,8 @@ tr.row-unconfirmed:hover td { background: rgba(156,59,47,.07); }
 
 /* ── INFO CALLOUT ──────────────────────────────────────────────────────── */
 .info-callout {
-  display: flex; gap: 12px; border: 1px solid rgba(38,91,70,0.22);
-  background: rgba(38,91,70,0.05); border-radius: 12px; padding: 14px 16px;
+  display: flex; gap: 12px; border: 1px solid rgba(20,107,85,0.22);
+  background: rgba(20,107,85,0.05); border-radius: 12px; padding: 14px 16px;
 }
 .info-callout svg { width: 17px; height: 17px; color: var(--accent); flex-shrink: 0; margin-top: 1px; }
 .info-callout span { font-size: 14px; line-height: 1.6; color: var(--text); }
@@ -924,8 +924,8 @@ tr.row-unconfirmed:hover td { background: rgba(156,59,47,.07); }
 /* ── AUTOMATION ROW ────────────────────────────────────────────────────── */
 .wf-row { background: var(--surface); border: 1px solid var(--border); border-radius: 13px; padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
 .wf-num { width: 42px; height: 42px; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 14px; font-weight: 800; }
-.wf-num.call { background: rgba(38,91,70,0.10); color: var(--accent); }
-.wf-num.sms { background: rgba(124,188,139,0.10); color: var(--pink); }
+.wf-num.call { background: rgba(20,107,85,0.10); color: var(--accent); }
+.wf-num.sms { background: rgba(110,220,159,0.10); color: var(--pink); }
 .wf-info { flex: 1 1 300px; min-width: 0; }
 .wf-name { font-size: 15.5px; font-weight: 700; }
 .wf-desc { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.55; }
@@ -934,7 +934,7 @@ tr.row-unconfirmed:hover td { background: rgba(156,59,47,.07); }
 
 /* ── EMPTY STATE TILE ──────────────────────────────────────────────────── */
 .empty-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 120px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 13px; }
-.empty-tile-icon { width: 60px; height: 60px; border-radius: 16px; background: rgba(38,91,70,0.08); color: var(--purple); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+.empty-tile-icon { width: 60px; height: 60px; border-radius: 16px; background: rgba(20,107,85,0.08); color: var(--purple); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
 .empty-tile-icon svg { width: 28px; height: 28px; }
 .empty-tile h2 { font-size: 20px; font-weight: 700; letter-spacing: -.3px; }
 .empty-tile p { font-size: 14.5px; color: var(--muted); line-height: 1.6; margin-top: 8px; max-width: 420px; }
@@ -1234,12 +1234,12 @@ input[type="checkbox"] { accent-color: var(--accent); }
 .login-left { flex: 1.08; height: 100vh; }
 .login-left::before { mix-blend-mode: screen; }
 .login-left-brand { gap: 10px; }
-.login-left-brand .brand-mark { width: 30px; height: 34px; color: #E3EFE6; }
-.login-left-brand span { font-size: 24px; color: #E3EFE6; }
+.login-left-brand .brand-mark { width: 30px; height: 34px; color: #EEF8F3; }
+.login-left-brand span { font-size: 24px; color: #EEF8F3; }
 .login-left-hero h2 {
-  font-weight: 300; font-size: 38px; line-height: 1.14; color: #E3EFE6; letter-spacing: -.02em;
+  font-weight: 300; font-size: 38px; line-height: 1.14; color: #EEF8F3; letter-spacing: -.02em;
 }
-.login-left-hero p { font-size: 15px; color: rgba(227,239,230,.78); max-width: 380px; line-height: 1.6; }
+.login-left-hero p { font-size: 15px; color: rgba(238,248,243,.78); max-width: 380px; line-height: 1.6; }
 .login-right { background: transparent; padding: 40px; }
 .login-right-inner {
   max-width: 400px; background: var(--glass-card);
@@ -1267,7 +1267,7 @@ input[type="checkbox"] { accent-color: var(--accent); }
 
 /* ── Mobile: existing drawer, denser padding ───────────────────────────── */
 @media (max-width: 1180px) {
-  .sidebar { background: var(--surface-solid); box-shadow: 8px 0 32px rgba(12,29,27,.22); }
+  .sidebar { background: var(--surface-solid); box-shadow: 8px 0 32px rgba(7,26,28,.22); }
   .main-content { padding: 18px 20px 32px; }
 }
 @media (max-width: 760px) {
@@ -1293,7 +1293,7 @@ input[type="checkbox"] { accent-color: var(--accent); }
 .badge-closed, .badge-p4 { background: var(--tint); color: var(--muted); border: 1px solid var(--border); }
 .badge-p1 { background: var(--bad-bg); color: var(--bad-text); border: 1px solid var(--bad-border); }
 
-.modal-overlay { position: fixed; inset: 0; background: rgba(12,29,27,.42); backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; z-index: 200; padding: 24px; }
+.modal-overlay { position: fixed; inset: 0; background: rgba(7,26,28,.42); backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; z-index: 200; padding: 24px; }
 .modal { background: var(--surface-solid); border: 1px solid var(--border); box-shadow: var(--shadow); border-radius: 16px; width: 100%; max-width: 520px; max-height: 90vh; overflow-y: auto; }
 .modal-header { display: flex; align-items: center; gap: 10px; padding: 18px 22px; border-bottom: 1px solid var(--border); }
 .modal-header h2 { font-size: 16px; font-weight: 700; flex: 1; }
@@ -1329,6 +1329,128 @@ input[type="checkbox"] { accent-color: var(--accent); }
 @media (max-width: 900px) { .support-shell { grid-template-columns: 1fr; } }
 
 </style>
+<style id="signal-brand">
+/* ═══ Sonello "Signal" brand layer (Palette 02 + Frequency roles) ═══════════
+   Fundamental #071A1C · Undertone #0E3B3A · Carrier #146B55 (action, light)
+   Pulse #3FB8A0 (fills / charts) · Overtone #6EDC9F (action + glow, dark)
+   Harmonic #A8EBCF · Clearwave #EEF8F3
+   Type: Neue Haas Unica (Inter stands in until the app/web licence lands). */
+
+@font-face { font-family: 'Inter'; src: url(/assets/fonts/Inter-Light.woff2) format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url(/assets/fonts/Inter-Regular.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url(/assets/fonts/Inter-Medium.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url(/assets/fonts/Inter-SemiBold.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url(/assets/fonts/Inter-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --bg: #EEF8F3; --surface: rgba(255,255,255,.74); --surface2: rgba(255,255,255,.56); --panel: rgba(255,255,255,.52);
+  --border: rgba(20,107,85,.12); --head: rgba(255,255,255,.4); --glass: rgba(255,255,255,.84);
+  --accent: #146B55; --accent2: #3FB8A0;
+  --grad: linear-gradient(135deg,#071A1C 0%,#0E3B3A 28%,#146B55 55%,#3FB8A0 78%,#6EDC9F 100%);
+  --green: #146B55; --purple: #146B55; --pink: #3FB8A0;
+  --text: #071A1C; --muted: #3B5653; --faint: #566E6A; --tint: rgba(63,184,160,.08);
+  --field: #FFFFFF; --field-border: rgba(20,107,85,.22);
+  --page-bg:
+    radial-gradient(920px 540px at 90% -10%, rgba(110,220,159,.34), transparent 62%),
+    radial-gradient(760px 560px at -6% 106%, rgba(63,184,160,.22), transparent 62%),
+    linear-gradient(160deg,#EEF8F3,#E2F3EA);
+  --glass-card: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.62));
+  --glass-shadow: 0 0 0 1px rgba(20,107,85,.07), 0 14px 36px rgba(7,26,28,.07), inset 0 1px #fff;
+  --surface-solid: #FFFFFF;
+  --btn-bg: #146B55; --btn-bg-hover: #0E5A47; --btn-text: #EEF8F3;
+  --btn-shadow: 0 10px 22px rgba(20,107,85,.22);
+  --ok-text: #146B55; --ok-bg: rgba(63,184,160,.16); --ok-border: rgba(20,107,85,.26);
+  --icon-green: #146B55; --icon-green-bg: rgba(63,184,160,.16);
+  --nav-active-bg: rgba(63,184,160,.16); --nav-active-text: #071A1C;
+  --focus: #146B55; --focus-ring: rgba(63,184,160,.28);
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --dchart-mono: 'Neue Haas Unica W1G','Neue Haas Unica','Inter',system-ui,sans-serif;
+  --radius-card: 18px;
+}
+:root.dark {
+  --bg: #071A1C; --surface: rgba(14,59,58,.44); --surface2: rgba(14,59,58,.30); --panel: rgba(7,26,28,.55);
+  --border: rgba(168,235,207,.12); --head: rgba(14,59,58,.30); --glass: rgba(7,26,28,.74);
+  --accent: #6EDC9F; --accent2: #3FB8A0;
+  --green: #6EDC9F; --purple: #6EDC9F; --pink: #3FB8A0;
+  --text: #EEF8F3; --muted: #B4CCC4; --faint: #8CA8A0; --tint: rgba(110,220,159,.08);
+  --field: rgba(7,26,28,.55); --field-border: rgba(168,235,207,.20);
+  --page-bg:
+    radial-gradient(900px 560px at 92% -12%, rgba(110,220,159,.20), transparent 62%),
+    radial-gradient(820px 620px at -2% 106%, rgba(63,184,160,.22), transparent 62%),
+    linear-gradient(150deg,#071A1C,#0B2A2B 58%,#0E3B3A);
+  --glass-card: linear-gradient(180deg, rgba(14,59,58,.62), rgba(14,59,58,.30));
+  --glass-card-border: rgba(168,235,207,.14);
+  --glass-shadow: 0 18px 40px rgba(0,0,0,.32), inset 0 1px rgba(168,235,207,.12);
+  --surface-solid: #0A2224;
+  --btn-bg: #6EDC9F; --btn-bg-hover: #8FE6B5; --btn-text: #071A1C;
+  --btn-shadow: 0 12px 28px rgba(110,220,159,.20);
+  --ok-text: #6EDC9F; --ok-bg: rgba(110,220,159,.14); --ok-border: rgba(110,220,159,.32);
+  --icon-green: #6EDC9F; --icon-green-bg: rgba(110,220,159,.14);
+  --nav-active-bg: rgba(110,220,159,.14); --nav-active-text: #EEF8F3;
+  --focus: #6EDC9F; --focus-ring: rgba(110,220,159,.26);
+}
+
+/* Type: one family, tabular figures, lighter headings than the old 800s */
+body { font-feature-settings: 'tnum' 1; -webkit-font-smoothing: antialiased; }
+.page-header h1, .dash-page-head h1 { font-size: 30px; font-weight: 600; letter-spacing: -.03em; }
+.topbar h1, .topbar-left h1, .topbar-left .welcome-title { font-weight: 600; letter-spacing: -.02em; }
+.card-title { font-weight: 600; letter-spacing: -.01em; }
+.stat-value { font-weight: 400; letter-spacing: -.04em; font-feature-settings: 'tnum' 1; }
+.login-right-inner h1 { font-weight: 600; letter-spacing: -.025em; font-size: 26px; }
+.login-right-inner label { font-weight: 600; letter-spacing: .12em; font-family: var(--font); }
+
+/* Official wordmark (mask, so it takes the theme's text colour) */
+.brand-wordmark {
+  display: block; height: 34px; width: 140px; flex-shrink: 0;
+  background: currentColor; color: var(--text);
+  -webkit-mask: url(/assets/brand/sonello-wordmark.svg) left center / contain no-repeat;
+          mask: url(/assets/brand/sonello-wordmark.svg) left center / contain no-repeat;
+}
+.brand-wordmark.on-dark { color: #EEF8F3; }
+.sidebar-brand { padding: 2px 10px 24px; }
+
+/* Sidebar: Signal active state with a Carrier/Overtone indicator */
+.nav-item { font-weight: 500; }
+.nav-item:hover { background: var(--tint); }
+.nav-item.active {
+  background: var(--nav-active-bg); color: var(--nav-active-text); font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+.nav-item.active .nav-icon { color: var(--accent); }
+.sidebar-search { border-color: var(--border); border-radius: 12px; }
+.sidebar-search kbd { border-color: var(--border); }
+
+/* Surfaces: larger radius, glass recipe shared with the mobile app */
+.card, .stat-card, .kpi-card { border-radius: var(--radius-card); }
+.btn-call, .login-btn { border-radius: 12px; }
+.login-right-inner input { border-radius: 12px; border-color: var(--field-border); padding: 13px 14px; }
+.login-right-inner input:focus { box-shadow: 0 0 0 4px var(--focus-ring); }
+
+/* Dashboard: first KPI becomes the hero, on the fluted-glass texture */
+.stats-grid > .kpi-card:first-child {
+  position: relative; overflow: hidden; color: #EEF8F3;
+  background: #071A1C url(/assets/brand/texture-fluted.jpg) center / cover;
+  border-color: rgba(168,235,207,.18);
+}
+.stats-grid > .kpi-card:first-child::before {
+  content: ''; position: absolute; inset: 0; background: linear-gradient(160deg, rgba(7,26,28,.78), rgba(7,26,28,.30));
+  pointer-events: none;
+}
+.stats-grid > .kpi-card:first-child > * { position: relative; }
+.stats-grid > .kpi-card:first-child .stat-label,
+.stats-grid > .kpi-card:first-child .stat-sub { color: rgba(238,248,243,.78); }
+.stats-grid > .kpi-card:first-child .stat-value { color: #EEF8F3; }
+.stats-grid > .kpi-card:first-child .kpi-icon { background: rgba(238,248,243,.16); color: #EEF8F3; }
+.stats-grid > .kpi-card:first-child .stat-delta { background: rgba(238,248,243,.16); color: #EEF8F3; }
+
+/* Login: the brand kit's fluted glass + the brand line */
+.login-left { background: #071A1C url(/assets/brand/texture-fluted.jpg) center / cover; }
+.login-left::before { background: linear-gradient(180deg, rgba(7,26,28,.20) 0%, rgba(7,26,28,.10) 45%, rgba(7,26,28,.72) 100%); mix-blend-mode: normal; }
+.login-left-hero h2 { font-size: 46px; font-weight: 400; letter-spacing: -.035em; line-height: 1.05; color: #EEF8F3; }
+.login-left-hero h2 strong { font-weight: 700; }
+.login-left-hero p { font-size: 15px; color: rgba(238,248,243,.78); margin-top: 14px; max-width: 380px; }
+.login-left-brand .brand-wordmark { height: 34px; width: 140px; }
+</style>
 </head>
 <body>
 
@@ -1337,12 +1459,11 @@ input[type="checkbox"] { accent-color: var(--accent); }
   <!-- Left brand panel -->
   <div class="login-left">
     <div class="login-left-brand">
-      <svg class="brand-mark" viewBox="0 0 34 38" width="26" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><line x1="3" y1="15" x2="3" y2="23"/><line x1="10" y1="8" x2="10" y2="30"/><line x1="17" y1="2" x2="17" y2="36"/><line x1="24" y1="6" x2="24" y2="32"/><line x1="31" y1="13" x2="31" y2="25"/></svg>
-      <span>sonello</span>
+      <span class="brand-wordmark on-dark" role="img" aria-label="Sonello"></span>
     </div>
     <div class="login-left-hero">
       <div class="login-left-hero-inner">
-        <h2>Your AI phone agent, always on the clock</h2>
+        <h2>Tuned in to <strong>every caller.</strong></h2>
         <p>Track bookings, tune your agent's voice and scripts, and manage every integration from one dashboard.</p>
       </div>
     </div>
@@ -1384,8 +1505,7 @@ input[type="checkbox"] { accent-color: var(--accent); }
   <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
   <nav class="sidebar">
     <div class="sidebar-brand">
-      <svg class="brand-mark" viewBox="0 0 34 38" width="26" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" focusable="false"><line x1="3" y1="15" x2="3" y2="23"/><line x1="10" y1="8" x2="10" y2="30"/><line x1="17" y1="2" x2="17" y2="36"/><line x1="24" y1="6" x2="24" y2="32"/><line x1="31" y1="13" x2="31" y2="25"/></svg>
-      <b>sonello</b>
+      <span class="brand-wordmark" role="img" aria-label="Sonello"></span>
     </div>
     <div class="sidebar-search"><i data-lucide="search"></i> Search <kbd>⌘K</kbd></div>
     <div class="nav-item active" onclick="showPage('dashboard')" id="nav-dashboard"><span class="nav-icon"><i data-lucide="layout-dashboard"></i></span> Dashboard</div>
@@ -2152,7 +2272,7 @@ input[type="checkbox"] { accent-color: var(--accent); }
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
           <div style="display:flex;align-items:center;gap:10px;">
             <div class="card-title" style="margin:0;"><i data-lucide="calendar-days"></i> Calendar</div>
-            <span style="font-size:10px;font-weight:700;letter-spacing:0.5px;background:rgba(124,188,139,0.12);color:var(--green);border:1px solid rgba(124,188,139,0.3);border-radius:999px;padding:3px 8px;">DEFAULT</span>
+            <span style="font-size:10px;font-weight:700;letter-spacing:0.5px;background:rgba(110,220,159,0.12);color:var(--green);border:1px solid rgba(110,220,159,0.3);border-radius:999px;padding:3px 8px;">DEFAULT</span>
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
             <span id="native-cal-sync-status" style="font-size:12px;color:var(--muted);"></span>
@@ -2179,9 +2299,9 @@ input[type="checkbox"] { accent-color: var(--accent); }
 
         <!-- Calendar key -->
         <div class="native-cal-key">
-          <div class="native-cal-key-item"><div class="native-cal-key-dot" style="background:rgba(38,91,70,0.15);"></div> Confirmed</div>
+          <div class="native-cal-key-item"><div class="native-cal-key-dot" style="background:rgba(20,107,85,0.15);"></div> Confirmed</div>
           <div class="native-cal-key-item"><div class="native-cal-key-dot" style="background:rgba(156,59,47,0.12);border:1px solid rgba(156,59,47,0.25);"></div> Unconfirmed</div>
-          <div class="native-cal-key-item"><div class="native-cal-key-dot" style="background:rgba(124,188,139,0.15);"></div> Google</div>
+          <div class="native-cal-key-item"><div class="native-cal-key-dot" style="background:rgba(110,220,159,0.15);"></div> Google</div>
           <div class="native-cal-key-item"><div class="native-cal-key-dot" style="background:rgba(156,59,47,0.12);border:1px solid rgba(156,59,47,0.25);"></div> Blackout</div>
         </div>
 
@@ -2246,7 +2366,7 @@ input[type="checkbox"] { accent-color: var(--accent); }
           <div style="background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:14px;">
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
               <span style="font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);">Built-in defaults</span>
-              <span style="font-size:10px;font-weight:700;letter-spacing:.5px;background:rgba(124,188,139,0.12);color:var(--green);border:1px solid rgba(124,188,139,0.3);border-radius:999px;padding:2px 8px;">ALWAYS COLLECTED</span>
+              <span style="font-size:10px;font-weight:700;letter-spacing:.5px;background:rgba(110,220,159,0.12);color:var(--green);border:1px solid rgba(110,220,159,0.3);border-radius:999px;padding:2px 8px;">ALWAYS COLLECTED</span>
             </div>
             <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">Your AI agent already collects these automatically during every booking — no need to add them below.</div>
             <div style="display:grid;gap:6px;">
@@ -2396,7 +2516,7 @@ input[type="checkbox"] { accent-color: var(--accent); }
             <div style="font-size:13px;color:var(--muted);">Appointments sync directly to your Google Calendar</div>
           </div>
           <div id="gcal-badge" style="margin-left:auto;display:none;">
-            <span style="background:rgba(124,188,139,0.1);border:1px solid rgba(124,188,139,0.25);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--green);font-weight:600;">✓ Connected</span>
+            <span style="background:rgba(110,220,159,0.1);border:1px solid rgba(110,220,159,0.25);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--green);font-weight:600;">✓ Connected</span>
           </div>
         </div>
 
@@ -2441,14 +2561,14 @@ input[type="checkbox"] { accent-color: var(--accent); }
 
         <!-- Connected state -->
         <div id="gcal-connected" style="display:none;">
-          <div style="background:rgba(124,188,139,0.05);border:1px solid rgba(124,188,139,0.2);border-radius:10px;padding:16px;margin-bottom:16px;">
+          <div style="background:rgba(110,220,159,0.05);border:1px solid rgba(110,220,159,0.2);border-radius:10px;padding:16px;margin-bottom:16px;">
             <div style="font-size:13px;font-weight:600;color:var(--green);margin-bottom:4px;">✓ Google Calendar connected</div>
             <div style="font-size:12px;color:var(--muted);">Connected: <span id="gcal-id-display" style="color:var(--text);font-family:monospace;"></span></div>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button onclick="showGcalSetup()" style="background:none;border:1px solid var(--border);border-radius:8px;padding:9px 16px;color:var(--muted);font-size:13px;cursor:pointer;">Change Calendar</button>
             <button onclick="disconnectGoogleCalendar()" style="background:none;border:1px solid rgba(156,59,47,0.3);border-radius:8px;padding:9px 16px;color:var(--red);font-size:13px;cursor:pointer;">Disconnect</button>
-            <button onclick="sendCalendarTestEvent()" id="gcal-test-btn" style="background:none;border:1px solid rgba(124,188,139,0.4);border-radius:8px;padding:9px 16px;color:var(--green);font-size:13px;cursor:pointer;">🧪 Send Test Event</button>
+            <button onclick="sendCalendarTestEvent()" id="gcal-test-btn" style="background:none;border:1px solid rgba(110,220,159,0.4);border-radius:8px;padding:9px 16px;color:var(--green);font-size:13px;cursor:pointer;">🧪 Send Test Event</button>
             <button onclick="toggleCustomTestForm()" id="gcal-custom-test-toggle" style="background:none;border:1px solid var(--accent);border-radius:8px;padding:9px 16px;color:var(--accent);font-size:13px;cursor:pointer;">📝 Custom Test Event</button>
           </div>
 
@@ -2515,7 +2635,7 @@ input[type="checkbox"] { accent-color: var(--accent); }
             <div style="font-size:13px;color:var(--muted);">Sync appointments with your Square POS booking calendar</div>
           </div>
           <div id="square-badge" style="margin-left:auto;display:none;">
-            <span style="background:rgba(124,188,139,0.1);border:1px solid rgba(124,188,139,0.25);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--green);font-weight:600;">✓ Connected</span>
+            <span style="background:rgba(110,220,159,0.1);border:1px solid rgba(110,220,159,0.25);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--green);font-weight:600;">✓ Connected</span>
           </div>
         </div>
 
@@ -2531,7 +2651,7 @@ input[type="checkbox"] { accent-color: var(--accent); }
             </div>
           </div>
           <div style="display:flex;gap:10px;">
-            <button onclick="sendSquareTestEvent()" id="square-test-btn" style="background:none;border:1px solid rgba(124,188,139,0.4);border-radius:8px;padding:9px 16px;color:var(--green);font-size:13px;cursor:pointer;">🧪 Send Test Event</button>
+            <button onclick="sendSquareTestEvent()" id="square-test-btn" style="background:none;border:1px solid rgba(110,220,159,0.4);border-radius:8px;padding:9px 16px;color:var(--green);font-size:13px;cursor:pointer;">🧪 Send Test Event</button>
           </div>
         </div>
 
@@ -2561,7 +2681,7 @@ input[type="checkbox"] { accent-color: var(--accent); }
             <div style="font-size:13px;color:var(--muted);">Appointments sync directly to your Outlook calendar</div>
           </div>
           <div id="ocal-badge" style="margin-left:auto;display:none;">
-            <span style="background:rgba(124,188,139,0.1);border:1px solid rgba(124,188,139,0.25);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--green);font-weight:600;">✓ Connected</span>
+            <span style="background:rgba(110,220,159,0.1);border:1px solid rgba(110,220,159,0.25);border-radius:20px;padding:4px 12px;font-size:12px;color:var(--green);font-weight:600;">✓ Connected</span>
           </div>
         </div>
 
@@ -2606,14 +2726,14 @@ input[type="checkbox"] { accent-color: var(--accent); }
 
         <!-- Connected state -->
         <div id="ocal-connected" style="display:none;">
-          <div style="background:rgba(124,188,139,0.05);border:1px solid rgba(124,188,139,0.2);border-radius:10px;padding:16px;margin-bottom:16px;">
+          <div style="background:rgba(110,220,159,0.05);border:1px solid rgba(110,220,159,0.2);border-radius:10px;padding:16px;margin-bottom:16px;">
             <div style="font-size:13px;font-weight:600;color:var(--green);margin-bottom:4px;">✓ Outlook calendar connected</div>
             <div style="font-size:12px;color:var(--muted);">Calendar: <span id="ocal-id-display" style="color:var(--text);font-family:monospace;"></span></div>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button onclick="showOcalSetup()" style="background:none;border:1px solid var(--border);border-radius:8px;padding:9px 16px;color:var(--muted);font-size:13px;cursor:pointer;">Change Calendar</button>
             <button onclick="disconnectOutlookCalendar()" style="background:none;border:1px solid rgba(156,59,47,0.3);border-radius:8px;padding:9px 16px;color:var(--red);font-size:13px;cursor:pointer;">Disconnect</button>
-            <button onclick="sendOutlookTestEvent()" id="ocal-test-btn" style="background:none;border:1px solid rgba(124,188,139,0.4);border-radius:8px;padding:9px 16px;color:var(--green);font-size:13px;cursor:pointer;">🧪 Send Test Event</button>
+            <button onclick="sendOutlookTestEvent()" id="ocal-test-btn" style="background:none;border:1px solid rgba(110,220,159,0.4);border-radius:8px;padding:9px 16px;color:var(--green);font-size:13px;cursor:pointer;">🧪 Send Test Event</button>
           </div>
         </div>
 
@@ -2906,7 +3026,7 @@ input[type="checkbox"] { accent-color: var(--accent); }
       <!-- Tab pill group -->
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:20px;">
         <div style="display:flex;gap:5px;background:var(--tint);border-radius:11px;padding:4px;">
-          <span class="cmp-tab active" data-tab="call" onclick="switchCampaignTab('call')" style="font-size:14px;padding:8px 16px;border-radius:8px;cursor:pointer;font-weight:700;color:var(--text);background:var(--surface);box-shadow:0 1px 2px rgba(38,91,70,0.08);">Call campaigns</span>
+          <span class="cmp-tab active" data-tab="call" onclick="switchCampaignTab('call')" style="font-size:14px;padding:8px 16px;border-radius:8px;cursor:pointer;font-weight:700;color:var(--text);background:var(--surface);box-shadow:0 1px 2px rgba(20,107,85,0.08);">Call campaigns</span>
           <span class="cmp-tab" data-tab="sms" onclick="switchCampaignTab('sms')" style="font-size:14px;padding:8px 16px;border-radius:8px;cursor:pointer;font-weight:600;color:var(--muted);">SMS campaigns</span>
         </div>
       </div>
@@ -3078,7 +3198,7 @@ input[type="checkbox"] { accent-color: var(--accent); }
 
       <!-- Empty state (shown when no forms) -->
       <div id="forms-empty" style="display:none;text-align:center;padding:60px 20px;">
-        <div style="width:60px;height:60px;margin:0 auto 16px;background:rgba(38,91,70,0.10);border-radius:14px;display:flex;align-items:center;justify-content:center;">
+        <div style="width:60px;height:60px;margin:0 auto 16px;background:rgba(20,107,85,0.10);border-radius:14px;display:flex;align-items:center;justify-content:center;">
           <i data-lucide="file-input" style="width:26px;height:26px;color:var(--accent);"></i>
         </div>
         <div style="font-size:18px;font-weight:700;margin-bottom:6px;">No forms yet</div>
@@ -3094,7 +3214,7 @@ input[type="checkbox"] { accent-color: var(--accent); }
 
     <div class="page" id="page-automations">
       <!-- Info callout -->
-      <div style="display:flex;gap:12px;border:1px solid rgba(38,91,70,0.22);background:rgba(38,91,70,0.05);border-radius:12px;padding:14px 16px;margin-bottom:20px;">
+      <div style="display:flex;gap:12px;border:1px solid rgba(20,107,85,0.22);background:rgba(20,107,85,0.05);border-radius:12px;padding:14px 16px;margin-bottom:20px;">
         <i data-lucide="info" style="width:17px;height:17px;color:var(--accent);flex-shrink:0;margin-top:1px"></i>
         <span style="font-size:14px;line-height:1.6;color:var(--text);">Automated call-back and follow-up workflows. Request activation — an admin will review and enable.</span>
       </div>
@@ -3154,7 +3274,7 @@ input[type="checkbox"] { accent-color: var(--accent); }
       .pca-slider { position: relative; display: inline-block; width: 40px; height: 22px; border-radius: 999px; border: 1px solid var(--faint); background: var(--faint); transition: background .15s, border-color .15s; }
       .pca-knob { position: absolute; top: 2px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background:var(--surface); box-shadow: 0 1px 3px rgba(0,0,0,0.25); transition: left .15s; }
       .pca-card { transition: border-color .15s; }
-      .pca-card:hover { border-color: rgba(38,91,70,0.35); }
+      .pca-card:hover { border-color: rgba(20,107,85,0.35); }
       .pca-merge-chip:hover { border-color: var(--accent); color: var(--accent); }
     </style>
     <!-- 3. Post-Call Actions (PCA) -->
@@ -3671,7 +3791,7 @@ input[type="checkbox"] { accent-color: var(--accent); }
     </div>
 
     <!-- Earliest available slot banner -->
-    <div id="native-event-earliest" style="display:none;background:rgba(124,188,139,0.06);border:1px solid rgba(124,188,139,0.2);border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:13px;color:var(--ok-text);display:flex;align-items:center;gap:8px;">
+    <div id="native-event-earliest" style="display:none;background:rgba(110,220,159,0.06);border:1px solid rgba(110,220,159,0.2);border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:13px;color:var(--ok-text);display:flex;align-items:center;gap:8px;">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
       <span id="native-event-earliest-text"></span>
       <button onclick="useEarliestSlot()" style="background:none;border:1px solid var(--ok-text);border-radius:6px;padding:3px 10px;color:var(--ok-text);font-size:12px;cursor:pointer;margin-left:auto;">Use this slot</button>
@@ -5381,7 +5501,7 @@ async function loadForms() {
     grid.innerHTML = forms.map(f => {
       const isActive = f.status === 'active';
       const statusBadge = isActive
-        ? '<span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--ok-text);background:rgba(124,188,139,0.10);padding:3px 10px;border-radius:20px;">● Active</span>'
+        ? '<span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--ok-text);background:rgba(110,220,159,0.10);padding:3px 10px;border-radius:20px;">● Active</span>'
         : '<span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--yellow);background:rgba(138,90,18,0.10);padding:3px 10px;border-radius:20px;">● Paused</span>';
       const subCount = f.submission_count || 0;
       const viewCount = f.view_count || 0;
@@ -5467,7 +5587,7 @@ async function openAnalyticsModal(formId) {
     const submissionsRows = (submissionsData.submissions || []).map(s => {
       const date = s.created_at ? new Date(s.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
       const smsIcon = s.sms_sent ? '<span style="color:#16a34a;" title="SMS sent">SMS</span>' : '<span style="color:var(--muted);">—</span>';
-      const callIcon = s.call_triggered ? '<span style="color:#3B82F6;" title="Call triggered">Call</span>' : '<span style="color:var(--muted);">—</span>';
+      const callIcon = s.call_triggered ? '<span style="color:#146B55;" title="Call triggered">Call</span>' : '<span style="color:var(--muted);">—</span>';
       return `<tr style="border-bottom:1px solid var(--border);">
         <td style="padding:8px 10px;font-size:13px;color:var(--text);font-weight:500;">${escapeHtml(s.name)}</td>
         <td style="padding:8px 10px;font-size:13px;color:var(--muted);">***-***-${s.phone || '****'}</td>
@@ -5486,8 +5606,8 @@ async function openAnalyticsModal(formId) {
       <div style="background:var(--surface);border-radius:16px;max-width:680px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,0.3);margin:auto;">
         <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--border);">
           <div style="display:flex;align-items:center;gap:10px;">
-            <div style="width:36px;height:36px;background:rgba(59,130,246,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;">
-              <i data-lucide="bar-chart-3" style="width:18px;height:18px;color:#3B82F6;"></i>
+            <div style="width:36px;height:36px;background:rgba(20,107,85,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+              <i data-lucide="bar-chart-3" style="width:18px;height:18px;color:#146B55;"></i>
             </div>
             <div style="font-size:17px;font-weight:700;">Form Analytics</div>
           </div>
@@ -5538,7 +5658,7 @@ async function openAnalyticsModal(formId) {
               <div><div style="font-size:18px;font-weight:700;">${analytics.sms_sent}</div><div style="font-size:11px;color:var(--muted);">SMS Sent</div></div>
             </div>
             <div style="flex:1;background:var(--surface2);border-radius:10px;padding:12px;display:flex;align-items:center;gap:10px;">
-              <i data-lucide="phone" style="width:18px;height:18px;color:#3B82F6;"></i>
+              <i data-lucide="phone" style="width:18px;height:18px;color:#146B55;"></i>
               <div><div style="font-size:18px;font-weight:700;">${analytics.call_triggered}</div><div style="font-size:11px;color:var(--muted);">Calls Triggered</div></div>
             </div>
           </div>` : ''}
@@ -5624,8 +5744,8 @@ async function openEmbedModal(formId) {
         <!-- Header -->
         <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--border);">
           <div style="display:flex;align-items:center;gap:10px;">
-            <div style="width:36px;height:36px;background:rgba(124,58,237,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;">
-              <i data-lucide="code-2" style="width:18px;height:18px;color:#7C3AED;"></i>
+            <div style="width:36px;height:36px;background:rgba(20,107,85,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+              <i data-lucide="code-2" style="width:18px;height:18px;color:#146B55;"></i>
             </div>
             <div>
               <div style="font-size:16px;font-weight:700;">Embed Form</div>
@@ -5652,7 +5772,7 @@ async function openEmbedModal(formId) {
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
               <div style="display:flex;align-items:center;gap:6px;">
                 <span style="font-size:14px;font-weight:700;">JavaScript Embed</span>
-                <span style="font-size:11px;font-weight:600;color:#7C3AED;background:rgba(124,58,237,0.1);padding:2px 8px;border-radius:20px;">Recommended</span>
+                <span style="font-size:11px;font-weight:600;color:#146B55;background:rgba(20,107,85,0.1);padding:2px 8px;border-radius:20px;">Recommended</span>
               </div>
               <button onclick="copyEmbedCode('js')" style="display:inline-flex;align-items:center;gap:6px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-size:12px;font-weight:600;color:var(--text);cursor:pointer;">
                 <i data-lucide="copy" style="width:14px;height:14px;"></i> Copy
@@ -7591,7 +7711,7 @@ function renderFieldCards() {
         <i data-lucide="${ft.icon}" style="width:15px;height:15px;color:var(--accent);flex-shrink:0;"></i>
         <span style="flex:1;font-size:14px;font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(f.label || 'Untitled')}</span>
         ${f.required ? '<span style="font-size:10px;font-weight:700;color:#fff;background:var(--red);padding:2px 7px;border-radius:10px;flex-shrink:0;">Required</span>' : ''}
-        ${mapsToVal_read ? `<span style="font-size:10px;font-weight:700;color:var(--accent);background:rgba(38,91,70,0.1);padding:2px 7px;border-radius:10px;flex-shrink:0;">Maps: ${MAPS_TO_LABELS[mapsToVal_read] || mapsToVal_read}</span>` : ''}
+        ${mapsToVal_read ? `<span style="font-size:10px;font-weight:700;color:var(--accent);background:rgba(20,107,85,0.1);padding:2px 7px;border-radius:10px;flex-shrink:0;">Maps: ${MAPS_TO_LABELS[mapsToVal_read] || mapsToVal_read}</span>` : ''}
         <i data-lucide="chevron-down" class="fb-chevron" style="width:15px;height:15px;color:var(--muted);flex-shrink:0;"></i>
       </div>
       <!-- Config panel (hidden by default) -->
@@ -8807,13 +8927,13 @@ function renderNativeCalDayDetail(dateKey) {
     const isGoogle = ev.source === 'google';
     const isUnconfirmed = ev.status === 'unconfirmed';
     const badge = isGoogle
-      ? '<span style="font-size:10px;background:rgba(124,188,139,0.15);color:var(--green);border-radius:4px;padding:2px 6px;margin-left:6px;">Google</span>'
+      ? '<span style="font-size:10px;background:rgba(110,220,159,0.15);color:var(--green);border-radius:4px;padding:2px 6px;margin-left:6px;">Google</span>'
       : (ev.source === 'ai'
-          ? '<span style="font-size:10px;background:rgba(38,91,70,0.15);color:var(--accent);border-radius:4px;padding:2px 6px;margin-left:6px;">AI booked</span>'
+          ? '<span style="font-size:10px;background:rgba(20,107,85,0.15);color:var(--accent);border-radius:4px;padding:2px 6px;margin-left:6px;">AI booked</span>'
           : '');
     const statusBadge = isUnconfirmed
       ? '<span style="font-size:10px;background:rgba(156,59,47,0.12);color:var(--red);border:1px solid rgba(156,59,47,0.25);border-radius:4px;padding:2px 6px;margin-left:6px;">⚠ Unconfirmed</span>'
-      : (!isGoogle ? '<span style="font-size:10px;background:rgba(124,188,139,0.12);color:var(--ok-text);border-radius:4px;padding:2px 6px;margin-left:6px;">✓ Confirmed</span>' : '');
+      : (!isGoogle ? '<span style="font-size:10px;background:rgba(110,220,159,0.12);color:var(--ok-text);border-radius:4px;padding:2px 6px;margin-left:6px;">✓ Confirmed</span>' : '');
 
     // Google-sourced blocks are mirrors of external events — edit them in Google.
     const confirmBtn = isUnconfirmed
@@ -10571,9 +10691,9 @@ const PCA = {
   dragId: null,
   pendingType: null,
   TYPE_META: {
-    send_followup_sms:         { icon: 'message-square', tint: 'color:var(--pink);background:rgba(124,188,139,0.10);' },
-    send_scheduling_link:      { icon: 'calendar-days',  tint: 'color:var(--accent);background:rgba(38,91,70,0.10);' },
-    send_confirmation_message: { icon: 'message-circle', tint: 'color:var(--accent);background:rgba(38,91,70,0.10);' },
+    send_followup_sms:         { icon: 'message-square', tint: 'color:var(--pink);background:rgba(110,220,159,0.10);' },
+    send_scheduling_link:      { icon: 'calendar-days',  tint: 'color:var(--accent);background:rgba(20,107,85,0.10);' },
+    send_confirmation_message: { icon: 'message-circle', tint: 'color:var(--accent);background:rgba(20,107,85,0.10);' },
   },
   SEND_WHEN_LABELS: {
     every_call: 'Every call',
@@ -10583,7 +10703,7 @@ const PCA = {
   },
 
   typeMeta(type) {
-    return this.TYPE_META[type] || { icon: 'zap', tint: 'color:var(--muted);background:rgba(38,91,70,0.06);' };
+    return this.TYPE_META[type] || { icon: 'zap', tint: 'color:var(--muted);background:rgba(20,107,85,0.06);' };
   },
 
   _headers() {
@@ -10663,7 +10783,7 @@ const PCA = {
     this.actions = actions || [];
     if (!this.actions.length) {
       list.innerHTML = '<div style="background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:44px 20px;text-align:center;">' +
-        '<div style="width:52px;height:52px;border-radius:14px;background:rgba(38,91,70,0.08);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;"><i data-lucide="zap" style="width:24px;height:24px;color:var(--accent);"></i></div>' +
+        '<div style="width:52px;height:52px;border-radius:14px;background:rgba(20,107,85,0.08);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;"><i data-lucide="zap" style="width:24px;height:24px;color:var(--accent);"></i></div>' +
         '<div style="font-size:16px;font-weight:700;">No post-call actions yet</div>' +
         '<div style="font-size:13.5px;color:var(--muted);margin-top:6px;">Add one and your AI agent will text callers automatically after each call.</div>' +
         '</div>';
@@ -10685,10 +10805,10 @@ const PCA = {
     const when = lr.at ? new Date(lr.at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
     const s = String(lr.status || '').toLowerCase();
     const pill = {
-      sent:    'color:var(--ok-text);background:rgba(124,188,139,0.12)',
-      skipped: 'color:var(--muted);background:rgba(38,91,70,0.06)',
+      sent:    'color:var(--ok-text);background:rgba(110,220,159,0.12)',
+      skipped: 'color:var(--muted);background:rgba(20,107,85,0.06)',
       failed:  'color:var(--red);background:rgba(156,59,47,0.10)',
-    }[s] || 'color:var(--muted);background:rgba(38,91,70,0.06)';
+    }[s] || 'color:var(--muted);background:rgba(20,107,85,0.06)';
     return '<span style="font-size:12.5px;color:var(--muted);">Last run ' + escapeHtml(when) + ' &middot;</span> ' +
       '<span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;border-radius:999px;padding:3px 9px;' + pill + '">' +
       escapeHtml(s || 'unknown') + '</span>';
@@ -10715,7 +10835,7 @@ const PCA = {
       '<div style="flex:1;min-width:0;">' +
         '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
           '<span style="font-size:15px;font-weight:700;">' + escapeHtml(label) + '</span>' +
-          '<span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;border-radius:999px;padding:3px 9px;color:var(--muted);background:rgba(38,91,70,0.06);">' + escapeHtml(sw) + '</span>' +
+          '<span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;border-radius:999px;padding:3px 9px;color:var(--muted);background:rgba(20,107,85,0.06);">' + escapeHtml(sw) + '</span>' +
           (on ? '' : '<span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px;border-radius:999px;padding:3px 9px;color:var(--yellow);background:rgba(138,90,18,0.13);">Paused</span>') +
         '</div>' +
         '<div style="font-size:12.5px;color:var(--muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:520px;">' + escapeHtml(prev || 'No template set') + '</div>' +
@@ -10897,7 +11017,7 @@ const PCA = {
       '<div style="background:var(--surface);border-radius:16px;max-width:560px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,0.3);margin:auto;">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--border);">' +
           '<div style="display:flex;align-items:center;gap:10px;">' +
-            '<div style="width:36px;height:36px;background:rgba(38,91,70,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;"><i data-lucide="zap" style="width:18px;height:18px;color:var(--accent);"></i></div>' +
+            '<div style="width:36px;height:36px;background:rgba(20,107,85,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;"><i data-lucide="zap" style="width:18px;height:18px;color:var(--accent);"></i></div>' +
             '<div style="font-size:17px;font-weight:700;">Add an action</div>' +
           '</div>' +
           '<button onclick="document.getElementById(\'pca-picker-overlay\').remove()" style="background:none;border:none;color:var(--muted);cursor:pointer;padding:4px;"><i data-lucide="x" style="width:20px;height:20px;"></i></button>' +
@@ -12768,7 +12888,7 @@ function openLeadCallModal(leadId, btn) {
     <div role="dialog" aria-modal="true" aria-labelledby="lead-call-modal-title" style="background:var(--surface);border-radius:16px;max-width:460px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,0.3);overflow:hidden;">
       <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--border);">
         <div style="display:flex;align-items:center;gap:10px;">
-          <div style="width:36px;height:36px;background:rgba(124,188,139,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+          <div style="width:36px;height:36px;background:rgba(110,220,159,0.1);border-radius:10px;display:flex;align-items:center;justify-content:center;">
             <i data-lucide="phone" style="width:18px;height:18px;color:var(--green);"></i>
           </div>
           <div>
@@ -13126,7 +13246,7 @@ function renderLeadImportPreview() {
 
   tbody.innerHTML = [...valid.map(v => ({...v, valid: true})), ...invalid.map(v => ({...v, valid: false}))].map(item => {
     const statusBadge = item.valid
-      ? '<span style="font-size:10px;font-weight:700;color:var(--green);background:rgba(124,188,139,0.1);padding:2px 8px;border-radius:999px;">VALID</span>'
+      ? '<span style="font-size:10px;font-weight:700;color:var(--green);background:rgba(110,220,159,0.1);padding:2px 8px;border-radius:999px;">VALID</span>'
       : '<span style="font-size:10px;font-weight:700;color:var(--red);background:rgba(156,59,47,0.1);padding:2px 8px;border-radius:999px;">SKIP</span>';
     return `
       <tr style="border-bottom:1px solid var(--border);">
@@ -13449,14 +13569,14 @@ async function createCampaign() {
 }
 
 const CMP_STATUS_COLORS = {
-  draft: '#94a3b8', active: 'var(--green)', paused: 'var(--yellow)', completed: '#6366f1'
+  draft: '#8CA8A0', active: 'var(--green)', paused: 'var(--yellow)', completed: '#6366f1'
 };
 const CMP_LEAD_STATUS_COLORS = {
-  pending: '#94a3b8', called: 'var(--accent)', reached: 'var(--green)', 'no-answer': 'var(--yellow)',
+  pending: '#8CA8A0', called: 'var(--accent)', reached: 'var(--green)', 'no-answer': 'var(--yellow)',
   // 'deferred' = call queued outside the calling window (OUTBOUND-DEFER). A
   // non-error, waiting state — yellow, same family as 'no-answer'.
   deferred: 'var(--yellow)',
-  voicemail: 'var(--accent)', 'opted-out': 'var(--red)', 'max-attempts': '#6b7280', failed: 'var(--red)'
+  voicemail: 'var(--accent)', 'opted-out': 'var(--red)', 'max-attempts': '#566E6A', failed: 'var(--red)'
 };
 
 async function loadCampaigns() {
@@ -13473,7 +13593,7 @@ async function loadCampaigns() {
     }
     const rows = campaigns.map(c => {
       const s = c.stats || {};
-      const color = CMP_STATUS_COLORS[c.status] || '#94a3b8';
+      const color = CMP_STATUS_COLORS[c.status] || '#8CA8A0';
       const reached = s.reached || 0;
       const total = s.total || 0;
       const pct = total ? Math.round(reached / total * 100) : 0;
@@ -13507,7 +13627,7 @@ async function viewCampaign(id) {
     if (!res.ok) throw new Error(data.error || 'Failed');
     const c = data.campaign;
     document.getElementById('cmp-modal-title').textContent = c.name;
-    const color = CMP_STATUS_COLORS[c.status] || '#94a3b8';
+    const color = CMP_STATUS_COLORS[c.status] || '#8CA8A0';
     document.getElementById('cmp-modal-status').innerHTML = `<span style="background:${color}22;color:${color};padding:2px 8px;border-radius:6px;font-weight:700;text-transform:uppercase;">${c.status}</span>`;
     if (c.script_context) {
       document.getElementById('cmp-modal-status').innerHTML += `<span style="margin-left:8px;color:var(--muted);">Script: ${c.script_context}</span>`;
@@ -13515,7 +13635,7 @@ async function viewCampaign(id) {
     // Stats badges
     const s = c.stats || {};
     const stats = [
-      { label: 'Total', val: s.total || 0, color: '#94a3b8' },
+      { label: 'Total', val: s.total || 0, color: '#8CA8A0' },
       { label: 'Reached', val: s.reached || 0, color: 'var(--green)' },
       { label: 'No Answer', val: s['no-answer'] || 0, color: 'var(--yellow)' },
       { label: 'Deferred', val: s.deferred || 0, color: 'var(--yellow)' },
@@ -13530,7 +13650,7 @@ async function viewCampaign(id) {
     const leads = c.leads || [];
     const leadRows = leads.map(l => {
       const status = l.outbound_status || 'pending';
-      const color = CMP_LEAD_STATUS_COLORS[status] || '#94a3b8';
+      const color = CMP_LEAD_STATUS_COLORS[status] || '#8CA8A0';
       const attempts = l.outbound_call_count ? ` (${l.outbound_call_count}×)` : '';
       return `
       <tr>
@@ -13792,14 +13912,14 @@ async function loadCampaignActivity() {
       success: 'var(--green)', failed: 'var(--red)', pending: 'var(--yellow)', info: 'var(--accent)',
     };
     const statusBg = {
-      success: 'rgba(124,188,139,0.10)', failed: 'rgba(156,59,47,0.10)',
-      pending: 'rgba(138,90,18,0.10)', info: 'rgba(38,91,70,0.10)',
+      success: 'rgba(110,220,159,0.10)', failed: 'rgba(156,59,47,0.10)',
+      pending: 'rgba(138,90,18,0.10)', info: 'rgba(20,107,85,0.10)',
     };
 
     feed.innerHTML = logs.map(log => {
       const time = new Date(log.timestamp).toLocaleString();
       const color = statusColors[log.status] || 'var(--faint)';
-      const bg = statusBg[log.status] || 'rgba(91,110,103,0.08)';
+      const bg = statusBg[log.status] || 'rgba(86,110,106,0.08)';
       const evLabel = (log.event_type || '').replace(/_/g, ' ');
       const wfLabel = (log.workflow_id || '').replace(/_/g, ' ');
       const d = log.details || {};
@@ -13857,7 +13977,7 @@ function switchCampaignTab(tab) {
       t.style.fontWeight = '700';
       t.style.color = 'var(--text)';
       t.style.background = '#fff';
-      t.style.boxShadow = '0 1px 2px rgba(38,91,70,0.08)';
+      t.style.boxShadow = '0 1px 2px rgba(20,107,85,0.08)';
     } else {
       t.style.fontWeight = '600';
       t.style.color = 'var(--muted)';
@@ -13937,7 +14057,7 @@ function workflowCardHtml(opts) {
           <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;">
             <div style="flex:1;">
               <div style="font-weight:600;font-size:14px;">${escapeHtmlAttr(name)}
-                <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px;background:rgba(74,94,87,.14);color:#64748b;margin-left:6px;vertical-align:middle;">${escapeHtmlAttr(unavailableReason || 'Not yet available')}</span>
+                <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px;background:rgba(59,86,83,.14);color:#566E6A;margin-left:6px;vertical-align:middle;">${escapeHtmlAttr(unavailableReason || 'Not yet available')}</span>
               </div>
               ${summary ? `<div style="font-size:13px;color:var(--text);opacity:0.7;line-height:1.5;margin-top:4px;">${escapeHtmlAttr(summary)}</div>` : ''}
               <div style="color:var(--muted);font-size:12px;margin-top:4px;">${descHtml}</div>
@@ -13958,13 +14078,13 @@ function workflowCardHtml(opts) {
           <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;">
             <div style="flex:1;">
               <div style="font-weight:600;font-size:14px;">${escapeHtmlAttr(name)}
-                <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px;background:rgba(38,91,70,.12);color:var(--accent);margin-left:6px;vertical-align:middle;">Upgrade required</span>
+                <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px;background:rgba(20,107,85,.12);color:var(--accent);margin-left:6px;vertical-align:middle;">Upgrade required</span>
               </div>
               ${summary ? `<div style="font-size:13px;color:var(--text);opacity:0.75;line-height:1.5;margin-top:4px;">${escapeHtmlAttr(summary)}</div>` : ''}
               <div style="color:var(--muted);font-size:12px;margin-top:4px;">${descHtml}</div>
             </div>
             <div style="display:flex;align-items:center;gap:12px;">
-              <span style="font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;background:rgba(38,91,70,.12);color:var(--accent);">Locked</span>
+              <span style="font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;background:rgba(20,107,85,.12);color:var(--accent);">Locked</span>
               <button disabled style="padding:6px 14px;border-radius:8px;font-size:12px;font-weight:600;background:var(--border);color:var(--muted);cursor:not-allowed;">Upgrade required</button>
             </div>
           </div>
@@ -14070,7 +14190,7 @@ async function loadWorkflows(page) {
       const meta = WORKFLOW_META[w.templateId] || {};
       const gate = WorkflowGrid.requiredEntitlement(w, WORKFLOW_TEMPLATE_ENTITLEMENTS);
       const hasEntitlement = !gate || (portalEntitlements && portalEntitlements[gate.feature]);
-      const legacyBadge = `<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px;background:rgba(74,94,87,.14);color:#64748b;margin-left:6px;vertical-align:middle;" title="Legacy preset — replaced by the new trigger-based automations above. Fully functional; migration comes later.">Legacy</span>`;
+      const legacyBadge = `<span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:6px;background:rgba(59,86,83,.14);color:#566E6A;margin-left:6px;vertical-align:middle;" title="Legacy preset — replaced by the new trigger-based automations above. Fully functional; migration comes later.">Legacy</span>`;
       const descHtml = `<div>${escapeHtmlAttr(meta.desc || '')}</div>`;
       return workflowCardHtml({
         domId: w.templateId, name: meta.name || w.name || `Preset ${w.templateId}`,
@@ -14386,15 +14506,15 @@ function renderWorkflowParams(templateId, data) {
 
   // ── Node + badge config per step kind ──
   const nodeFor = {
-    trigger: { icon: 'play', ring: 'box-shadow:0 0 0 1px rgba(124,188,139,0.35)', iconColor: 'color:var(--ok-text)' },
-    sms:     { icon: 'message-square', ring: 'box-shadow:0 0 0 1px rgba(124,188,139,0.35)', iconColor: 'color:var(--pink)' },
-    voice:   { icon: 'phone-call', ring: 'box-shadow:0 0 0 1px rgba(38,91,70,0.35)', iconColor: 'color:var(--accent)' },
+    trigger: { icon: 'play', ring: 'box-shadow:0 0 0 1px rgba(110,220,159,0.35)', iconColor: 'color:var(--ok-text)' },
+    sms:     { icon: 'message-square', ring: 'box-shadow:0 0 0 1px rgba(110,220,159,0.35)', iconColor: 'color:var(--pink)' },
+    voice:   { icon: 'phone-call', ring: 'box-shadow:0 0 0 1px rgba(20,107,85,0.35)', iconColor: 'color:var(--accent)' },
     wait:    { icon: 'clock', ring: 'box-shadow:0 0 0 1px var(--field-border)', iconColor: 'color:var(--faint)' },
   };
   const chanFor = {
-    trigger: { label: 'START', style: 'color:var(--ok-text);background:rgba(124,188,139,0.12)' },
-    sms:     { label: 'SMS', style: 'color:var(--pink);background:rgba(124,188,139,0.12)' },
-    voice:   { label: 'VOICE', style: 'color:var(--accent);background:rgba(38,91,70,0.12)' },
+    trigger: { label: 'START', style: 'color:var(--ok-text);background:rgba(110,220,159,0.12)' },
+    sms:     { label: 'SMS', style: 'color:var(--pink);background:rgba(110,220,159,0.12)' },
+    voice:   { label: 'VOICE', style: 'color:var(--accent);background:rgba(20,107,85,0.12)' },
     wait:    { label: '', style: 'display:none' },
   };
 
@@ -14451,7 +14571,7 @@ function renderWorkflowParams(templateId, data) {
                     style="background:var(--field);border:1px solid var(--field-border);border-radius:9px;padding:9px 11px;font-size:13.5px;color:var(--text);outline:none;max-width:200px;">
               ${tzOpts}
             </select>
-            <span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:5px;background:rgba(38,91,70,0.12);color:var(--accent2);">TIME OF DAY</span>
+            <span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:5px;background:rgba(20,107,85,0.12);color:var(--accent2);">TIME OF DAY</span>
           </div>
           <div id="wfp-${templateId}-wait-${w.key}-hint" style="font-size:11.5px;color:var(--muted);margin-top:7px;"></div>`;
       } else {
@@ -14725,7 +14845,7 @@ function renderSpecificTimeRow(templateId, w, timezones, data) {
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
         <div style="flex:1;min-width:150px;font-size:13px;">
           ${escapeHtmlAttr(w.label)}
-          <span style="font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px;background:rgba(38,91,70,0.12);color:var(--accent2);margin-left:6px;">TIME OF DAY</span>
+          <span style="font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px;background:rgba(20,107,85,0.12);color:var(--accent2);margin-left:6px;">TIME OF DAY</span>
         </div>
         <input type="time" id="wfp-${templateId}-wait-${w.key}-at"
                value="${escapeHtmlAttr(w.at || '09:00')}"
@@ -14931,7 +15051,7 @@ function showWfpMessage(templateId, text, kind) {
   const colors = {
     error: { bg: 'rgba(156,59,47,0.08)', fg: 'var(--red)' },
     warn:  { bg: 'rgba(138,90,18,0.08)', fg: 'var(--yellow)' },
-    ok:    { bg: 'rgba(124,188,139,0.08)',  fg: 'var(--green)' },
+    ok:    { bg: 'rgba(110,220,159,0.08)',  fg: 'var(--green)' },
   }[kind] || { bg: 'var(--tint)', fg: 'var(--text)' };
   box.style.display = 'block';
   box.style.background = colors.bg;
@@ -15220,7 +15340,7 @@ function renderActivity() {
     success: 'var(--green)', failed: 'var(--red)', pending: 'var(--yellow)', info: 'var(--accent)',
   };
   const statusBg = {
-    success: 'rgba(124,188,139,0.10)', failed: 'rgba(156,59,47,0.10)', pending: 'rgba(138,90,18,0.10)', info: 'rgba(38,91,70,0.10)',
+    success: 'rgba(110,220,159,0.10)', failed: 'rgba(156,59,47,0.10)', pending: 'rgba(138,90,18,0.10)', info: 'rgba(20,107,85,0.10)',
   };
 
   // Feed pagination (zeus_1792018691455_30f56a64): render only the 5-item
@@ -15233,7 +15353,7 @@ function renderActivity() {
   feed.innerHTML = slice.map(log => {
     const time = new Date(log.timestamp).toLocaleString();
     const color = statusColors[log.status] || 'var(--faint)';
-    const bg = statusBg[log.status] || 'rgba(91,110,103,0.08)';
+    const bg = statusBg[log.status] || 'rgba(86,110,106,0.08)';
     const detailStr = log.details ? Object.entries(log.details).map(([k,v]) => `${k}: ${v}`).join(' · ') : '';
     const wfLabel = (log.workflow_id || '').replace(/_/g, ' ');
     const evLabel = (log.event_type || '').replace(/_/g, ' ');
@@ -15575,7 +15695,7 @@ async function showLeadTimeline(leadId) {
           <div style="font-size:12px;color:var(--muted);margin-top:2px;">${wfLabel} · ${time}</div>
           ${detailStr ? `<div style="font-size:12px;color:var(--text);margin-top:4px;opacity:0.8;">${detailStr}</div>` : ''}
           ${log.error ? `<div style="font-size:12px;color:${color};margin-top:4px;">${log.error}</div>` : ''}
-          <span style="display:inline-block;margin-top:4px;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:700;text-transform:uppercase;background:rgba(91,110,103,0.10);color:${color};">${log.status}</span>
+          <span style="display:inline-block;margin-top:4px;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:700;text-transform:uppercase;background:rgba(86,110,106,0.10);color:${color};">${log.status}</span>
         </div>`;
       }).join('')}
     </div>`;
