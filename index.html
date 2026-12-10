@@ -115,17 +115,17 @@
     margin-left:6px;padding:2px 5px;border-radius:4px;
     background:rgba(124,188,139,.18);color:var(--tint);vertical-align:2px;
   }
-  .az-navactions{display:flex;align-items:center;gap:12px}
+  .az-navactions{display:flex;align-items:center;gap:12px;flex:none}
   .az-signin{
     display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;
     border-radius:999px;border:1px solid rgba(227,239,230,.32);color:var(--onDark);
-    font-weight:600;font-size:15px;transition:background .2s ease;
+    font-weight:600;font-size:15px;transition:background .2s ease;white-space:nowrap;flex:none;
   }
   .az-signin:hover{background:rgba(227,239,230,.10)}
   .az-cta{
     display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;
     border-radius:999px;background:var(--tint);border:1px solid var(--tint);
-    color:var(--lowend);font-weight:600;font-size:15px;transition:background .2s ease;
+    color:var(--lowend);font-weight:600;font-size:15px;transition:background .2s ease;white-space:nowrap;flex:none;
   }
   .az-cta:hover{background:#8FCCA0;border-color:#8FCCA0}
 
@@ -505,6 +505,10 @@
   @media (max-width:768px){
     .az-navlinks{display:none}
     .az-nav,.az-hero-grid,.az-section-inner,.az-integrations-inner,.az-contact-inner,.az-footer-inner,.az-footer-bottom{padding-left:24px;padding-right:24px}
+    .az-nav{gap:12px}
+    .az-nav-brand{font-size:20px}
+    .az-nav-brand .az-mark{width:20px;height:23px}
+    .az-signin,.az-cta{height:40px;padding:0 16px;font-size:13.5px}
     .az-grid2{grid-template-columns:1fr}
     .az-grid3{grid-template-columns:1fr}
     .az-voices{grid-template-columns:1fr}
@@ -514,6 +518,8 @@
   }
   @media (max-width:390px){
     .az-nav{padding-left:18px;padding-right:18px}
+    .az-nav-brand{font-size:18px}
+    .az-signin,.az-cta{height:36px;padding:0 11px;font-size:12.5px}
     .az-hero-grid,.az-section-inner,.az-integrations-inner,.az-contact-inner,.az-footer-inner,.az-footer-bottom{padding-left:18px;padding-right:18px}
     .az-h1{font-size:46px}
     .az-h2{font-size:28px}
