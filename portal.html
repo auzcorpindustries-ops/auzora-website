@@ -712,6 +712,29 @@ tr:hover td { background: rgba(20,107,85,0.02); }
 .ct-chip-rejected { border-color:var(--red); color:var(--red); }
 .ct-chip-rejected .ct-chip-dot { background:var(--red); }
 .ct-chip-pending { border-color:var(--border); color:var(--muted); }
+
+/* ── CALL-HISTORY (CALL-3): per-call collapsible entries in the lead ──────
+   timeline modal. One <details> per call, newest first, newest open — earlier
+   summaries stay reachable by expanding. Theme variables only — light/dark
+   are automatic. */
+.lch { margin-bottom:16px; padding-bottom:16px; border-bottom:1px solid var(--border); }
+.lch-head { font-size:12px; color:var(--muted); margin-bottom:8px; }
+.lch-call { border:1px solid var(--border); border-radius:8px; margin-bottom:8px; overflow:hidden; }
+.lch-call > summary {
+  list-style:none; display:flex; align-items:center; gap:8px; padding:8px 12px;
+  cursor:pointer; font-size:13px; font-weight:600; color:var(--text);
+}
+.lch-call > summary::-webkit-details-marker { display:none; }
+.lch-call > summary:hover { background:var(--tint); }
+.lch-chevron { color:var(--muted); font-size:10px; transition:transform .15s ease; flex:none; }
+.lch-call[open] .lch-chevron { transform:rotate(90deg); }
+.lch-call[open] > summary { border-bottom:1px solid var(--border); }
+.lch-badge {
+  margin-left:auto; flex:none; font-size:10px; font-weight:700; text-transform:uppercase;
+  padding:2px 8px; border-radius:99px; border:1px solid var(--border); color:var(--muted); background:var(--tint);
+}
+.lch-summary { padding:10px 12px; font-size:13px; color:var(--text); line-height:1.5; white-space:pre-wrap; }
+.lch-pending { color:var(--muted); font-style:italic; }
 tr.row-unconfirmed td { background: rgba(156,59,47,.04); }
 tr.row-unconfirmed:hover td { background: rgba(156,59,47,.07); }
 .empty { text-align: center; padding: 48px 20px; color: var(--muted); font-size: 14px; }
@@ -15576,6 +15599,89 @@ function resetContactsModule() {
 
 // ─── LEAD TIMELINE (Audit Trail Modal) ───────────────────────────
 
+// ── CALL-HISTORY (CALL-3): per-call entries out of the flat audit timeline ──
+// Each CALL lands in the timeline as entries sharing the call's Twilio SID:
+// lead_interaction / lead_created (the call happened) + call_analyzed (its
+// summary, written at finalize). Group them so the modal shows ONE entry per
+// call — newest first — with that call's own summary attached. A call whose
+// analysis has not landed yet (no summary for its SID) shows "Summary pending"
+// in the renderer. A call_analyzed WITHOUT a SID is a manual re-analysis of an
+// existing call, not a new call — skipped. lead_created/lead_interaction
+// entries written without a SID (the new-lead path logs them before the
+// analysis lands) attach to the nearest UNCLAIMED call_analyzed group within
+// 15 minutes after them; with no match they stand alone as a pending call.
+function buildLeadCallHistory(timeline) {
+  const entries = Array.isArray(timeline) ? timeline : [];
+  const CALL_EVENTS = { lead_created: 1, lead_interaction: 1, call_analyzed: 1 };
+  const PAIR_WINDOW_MS = 15 * 60 * 1000;
+
+  const groups = [];   // { callSid, fromAnalysis, timestamp, startedAt, summary, claimed }
+  const bySid = {};
+  const orphans = [];  // call events that carry no call_sid of their own
+
+  const groupFor = (sid, seedLog) => {
+    let g = bySid[sid];
+    if (!g) {
+      g = { callSid: sid, fromAnalysis: false, timestamp: seedLog.timestamp, startedAt: null, summary: null, claimed: false };
+      bySid[sid] = g; groups.push(g);
+    }
+    return g;
+  };
+  const absorb = (g, log) => {
+    if (new Date(log.timestamp) < new Date(g.timestamp)) g.timestamp = log.timestamp;
+  };
+
+  for (const log of entries) {
+    if (!log || !CALL_EVENTS[log.event_type]) continue;
+    const sid = (log.details && log.details.call_sid) || null;
+    if (log.event_type === 'call_analyzed') {
+      if (!sid) continue; // manual re-analysis — belongs to an existing call
+      const g = groupFor(sid, log);
+      g.fromAnalysis = true;
+      absorb(g, log);
+      if (log.details.started_at) g.startedAt = log.details.started_at;
+      const summary = log.details.summary;
+      if (summary != null && summary !== '') {
+        if (g.summary == null || g.summary === '' || String(summary).length > String(g.summary).length) {
+          g.summary = String(summary);
+        }
+      }
+      continue;
+    }
+    if (sid) { absorb(groupFor(sid, log), log); continue; }
+    orphans.push(log);
+  }
+
+  // Pair no-SID call entries with the nearest unclaimed ANALYZED group that
+  // happened after them (the analysis always writes after the call). Without
+  // this, the initial call of a new lead would render twice — once as its
+  // SID-less lead_created and once as its call_analyzed.
+  for (const log of orphans) {
+    const t = new Date(log.timestamp).getTime();
+    let best = null;
+    for (const g of groups) {
+      if (!g.fromAnalysis || g.claimed) continue;
+      const dt = new Date(g.timestamp).getTime() - t;
+      if (dt < 0 || dt > PAIR_WINDOW_MS) continue;
+      if (!best || dt < best.dt) best = { g, dt };
+    }
+    if (best) { absorb(best.g, log); best.g.claimed = true; }
+    else log.__lch_standalone = true;
+  }
+
+  const calls = groups.map(g => ({
+    // The call's own start time (when the backend records one) beats the log
+    // write time for display; both are absolute ISO strings.
+    timestamp: (g.startedAt && new Date(g.startedAt) < new Date(g.timestamp)) ? g.startedAt : g.timestamp,
+    summary: (g.summary == null || g.summary === '') ? null : g.summary,
+  }));
+  for (const log of orphans) {
+    if (log.__lch_standalone) calls.push({ timestamp: log.timestamp, summary: null });
+  }
+  calls.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+  return calls;
+}
+
 async function showLeadTimeline(leadId) {
   const overlay = document.getElementById('lead-timeline-overlay');
   const content = document.getElementById('timeline-content');
@@ -15673,6 +15779,29 @@ async function showLeadTimeline(leadId) {
       </div>`;
     }
 
+    // ── CALL-HISTORY (CALL-3): collapsible per-call history block ──────────
+    // Rendered between the closing-tasks chips and the audit trail so call
+    // summaries sit above the raw event log. Newest call open, older calls
+    // collapsed but expandable — previous summaries stay reachable.
+    const callHistory = buildLeadCallHistory(timeline);
+    let callHistoryHtml = '';
+    if (callHistory.length) {
+      callHistoryHtml = `<div class="lch">
+        <div class="lch-head">Call history — ${callHistory.length} call${callHistory.length === 1 ? '' : 's'}</div>
+        ${callHistory.map((c, i) => {
+          const when = new Date(c.timestamp).toLocaleString();
+          const label = 'Call ' + (callHistory.length - i);
+          const summaryHtml = c.summary
+            ? `<div class="lch-summary">${ctEscape(c.summary)}</div>`
+            : `<div class="lch-summary lch-pending">Summary pending</div>`;
+          return `<details class="lch-call"${i === 0 ? ' open' : ''}>
+            <summary><span class="lch-chevron">&#9654;</span><span>${ctEscape(when)}</span><span class="lch-badge">${ctEscape(label)}</span></summary>
+            ${summaryHtml}
+          </details>`;
+        }).join('')}
+      </div>`;
+    }
+
     if (!timeline.length) {
       content.innerHTML = actionsHtml + closingTasksHtml + '<div class="empty">No activity recorded for this lead yet.</div>';
       return;
@@ -15680,7 +15809,7 @@ async function showLeadTimeline(leadId) {
 
     const statusColors = { success: 'var(--green)', failed: 'var(--red)', pending: 'var(--yellow)', info: 'var(--accent)' };
 
-    content.innerHTML = actionsHtml + closingTasksHtml + `<div style="position:relative;padding-left:20px;">
+    content.innerHTML = actionsHtml + closingTasksHtml + callHistoryHtml + `<div style="position:relative;padding-left:20px;">
       <div style="position:absolute;left:4px;top:8px;bottom:8px;width:2px;background:var(--border);"></div>
       ${timeline.map(log => {
         const time = new Date(log.timestamp).toLocaleString();
