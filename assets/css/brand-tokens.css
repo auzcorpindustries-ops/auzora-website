@@ -1,0 +1,498 @@
+/* ==========================================================================
+   Sonello brand tokens
+   Source: Sonello Brand Style Guide 2026 (52 pages). Read brand.md for the
+   rules behind every value. Token names match the names printed in the guide;
+   where the guide shows a value without naming it, the name follows the same
+   pattern and is marked "named here".
+
+   Rules that apply to every value in this file:
+   - Use the token, never the raw hex, in components.
+   - Never derive a color in code: no darken(), lighten(), color-mix(),
+     filter: brightness() or opacity to make a state or a new shade.
+   - Light mode is the default. Dark mode uses the same token names with dark
+     values. It follows the OS setting unless the app sets
+     data-theme="light" or data-theme="dark" on <html>.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Font: Manrope, self-hosted as WOFF2. No third-party font links.
+   Point these src paths at your own copies (Asset Directory > Typography).
+   -------------------------------------------------------------------------- */
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/manrope-400.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 600; font-display: swap; src: url("/assets/fonts/manrope-600.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 700; font-display: swap; src: url("/assets/fonts/manrope-700.woff2") format("woff2"); }
+
+:root {
+  color-scheme: light dark;
+
+  /* ------------------------------------------------------------------------
+     1. Palette primitives. Fixed in both modes.
+     ------------------------------------------------------------------------ */
+
+  /* Signal palette (primary) */
+  --color-sub:        #071A1C; /* grounds the brand: dark grounds, primary text */
+  --color-drone:      #0E3B3A; /* dark surfaces, dark buttons */
+  --color-timbre:     #146B55; /* every action in light mode */
+  --color-resonance:  #3FB8A0; /* GRADIENTS ONLY: never text, icons, images or UI fills */
+  --color-crest:      #6EDC9F; /* the signal light, used sparingly; actions in dark mode */
+  --color-echo:       #A8EBCF; /* accent buttons, light gradients */
+  --color-hush:       #EEF8F3; /* light grounds, text on dark */
+  --color-white:      #FFFFFF;
+
+  /* Neutrals: five grays tinted toward Sub. Never mix a new gray. */
+  --color-room:       #EAF0EE; /* backgrounds, disabled fills. Never text. */
+  --color-baseline:   #E2EAE8; /* dividers, card edges, toast borders. Never text. */
+  --color-mute:       #C5D2CF; /* backgrounds and disabled fills; text only on dark grounds */
+  --color-fader:      #788A88; /* input borders, checkboxes, icons that carry meaning. Never text. */
+  --color-cue:        #5D6F6D; /* helper text, captions, placeholders, page headers and footers. Never on Room. */
+
+  /* Dark-mode border. Used throughout the dark pages but not named in the guide (named here). */
+  --color-dark-border: #2F5452;
+
+  /* Functional primitives, light and dark values */
+  --color-error-light:   #C8102E;
+  --color-success-light: #157A48;
+  --color-warning-light: #B8470F;
+  --color-info-light:    #1E6B8E;
+  --color-error-dark:    #FF7070;
+  --color-success-dark:  #3FD17A;
+  --color-warning-dark:  #F5B942;
+  --color-info-dark:     #6FB1FF;
+
+  /* ------------------------------------------------------------------------
+     2. Semantic color tokens: light values.
+        Names from the Dark Mode page of the guide, plus the same pattern for
+        the rest.
+     ------------------------------------------------------------------------ */
+  --color-ground:          #FFFFFF; /* page and panel background */
+  --color-surface:         #FFFFFF; /* cards, popovers, toasts */
+  --color-text:            #071A1C; /* primary text */
+  --color-text-muted:      #5D6F6D; /* helper and secondary text */
+  --color-text-disabled:   #5D6F6D; /* named here */
+
+  --color-action:          #146B55; /* primary button, links */
+  --color-action-hover:    #115948;
+  --color-action-pressed:  #0F493D; /* named here */
+  --color-on-action:       #FFFFFF; /* text on the primary button; named here */
+
+  --color-border-subtle:   #E2EAE8; /* 1px dividers */
+  --color-border-default:  #788A88; /* 1px inputs, controls */
+  --color-border-strong:   #071A1C; /* 1px input hover */
+  --color-border-brand:    #146B55; /* 1px selected */
+  --color-border-focus:    #146B55; /* 2px input focus */
+  --color-border-error:    #C8102E; /* 2px invalid */
+  --color-border-success:  #157A48; /* 2px valid. Same green as --color-success */
+
+  --color-error:   var(--color-error-light);
+  --color-success: var(--color-success-light);
+  --color-warning: var(--color-warning-light);
+  --color-info:    var(--color-info-light);
+
+  /* Focus ring for buttons and controls: 2px ring, 2px offset in the ground color */
+  --color-focus-ring:        #146B55;
+  --color-focus-ring-offset: #FFFFFF;
+
+  /* Form fields (named here) */
+  --color-field-bg:           #FFFFFF;
+  --color-field-bg-disabled:  #EAF0EE; /* with --color-border-subtle */
+  --color-field-bg-readonly:  #FFFFFF; /* with --color-border-subtle */
+  --color-field-success-text: #157A48;
+
+  /* Dropdown menu (styled menu on --glass-2, never a native select) */
+  --color-menu-item-hover:    #D9F1E7;
+
+  /* Checkbox */
+  --color-checkbox-border:        #788A88;
+  --color-checkbox-border-hover:  #071A1C;
+  --color-checkbox-checked:       #146B55;
+  --color-checkbox-disabled-border: #E2EAE8;
+  --color-checkbox-disabled-fill:   #EAF0EE;
+
+  /* Toggle */
+  --color-toggle-track-off:      #788A88;
+  --color-toggle-track-on:       #146B55;
+  --color-toggle-track-on-hover: #115948;
+  --color-toggle-track-disabled: #C5D2CF;
+
+  /* Tabs */
+  --color-tab-text:            #071A1C;
+  --color-tab-hover-underline: #C5D2CF;
+  --color-tab-selected:        #146B55; /* SemiBold text + 2px underline */
+  --color-tab-disabled:        #5D6F6D;
+
+  /* Tooltip */
+  --color-tooltip-bg:   #071A1C;
+  --color-tooltip-text: #FFFFFF;
+
+  /* Toast */
+  --color-toast-bg:     #FFFFFF;
+  --color-toast-border: #E2EAE8;
+
+  /* Badges: fill / text. Dense tables use an outlined badge instead:
+     state color for stroke and text, no fill. */
+  --color-badge-neutral-bg: #071A1C;
+  --color-badge-info-bg:    var(--color-info-light);
+  --color-badge-success-bg: var(--color-success-light);
+  --color-badge-warning-bg: var(--color-warning-light);
+  --color-badge-error-bg:   var(--color-error-light);
+  --color-badge-text:       #FFFFFF;
+
+  /* Portal icon states, light mode: Sub at rest, then the light-mode
+     button greens. Dark values are the guide's sidebar states. */
+  --color-icon:          #071A1C; /* Sub */
+  --color-icon-hover:    #115948; /* Timbre hover */
+  --color-icon-active:   #146B55; /* Timbre */
+  --color-icon-disabled: #C5D2CF; /* Mute, same as disabled button fill */
+
+  /* Modal overlay: Sub at 50% */
+  --color-overlay: rgb(7 26 28 / 0.5);
+
+  /* ------------------------------------------------------------------------
+     3. Button state colors. Fixed steps from the State Colors page.
+        Hover is one step darker, pressed two steps darker. Never compute.
+        Disabled is the same in light and dark mode.
+     ------------------------------------------------------------------------ */
+  /* Primary (Timbre) */
+  --color-btn-primary-bg:          #146B55;
+  --color-btn-primary-bg-hover:    #115948;
+  --color-btn-primary-bg-pressed:  #0F493D;
+  --color-btn-primary-text:        #FFFFFF;
+
+  /* Dark (Drone) */
+  --color-btn-dark-bg:             #0E3B3A;
+  --color-btn-dark-bg-hover:       #0B2B2B;
+  --color-btn-dark-bg-pressed:     #071A1C;
+  --color-btn-dark-text:           #FFFFFF;
+
+  /* Accent (Echo) */
+  --color-btn-accent-bg:           #A8EBCF;
+  --color-btn-accent-bg-hover:     #94E3C2;
+  --color-btn-accent-bg-pressed:   #80D9B3;
+  --color-btn-accent-text:         #071A1C;
+
+  /* Signal gradient (hero CTA only). Gradient angle is not set in the guide. */
+  --gradient-btn-signal:           linear-gradient(135deg, #0E3B3A, #3FB8A0);
+  --gradient-btn-signal-hover:     linear-gradient(135deg, #0B2B2B, #34A68F);
+  --gradient-btn-signal-pressed:   linear-gradient(135deg, #071A1C, #2C9881);
+  --color-btn-signal-text:         #FFFFFF;
+  --color-btn-signal-bg-disabled:  #C5D2CF; /* flat, no gradient */
+
+  /* Secondary (outline). Default fill is Hush. */
+  --color-btn-secondary-bg:          #EEF8F3;
+  --color-btn-secondary-bg-hover:    #D9F1E7;
+  --color-btn-secondary-bg-pressed:  #C5D2CF;
+  --color-btn-secondary-border:      #146B55;
+  --color-btn-secondary-text:        #146B55;
+  --color-btn-secondary-border-disabled: #E2EAE8;
+
+  /* Destructive (Error) */
+  --color-btn-destructive-bg:          #C8102E;
+  --color-btn-destructive-bg-hover:    #A80D27;
+  --color-btn-destructive-bg-pressed:  #8A0B20;
+  --color-btn-destructive-text:        #FFFFFF;
+
+  /* Disabled, every button type except Secondary */
+  --color-btn-disabled-bg:   #C5D2CF;
+  --color-btn-disabled-text: #5D6F6D;
+
+  /* ------------------------------------------------------------------------
+     4. Brand gradients (CSS approximations for UI use).
+        The approved Signal and Signal Lite gradients are image files
+        (Asset Directory > Textures). Use the files for hero moments; use these
+        only where an image can't load. Never behind body text.
+     ------------------------------------------------------------------------ */
+  --gradient-signal:      linear-gradient(135deg, #071A1C 0%, #0E3B3A 30%, #146B55 60%, #3FB8A0 82%, #6EDC9F 100%); /* Sub through Crest */
+  --gradient-signal-lite: linear-gradient(135deg, #EEF8F3 0%, #A8EBCF 100%); /* Hush and Echo */
+  --gradient-icon-on-light: linear-gradient(135deg, #EEF8F3 0%, #6EDC9F 100%); /* Hush to Crest, behind light website icons */
+
+  /* ------------------------------------------------------------------------
+     5. Typography
+     ------------------------------------------------------------------------ */
+  --font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  --font-weight-regular:  400;
+  --font-weight-semibold: 600;
+  --font-weight-bold:     700;
+
+  /* Shorthand per style: weight size/line-height family.
+     Pair each with its --tracking-* value. */
+  --font-display: 700 40px/48px var(--font-family); /* hero, LinkedIn, deck covers */
+  --font-h1:      700 28px/36px var(--font-family); /* page and modal titles */
+  --font-h2:      600 22px/28px var(--font-family); /* section titles */
+  --font-h3:      600 18px/24px var(--font-family); /* card titles */
+  --font-h4:      600 16px/24px var(--font-family); /* group labels */
+  --font-body:    400 14px/20px var(--font-family); /* default UI and paragraph text */
+  --font-small:   400 13px/20px var(--font-family); /* secondary text, table cells */
+  --font-label:   600 12px/16px var(--font-family); /* form and portal labels */
+  --font-caption: 400 12px/16px var(--font-family); /* helper text, timestamps */
+
+  --tracking-display: -0.8px;
+  --tracking-h1:      -0.4px;
+  --tracking-h2:      -0.2px;
+  --tracking-h3:       0;
+  --tracking-h4:       0;
+  --tracking-body:     0;
+  --tracking-small:    0;
+  --tracking-label:    0.2px;
+  --tracking-caption:  0.1px;
+
+  /* ------------------------------------------------------------------------
+     6. Spacing: 4px base, eight steps, nothing in between
+     ------------------------------------------------------------------------ */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* ------------------------------------------------------------------------
+     7. Corner radius and borders
+     ------------------------------------------------------------------------ */
+  --radius-input:  4px;   /* inputs, small buttons, tooltips */
+  --radius-button: 6px;   /* buttons */
+  --radius-card:   8px;   /* cards, panels, menus, dropdowns */
+  --radius-modal:  12px;  /* modals */
+  --radius-full:   9999px; /* badges, avatars, toggles */
+
+  --border-width:       1px; /* subtle, default, strong, brand */
+  --border-width-state: 2px; /* focus, error, success */
+  --focus-ring-width:   2px;
+  --focus-ring-offset:  2px;
+
+  /* ------------------------------------------------------------------------
+     8. Elevation and glass
+        Depth comes from translucency, blur and a light top edge.
+        One soft shadow, at Level 3 only. Glass needs color or imagery behind
+        it. Never stack more than two glass layers.
+     ------------------------------------------------------------------------ */
+  /* Level 0: solid, no glass, no blur, no edge, no shadow */
+  --glass-1-bg:   rgb(255 255 255 / 0.08); /* Level 1 Subtle: cards, dropdown triggers */
+  --glass-1-blur: 12px;
+  --glass-1-edge: rgb(255 255 255 / 0.18);
+
+  --glass-2-bg:   rgb(255 255 255 / 0.14); /* Level 2 Glass: dropdowns, popovers, toasts */
+  --glass-2-blur: 20px;
+  --glass-2-edge: rgb(255 255 255 / 0.28); /* plus a top sheen */
+
+  --glass-3-bg:     rgb(255 255 255 / 0.20); /* Level 3 Heavy: modals, drawer overlay */
+  --glass-3-blur:   32px;
+  --glass-3-shadow: 0 24px 48px rgb(7 26 28 / 0.28);
+
+  /* Website icon tiles (marketing site only) */
+  --icon-tile-bg:        rgb(255 255 255 / 0.16);
+  --icon-tile-blur:      20px;
+  --icon-tile-edge:      rgb(255 255 255 / 0.38);
+  --icon-tile-bg-light:  rgb(255 255 255 / 0.50); /* on the Hush to Crest gradient, with a Drone glyph */
+
+  /* ------------------------------------------------------------------------
+     9. Layout
+     ------------------------------------------------------------------------ */
+  --layout-sidebar-width: 256px; /* desktop portal sidebar, fixed */
+  --layout-drawer-width:  360px; /* padding --space-4 */
+  --layout-mobile-width:  375px; /* padding --space-4 */
+  --layout-modal-width:   480px; /* padding --space-5, --radius-modal, --glass-3 */
+  --layout-min-width:     320px; /* test drawer and mobile down to this */
+
+  --tooltip-max-width: 240px;
+
+  /* ------------------------------------------------------------------------
+     10. Icons
+     ------------------------------------------------------------------------ */
+  --icon-size-inline: 16px; /* stroke 1.5px */
+  --icon-size-nav:    20px; /* stroke 1.75px */
+  --icon-size-base:   24px; /* stroke 1.75px, 2px safe area */
+  --icon-stroke-16:   1.5px;
+  --icon-stroke:      1.75px;
+  --icon-stroke-web:  1.9px; /* website glass icons */
+  --icon-tile-feature: 80px; /* squircle */
+  --icon-tile-ui:      52px; /* rounded square */
+  --icon-tile-min:     40px;
+
+  /* ------------------------------------------------------------------------
+     11. Motion
+     ------------------------------------------------------------------------ */
+  --duration-state:  150ms; /* color transitions only */
+  --ease-state:      ease-out;
+  --transition-state: color 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out;
+  --delay-tooltip:   400ms;
+}
+
+/* ==========================================================================
+   Dark mode values
+   Applied when the OS prefers dark (unless data-theme="light"), or when
+   data-theme="dark" is set. Both blocks hold the same values.
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-ground:          #071A1C;
+    --color-surface:         #0E3B3A;
+    --color-text:            #EEF8F3;
+    --color-text-muted:      #C5D2CF;
+    --color-text-disabled:   #788A88;
+
+    --color-action:          #6EDC9F;
+    --color-action-hover:    #A8EBCF;
+    --color-action-pressed:  #A8EBCF; /* same as hover in dark mode */
+    --color-on-action:       #071A1C;
+
+    --color-border-subtle:   #2F5452;
+    --color-border-default:  #788A88;
+    --color-border-strong:   #C5D2CF;
+    --color-border-brand:    #6EDC9F;
+    --color-border-focus:    #6EDC9F;
+    --color-border-error:    #FF7070;
+    --color-border-success:  #3FD17A;
+
+    --color-error:   var(--color-error-dark);
+    --color-success: var(--color-success-dark);
+    --color-warning: var(--color-warning-dark);
+    --color-info:    var(--color-info-dark);
+
+    --color-focus-ring:        #A8EBCF;
+    --color-focus-ring-offset: #071A1C; /* guide says white offset for light; dark offset named here */
+
+    --color-field-bg:           #0E3B3A;
+    --color-field-bg-disabled:  #071A1C;
+    --color-field-bg-readonly:  #0E3B3A;
+    --color-field-success-text: #3FD17A;
+
+    --color-menu-item-hover:    #146B55;
+
+    --color-checkbox-border:          #788A88;
+    --color-checkbox-border-hover:    #C5D2CF;
+    --color-checkbox-checked:         #6EDC9F;
+    --color-checkbox-disabled-border: #2F5452;
+    --color-checkbox-disabled-fill:   #071A1C;
+
+    --color-toggle-track-off:      #788A88;
+    --color-toggle-track-on:       #6EDC9F;
+    --color-toggle-track-on-hover: #A8EBCF;
+    --color-toggle-track-disabled: #2F5452;
+
+    --color-tab-text:            #EEF8F3;
+    --color-tab-hover-underline: #788A88;
+    --color-tab-selected:        #6EDC9F;
+    --color-tab-disabled:        #788A88;
+
+    --color-tooltip-bg:   #EEF8F3;
+    --color-tooltip-text: #071A1C;
+
+    --color-toast-bg:     #0E3B3A;
+    --color-toast-border: #2F5452;
+
+    --color-badge-neutral-bg: #C5D2CF;
+    --color-badge-info-bg:    var(--color-info-dark);
+    --color-badge-success-bg: var(--color-success-dark);
+    --color-badge-warning-bg: var(--color-warning-dark);
+    --color-badge-error-bg:   var(--color-error-dark);
+    --color-badge-text:       #071A1C;
+
+    --color-icon:          #C5D2CF; /* Mute */
+    --color-icon-hover:    #EEF8F3; /* Hush */
+    --color-icon-active:   #6EDC9F; /* Crest */
+    --color-icon-disabled: #788A88; /* Fader */
+
+    --color-btn-primary-bg:         #6EDC9F;
+    --color-btn-primary-bg-hover:   #A8EBCF;
+    --color-btn-primary-bg-pressed: #A8EBCF; /* same as hover in dark mode */
+    --color-btn-primary-text:       #071A1C;
+  }
+}
+
+:root[data-theme="dark"] {
+  --color-ground:          #071A1C;
+  --color-surface:         #0E3B3A;
+  --color-text:            #EEF8F3;
+  --color-text-muted:      #C5D2CF;
+  --color-text-disabled:   #788A88;
+
+  --color-action:          #6EDC9F;
+  --color-action-hover:    #A8EBCF;
+  --color-action-pressed:  #A8EBCF; /* same as hover in dark mode */
+  --color-on-action:       #071A1C;
+
+  --color-border-subtle:   #2F5452;
+  --color-border-default:  #788A88;
+  --color-border-strong:   #C5D2CF;
+  --color-border-brand:    #6EDC9F;
+  --color-border-focus:    #6EDC9F;
+  --color-border-error:    #FF7070;
+  --color-border-success:  #3FD17A;
+
+  --color-error:   var(--color-error-dark);
+  --color-success: var(--color-success-dark);
+  --color-warning: var(--color-warning-dark);
+  --color-info:    var(--color-info-dark);
+
+  --color-focus-ring:        #A8EBCF;
+  --color-focus-ring-offset: #071A1C;
+
+  --color-field-bg:           #0E3B3A;
+  --color-field-bg-disabled:  #071A1C;
+  --color-field-bg-readonly:  #0E3B3A;
+  --color-field-success-text: #3FD17A;
+
+  --color-menu-item-hover:    #146B55;
+
+  --color-checkbox-border:          #788A88;
+  --color-checkbox-border-hover:    #C5D2CF;
+  --color-checkbox-checked:         #6EDC9F;
+  --color-checkbox-disabled-border: #2F5452;
+  --color-checkbox-disabled-fill:   #071A1C;
+
+  --color-toggle-track-off:      #788A88;
+  --color-toggle-track-on:       #6EDC9F;
+  --color-toggle-track-on-hover: #A8EBCF;
+  --color-toggle-track-disabled: #2F5452;
+
+  --color-tab-text:            #EEF8F3;
+  --color-tab-hover-underline: #788A88;
+  --color-tab-selected:        #6EDC9F;
+  --color-tab-disabled:        #788A88;
+
+  --color-tooltip-bg:   #EEF8F3;
+  --color-tooltip-text: #071A1C;
+
+  --color-toast-bg:     #0E3B3A;
+  --color-toast-border: #2F5452;
+
+  --color-badge-neutral-bg: #C5D2CF;
+  --color-badge-info-bg:    var(--color-info-dark);
+  --color-badge-success-bg: var(--color-success-dark);
+  --color-badge-warning-bg: var(--color-warning-dark);
+  --color-badge-error-bg:   var(--color-error-dark);
+  --color-badge-text:       #071A1C;
+
+  --color-icon:          #C5D2CF;
+  --color-icon-hover:    #EEF8F3;
+  --color-icon-active:   #6EDC9F;
+  --color-icon-disabled: #788A88;
+
+  --color-btn-primary-bg:         #6EDC9F;
+  --color-btn-primary-bg-hover:   #A8EBCF;
+  --color-btn-primary-bg-pressed: #A8EBCF;
+  --color-btn-primary-text:       #071A1C;
+}
+
+/* ==========================================================================
+   Base: apply the system to the page. Safe to keep or remove.
+   ========================================================================== */
+html {
+  background: var(--color-ground);
+  color: var(--color-text);
+  font: var(--font-body);
+  letter-spacing: var(--tracking-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-state: 0ms; --transition-state: none; }
+}
