@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071A1C">
 <title>Privacy Policy — Sonello</title>
 <link rel="stylesheet" href="/assets/css/brand-tokens.css">
 <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon-light.svg" />
@@ -11,13 +12,13 @@
 /* Sonello — Frequency skin for the legal pages (privacy / terms / ai-policy).
    One template, injected verbatim into each page's <style> block. */
 :root{
-  --lowend:#0C1D1B; --under:#12332A; --carrier:#265B46; --pulse:#478C67;
-  --tint:#7CBC8B; --ground:#E3EFE6; --paper:#FAFAF6;
-  --card:#FFFFFF; --card2:#F3F7F3;
-  --ink:#0C1D1B; --mu:#4A5E57; --sub:#5B6E67;
-  --line:rgba(38,91,70,.12); --line2:rgba(38,91,70,.22);
+  --lowend:var(--color-sub); --under:var(--color-drone); --carrier:var(--color-timbre); --pulse:var(--color-action-hover);
+  --tint:var(--color-crest); --ground:var(--color-hush); --paper:var(--color-ground);
+  --card:var(--color-white); --card2:var(--color-room);
+  --ink:var(--color-text); --mu:var(--color-text-muted); --sub:var(--color-cue);
+  --line:var(--color-border-subtle); --line2:var(--color-border-default);
   /* kept so the inline style="color:var(--accent)" links stay on-brand */
-  --accent:#265B46; --text:#0C1D1B; --muted:#4A5E57; --border:rgba(38,91,70,.12);
+  --accent:var(--color-timbre); --text:var(--color-sub); --muted:var(--color-text-muted); --border:var(--color-border-subtle);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
@@ -35,7 +36,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
 nav{
   display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;
   padding:14px 40px;position:sticky;top:0;z-index:10;
-  background:rgba(250,250,246,.92);border-bottom:1px solid var(--line);
+  background:var(--color-surface);border-bottom:1px solid var(--line);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
 }
 .nav-logo{
@@ -108,18 +109,18 @@ a:hover{color:var(--under)}
 hr{border:none;border-top:1px solid var(--line);margin:32px 0}
 
 .highlight{
-  background:var(--ground);border:1px solid rgba(38,91,70,.22);
+  background:var(--ground);border:1px solid var(--color-border-default);
   border-left:3px solid var(--carrier);
   border-radius:0 12px 12px 0;padding:18px 22px;margin:22px 0;
 }
 .highlight p,.highlight li{font-size:15.5px;color:var(--mu)}
 .warning{
-  background:#F6DDD8;border:1px solid rgba(156,59,47,.28);
-  border-left:3px solid #9C3B2F;
+  background:var(--color-room);border:1px solid var(--color-border-error);
+  border-left:3px solid var(--color-error);
   border-radius:0 12px 12px 0;padding:18px 22px;margin:22px 0;
 }
-.warning p,.warning li{color:#6E2A21;font-size:15.5px}
-.warning strong{color:#9C3B2F}
+.warning p,.warning li{color:var(--color-error);font-size:15.5px}
+.warning strong{color:var(--color-error)}
 
 .provider-table{
   width:100%;border-collapse:separate;border-spacing:0;

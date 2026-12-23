@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -10,12 +10,12 @@
 <link rel="stylesheet" href="/assets/css/brand-tokens.css">
 <style>
   :root{
-    --lowend:#0C1D1B; --under:#12332A; --carrier:#265B46; --pulse:#478C67;
-    --tint:#7CBC8B; --ground:#E3EFE6; --paper:#FAFAF6;
-    --card:#FFFFFF; --card2:#F3F7F3;
-    --ink:#0C1D1B; --mu:#4A5E57; --sub:#5B6E67;
-    --line:rgba(38,91,70,.12); --line2:rgba(38,91,70,.22);
-    --onDark:#E3EFE6; --onDarkMu:#A9BDB2; --onDarkSoft:#D6E6DA;
+    --lowend:var(--color-sub); --under:var(--color-drone); --carrier:var(--color-timbre); --pulse:var(--color-action-hover);
+    --tint:var(--color-crest); --ground:var(--color-hush); --paper:var(--color-ground);
+    --card:var(--color-white); --card2:var(--color-room);
+    --ink:var(--color-text); --mu:var(--color-text-muted); --sub:var(--color-cue);
+    --line:var(--color-border-subtle); --line2:var(--color-border-default);
+    --onDark:var(--color-hush); --onDarkMu:var(--color-mute); --onDarkSoft:var(--color-hush);
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   html{overflow-x:hidden}
@@ -28,15 +28,15 @@
   body::before{
     content:"";position:absolute;inset:0;z-index:0;
     background:
-      radial-gradient(520px 340px at 12% 8%,rgba(124,188,139,.9),transparent 72%),
-      radial-gradient(640px 380px at 92% 30%,rgba(124,188,139,.8),transparent 70%),
-      radial-gradient(700px 420px at 62% 112%,rgba(124,188,139,.8),transparent 70%),
-      radial-gradient(500px 300px at 30% 90%,rgba(71,140,103,.75),transparent 70%);
+      radial-gradient(520px 340px at 12% 8%,var(--color-crest),transparent 72%),
+      radial-gradient(640px 380px at 92% 30%,var(--color-crest),transparent 70%),
+      radial-gradient(700px 420px at 62% 112%,var(--color-crest),transparent 70%),
+      radial-gradient(500px 300px at 30% 90%,var(--color-timbre),transparent 70%);
     filter:blur(46px);
   }
   body::after{
     content:"";position:absolute;inset:0;z-index:0;
-    background:linear-gradient(180deg,rgba(12,29,27,.76),rgba(12,29,27,.70));
+    background:linear-gradient(180deg,var(--color-overlay),var(--color-overlay));
   }
 
   /* ── nav (logo only, on the aurora) ──────────────────────── */
@@ -44,7 +44,7 @@
     position:sticky;top:0;z-index:100;
     display:flex;align-items:center;justify-content:space-between;gap:20px;
     padding:18px 40px;
-    background:rgba(12,29,27,.55);border-bottom:1px solid rgba(227,239,230,.14);
+    background:var(--glass-1-bg);border-bottom:1px solid var(--glass-1-edge);
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   }
   .nav-logo{
@@ -71,7 +71,7 @@
     max-width:640px;margin:0 auto;padding:48px 24px 72px;width:100%;
   }
   .success-card{
-    background:var(--paper);border:1px solid rgba(227,239,230,.5);
+    background:var(--paper);border:1px solid var(--glass-2-edge);
     border-radius:24px;overflow:hidden;position:relative;
   }
   .success-card::before{content:none}
@@ -85,7 +85,7 @@
   }
   .check-circle::after{
     content:"";width:16px;height:9px;
-    border-left:2.5px solid #FFFFFF;border-bottom:2.5px solid #FFFFFF;
+    border-left:2.5px solid var(--color-white);border-bottom:2.5px solid var(--color-white);
     transform:rotate(-45deg) translate(1px,-2px);
   }
   .success-header h1{
@@ -110,7 +110,7 @@
   }
   .email-icon{
     width:44px;height:44px;border-radius:12px;flex:none;
-    background:var(--ground);border:1px solid rgba(38,91,70,.16);
+    background:var(--ground);border:1px solid var(--color-border-subtle);
     display:flex;align-items:center;justify-content:center;font-size:20px;
   }
   .email-text{font-size:14px;color:var(--mu);line-height:1.6}
@@ -132,7 +132,7 @@
   .step:last-child{margin-bottom:0}
   .step-num{
     width:28px;height:28px;border-radius:50%;flex:none;
-    background:transparent;border:1.5px solid rgba(38,91,70,.35);
+    background:transparent;border:1.5px solid var(--color-border-default);
     color:var(--carrier);font-family:var(--font-family);font-weight:500;font-size:12px;
     display:flex;align-items:center;justify-content:center;
   }
@@ -149,7 +149,7 @@
   /* SMS add-on banner — hidden unless the session is an add-on purchase */
   .addon-banner{
     display:none;
-    background:var(--ground);border:1px solid rgba(38,91,70,.3);
+    background:var(--ground);border:1px solid var(--color-border-default);
     border-radius:12px;padding:18px 20px;margin-bottom:24px;
   }
   .addon-banner .addon-title{font-size:15px;font-weight:700;color:var(--carrier);margin-bottom:4px}
@@ -160,7 +160,7 @@
     font-size:14px;color:var(--onDarkSoft);text-decoration:none;
     transition:color .2s ease;
   }
-  .home-link:hover{color:#FFFFFF}
+  .home-link:hover{color:var(--color-white)}
 
   a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
     outline:2px solid var(--carrier);outline-offset:3px;border-radius:6px;

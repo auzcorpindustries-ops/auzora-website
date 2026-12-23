@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -15,10 +15,10 @@
 <link rel="stylesheet" href="/assets/css/brand-tokens.css">
 <style>
   :root{
-    --lowend:#0C1D1B; --under:#12332A; --carrier:#265B46; --pulse:#478C67;
-    --tint:#7CBC8B; --ground:#E3EFE6; --paper:#FAFAF6;
-    --ink:#0C1D1B; --mu:#4A5E57; --sub:#5B6E67;
-    --onDark:#E3EFE6; --onDarkMu:#A9BDB2; --onDarkSoft:#D6E6DA;
+    --lowend:var(--color-sub); --under:var(--color-drone); --carrier:var(--color-timbre); --pulse:var(--color-action-hover);
+    --tint:var(--color-crest); --ground:var(--color-hush); --paper:var(--color-ground);
+    --ink:var(--color-text); --mu:var(--color-text-muted); --sub:var(--color-cue);
+    --onDark:var(--color-hush); --onDarkMu:var(--color-mute); --onDarkSoft:var(--color-hush);
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   html,body{min-height:100%}
@@ -34,15 +34,15 @@
   body::before{
     content:"";position:absolute;inset:0;z-index:0;
     background:
-      radial-gradient(520px 340px at 12% 8%,rgba(124,188,139,.9),transparent 72%),
-      radial-gradient(640px 380px at 92% 30%,rgba(124,188,139,.8),transparent 70%),
-      radial-gradient(700px 420px at 62% 112%,rgba(124,188,139,.8),transparent 70%),
-      radial-gradient(500px 300px at 30% 90%,rgba(71,140,103,.75),transparent 70%);
+      radial-gradient(520px 340px at 12% 8%,var(--color-crest),transparent 72%),
+      radial-gradient(640px 380px at 92% 30%,var(--color-crest),transparent 70%),
+      radial-gradient(700px 420px at 62% 112%,var(--color-crest),transparent 70%),
+      radial-gradient(500px 300px at 30% 90%,var(--color-timbre),transparent 70%);
     filter:blur(46px);
   }
   body::after{
     content:"";position:absolute;inset:0;z-index:0;
-    background:linear-gradient(180deg,rgba(12,29,27,.76),rgba(12,29,27,.70));
+    background:linear-gradient(180deg,var(--color-overlay),var(--color-overlay));
   }
   .redirect-box{
     position:relative;z-index:2;
@@ -53,7 +53,7 @@
   }
   .spinner{
     width:22px;height:22px;
-    border:2px solid rgba(227,239,230,.25);border-top-color:var(--tint);
+    border:2px solid var(--glass-1-edge);border-top-color:var(--tint);
     border-radius:50%;animation:azspin .9s linear infinite;margin:0 auto 20px;
   }
   @keyframes azspin{to{transform:rotate(360deg)}}
@@ -73,7 +73,7 @@
     font-family:var(--font-family);font-size:16px;font-weight:600;text-decoration:none;
     transition:background .2s ease,border-color .2s ease;
   }
-  .redirect-btn:hover{background:#8FCCA0;border-color:#8FCCA0}
+  .redirect-btn:hover{background:var(--color-echo);border-color:var(--color-echo)}
   a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
     outline:2px solid var(--tint);outline-offset:3px;border-radius:6px;
   }
