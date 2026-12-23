@@ -4,10 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0C1D1B" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" />
   <link rel="icon" type="image/png" href="/logo.png" />
 <title>Sonello — Live Demo</title>
+<link rel="stylesheet" href="/assets/css/brand-tokens.css">
 <style>
   /* ============================================================
      Sonello — Frequency design system (live demo page)
@@ -20,15 +19,12 @@
     --line:rgba(38,91,70,.12); --line2:rgba(38,91,70,.22);
     --onDark:#E3EFE6; --onDarkMu:#A9BDB2; --onDarkSoft:#D6E6DA;
     --sweep:linear-gradient(135deg,#0C1D1B 0%,#265B46 60%,#7CBC8B 100%);
-    --font-display:'Outfit',system-ui,sans-serif;
-    --font-ui:'Hanken Grotesk',system-ui,sans-serif;
-    --font-mono:'JetBrains Mono',ui-monospace,monospace;
     --shadow:0 1px 2px rgba(12,29,27,.05),0 8px 24px rgba(12,29,27,.06);
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;scroll-padding-top:88px}
-  body{background:var(--paper);color:var(--ink);font-family:var(--font-ui);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  h1,h2,h3,h4{font-family:var(--font-display);font-weight:500;letter-spacing:-.02em;line-height:1.1}
+  body{background:var(--paper);color:var(--ink);font:var(--font-body);letter-spacing:var(--tracking-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,h4{font-family:var(--font-family);font-weight:500;letter-spacing:-.02em;line-height:1.1}
   a{color:inherit;text-decoration:none}
   img{max-width:100%}
   a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--carrier);outline-offset:3px;border-radius:6px}
@@ -56,7 +52,7 @@
     background:rgba(12,29,27,.72);border-bottom:1px solid rgba(227,239,230,.14);
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   }
-  .nav-logo{font-family:var(--font-display);font-weight:300;font-size:25px;letter-spacing:.01em;color:var(--onDark)}
+  .nav-logo{font-family:var(--font-family);font-weight:300;font-size:25px;letter-spacing:.01em;color:var(--onDark)}
   .nav-cta{
     display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;
     border-radius:999px;background:var(--tint);border:1px solid var(--tint);
@@ -73,13 +69,13 @@
   .hero-badge{
     display:inline-flex;align-items:center;gap:9px;
     background:rgba(12,29,27,.42);border:1px solid rgba(227,239,230,.22);
-    border-radius:999px;padding:7px 16px;font-family:var(--font-mono);
+    border-radius:999px;padding:7px 16px;font-family:var(--font-family);
     font-size:11px;letter-spacing:.14em;text-transform:uppercase;
     color:var(--onDarkSoft);margin-bottom:28px;
   }
   .pulse{width:8px;height:8px;background:var(--tint);border-radius:50%;animation:pulse 2s infinite;flex:none}
   @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(1.3)}}
-  .hero h1{font-size:clamp(38px,5.4vw,72px);color:var(--onDark);margin-bottom:20px;text-wrap:balance}
+  .hero h1{font:var(--font-display);letter-spacing:var(--tracking-display);line-height:1.05;color:var(--onDark);margin-bottom:20px;text-wrap:balance}
   .hero h1 span{color:var(--tint)}
   .hero p{font-size:18px;line-height:1.6;color:var(--onDarkSoft);max-width:560px;margin:0 auto 40px}
 
@@ -90,8 +86,8 @@
     box-shadow:0 24px 60px rgba(0,0,0,.24);
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   }
-  .call-label{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--carrier);margin-bottom:12px}
-  .phone-number{font-family:var(--font-display);font-size:clamp(28px,5vw,40px);font-weight:500;letter-spacing:-.02em;color:var(--ink);margin-bottom:8px}
+  .call-label{font-family:var(--font-family);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--carrier);margin-bottom:12px}
+  .phone-number{font-family:var(--font-family);font-size:clamp(28px,5vw,40px);font-weight:500;letter-spacing:-.02em;color:var(--ink);margin-bottom:8px}
   .phone-sub{font-size:13.5px;color:var(--mu);margin-bottom:24px}
   .call-btn{
     display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:48px;
@@ -106,11 +102,11 @@
   section{padding:96px 40px;max-width:1120px;margin:0 auto}
   .section-label{
     display:inline-flex;align-items:center;gap:10px;
-    font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;
+    font-family:var(--font-family);font-size:11px;letter-spacing:.14em;
     text-transform:uppercase;color:var(--carrier);margin-bottom:14px;
   }
   .section-label::before{content:"";width:20px;height:1px;background:currentColor;opacity:.7}
-  .section-title{font-size:clamp(30px,3.4vw,46px);color:var(--ink);margin-bottom:16px;text-wrap:balance}
+  .section-title{font:var(--font-h2);letter-spacing:var(--tracking-h2);color:var(--ink);margin-bottom:16px;text-wrap:balance}
   .section-sub{font-size:16.5px;line-height:1.6;color:var(--mu);max-width:560px;margin-bottom:44px}
 
   .features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
@@ -134,7 +130,7 @@
   .step:last-child::after{display:none}
   .step-num{
     width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    font-family:var(--font-mono);font-size:14px;font-weight:500;color:var(--carrier);
+    font-family:var(--font-family);font-size:14px;font-weight:500;color:var(--carrier);
     background:var(--ground);margin:0 auto 14px;
   }
   .step h3{font-size:16px;margin-bottom:6px}
@@ -157,7 +153,7 @@
     display:inline-flex;align-items:center;gap:7px;
     background:rgba(38,91,70,.08);border:1px solid rgba(38,91,70,.22);
     border-radius:999px;padding:4px 11px;
-    font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;
+    font-family:var(--font-family);font-size:10.5px;letter-spacing:.12em;
     text-transform:uppercase;color:var(--carrier);
   }
   .live-badge .pulse{background:var(--carrier);width:7px;height:7px}
@@ -189,7 +185,7 @@
 
   /* closing CTA */
   .cta-section{text-align:center;padding:96px 24px}
-  .cta-section h2{font-size:clamp(30px,4vw,46px);color:var(--onDark);margin-bottom:16px;text-wrap:balance}
+  .cta-section h2{font:var(--font-h2);letter-spacing:var(--tracking-h2);color:var(--onDark);margin-bottom:16px;text-wrap:balance}
   .cta-section p{font-size:16.5px;color:var(--onDarkSoft);margin-bottom:32px}
   .cta-btn{
     display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 28px;
@@ -219,7 +215,6 @@
     .steps{border-radius:16px}
   }
   @media (max-width:390px){
-    .hero h1{font-size:38px}
     .hero p{font-size:16px}
     .phone-number{font-size:26px;letter-spacing:0}
   }

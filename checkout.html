@@ -4,8 +4,6 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="theme-color" content="#0C1D1B"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" />
   <link rel="icon" type="image/png" href="/logo.png" />
 <title>Checkout — Sonello</title>
 <!-- Legacy bookmark shim (ticket zeus_1788214888355_14fc36fe): the old
@@ -13,22 +11,20 @@
      index.html#pricing with per-plan tier lists. This page carries the
      ?plan= param into the new deep link and redirects immediately. -->
 <noscript><meta http-equiv="refresh" content="0;url=/index.html#pricing"/></noscript>
+<link rel="stylesheet" href="/assets/css/brand-tokens.css">
 <style>
   :root{
     --lowend:#0C1D1B; --under:#12332A; --carrier:#265B46; --pulse:#478C67;
     --tint:#7CBC8B; --ground:#E3EFE6; --paper:#FAFAF6;
     --ink:#0C1D1B; --mu:#4A5E57; --sub:#5B6E67;
     --onDark:#E3EFE6; --onDarkMu:#A9BDB2; --onDarkSoft:#D6E6DA;
-    --font-display:'Outfit',system-ui,sans-serif;
-    --font-ui:'Hanken Grotesk',system-ui,sans-serif;
-    --font-mono:'JetBrains Mono',ui-monospace,monospace;
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   html,body{min-height:100%}
   html{overflow-x:hidden}
   body{
     background:var(--lowend);color:var(--onDark);
-    font-family:var(--font-ui);
+    font:var(--font-body);letter-spacing:var(--tracking-body);
     min-height:100vh;display:flex;align-items:center;justify-content:center;
     padding:24px;position:relative;overflow:hidden;isolation:isolate;
     -webkit-font-smoothing:antialiased;
@@ -62,12 +58,11 @@
   }
   @keyframes azspin{to{transform:rotate(360deg)}}
   .redirect-label{
-    font-family:var(--font-mono);font-size:11px;font-weight:500;
+    font-family:var(--font-family);font-size:11px;font-weight:500;
     text-transform:uppercase;letter-spacing:.14em;color:var(--tint);margin-bottom:12px;
   }
   .redirect-title{
-    font-family:var(--font-display);font-size:clamp(26px,4vw,34px);font-weight:500;
-    letter-spacing:-.02em;line-height:1.15;color:var(--onDark);
+    font:var(--font-h1);letter-spacing:var(--tracking-h1);line-height:1.15;color:var(--onDark);
     margin-bottom:12px;text-wrap:balance;
   }
   .redirect-sub{font-size:15px;line-height:1.6;color:var(--onDarkSoft);margin-bottom:26px}
@@ -75,7 +70,7 @@
     display:inline-flex;align-items:center;justify-content:center;
     height:48px;padding:0 30px;border-radius:999px;
     background:var(--tint);border:1px solid var(--tint);color:var(--lowend);
-    font-family:var(--font-ui);font-size:16px;font-weight:600;text-decoration:none;
+    font-family:var(--font-family);font-size:16px;font-weight:600;text-decoration:none;
     transition:background .2s ease,border-color .2s ease;
   }
   .redirect-btn:hover{background:#8FCCA0;border-color:#8FCCA0;box-shadow:none}
@@ -84,7 +79,6 @@
   }
   @media (max-width:390px){
     .redirect-box{padding:34px 22px}
-    .redirect-title{font-size:24px}
     .redirect-sub{font-size:14.5px}
   }
   @media (prefers-reduced-motion:reduce){
