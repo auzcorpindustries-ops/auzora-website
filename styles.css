@@ -26,6 +26,30 @@
   --gradient: linear-gradient(135deg, var(--blue), var(--purple), var(--pink), var(--orange), var(--red));
   --gradient-border: linear-gradient(135deg, var(--blue), var(--purple), var(--pink), var(--orange), var(--red));
   --nav-h: 72px;
+
+  /* Sonello brand focus ring (brand Rule #8: never remove focus outlines).
+     Mirrors assets/css/brand-tokens.css for pages that load styles.css
+     without it (docs microsite). Light: Timbre #146B55 on white; dark:
+     Echo #A8EBCF on Sub #071A1C. */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --color-focus-ring: #146B55;
+  --color-focus-ring-offset: #FFFFFF;
+}
+
+/* Dark-mode ring flips only on an explicit dark theme — never on OS-dark while
+   the page itself stays light (this sheet has no dark page theme), which would
+   put a low-contrast Echo ring on a white ground. Mirrors brand-tokens.css. */
+:root[data-theme="dark"] {
+  --color-focus-ring: #A8EBCF;
+  --color-focus-ring-offset: #071A1C;
+}
+
+/* keyboard focus — 2px brand ring on every interactive control (brand Rule #8). */
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 html {
@@ -761,7 +785,6 @@ img { display: block; max-width: 100%; }
   font-family: inherit;
   transition: var(--transition);
   resize: vertical;
-  outline: none;
 }
 
 .form-group input::placeholder,
