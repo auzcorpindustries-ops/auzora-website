@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,13 +15,14 @@
      Self-contained: no external global sheet is loaded here.
      ============================================================ */
   :root{
-    --lowend:#0C1D1B; --under:#12332A; --carrier:#265B46; --pulse:#478C67;
-    --tint:#7CBC8B; --ground:#E3EFE6; --paper:#FAFAF6;
-    --card:#FFFFFF; --card2:#F3F7F3;
-    --ink:#0C1D1B; --mu:#4A5E57; --sub:#5B6E67;
-    --line:rgba(38,91,70,.12); --line2:rgba(38,91,70,.22);
-    --onDark:#E3EFE6; --onDarkMu:#A9BDB2;
-    --sweep:linear-gradient(135deg,#0C1D1B 0%,#265B46 60%,#7CBC8B 100%);
+    --lowend:var(--color-sub); --under:var(--color-drone); --carrier:var(--color-timbre); --pulse:var(--color-action-hover);
+    --tint:var(--color-crest); --ground:var(--color-hush); --paper:var(--color-ground);
+    --card:var(--color-white); --card2:var(--color-room);
+    --ink:var(--color-text); --mu:var(--color-text-muted); --sub:var(--color-cue);
+    --line:var(--color-border-subtle); --line2:var(--color-border-default);
+    --onDark:var(--color-hush); --onDarkMu:var(--color-mute);
+    --sweep:linear-gradient(135deg,var(--color-sub) 0%,var(--color-timbre) 60%,var(--color-crest) 100%);
+    --shadow:0 1px 2px rgb(7 26 28 / .05),0 14px 34px rgb(7 26 28 / .07);
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;scroll-padding-top:96px}
@@ -41,7 +42,7 @@
   /* ── nav (light) ─────────────────────────────────────────── */
   .nav{
     position:sticky;top:0;z-index:100;
-    background:rgba(250,250,246,.92);
+    background:var(--color-surface);
     border-bottom:1px solid var(--line);
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     transition:background .2s ease,border-color .2s ease;
@@ -63,9 +64,9 @@
   .nav-cta{
     display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;
     border-radius:999px;background:var(--carrier);border:1px solid var(--carrier);
-    color:#EAF3EC;font-size:15px;font-weight:600;transition:background .2s ease,border-color .2s ease;
+    color:var(--color-hush);font-size:15px;font-weight:600;transition:background .2s ease,border-color .2s ease;
   }
-  .nav-cta:hover{background:#2E6B52;border-color:#2E6B52}
+  .nav-cta:hover{background:var(--color-action-hover);border-color:var(--color-action-hover)}
 
   /* ── two-column layout ───────────────────────────────────── */
   .sn-contact-grid{
@@ -81,7 +82,7 @@
   }
   .contact-hero .badge{
     display:inline-flex;align-items:center;gap:9px;
-    background:var(--ground);border:1px solid rgba(38,91,70,.18);
+    background:var(--ground);border:1px solid var(--color-border-default);
     border-radius:999px;padding:7px 15px;margin-bottom:26px;
     font-family:var(--font-family);font-size:11px;letter-spacing:.14em;
     text-transform:uppercase;color:var(--carrier);
@@ -102,7 +103,7 @@
   .trust-item svg{
     width:36px;height:36px;padding:9px;flex:none;
     border-radius:10px;background:var(--ground);color:var(--carrier);
-    border:1px solid rgba(38,91,70,.14);
+    border:1px solid var(--color-border-subtle);
   }
 
   /* right column — form card */
@@ -128,7 +129,7 @@
   }
   .form-group input::placeholder,.form-group textarea::placeholder{color:var(--sub);opacity:1}
   .form-group input:focus,.form-group select:focus,.form-group textarea:focus{
-    border:2px solid var(--color-border-focus);background:#FFFFFF;
+    border:2px solid var(--color-border-focus);background:var(--color-white);
   }
   .form-group textarea{resize:vertical;min-height:120px}
   .form-group select{
@@ -139,11 +140,11 @@
   .submit-btn{
     width:100%;margin-top:20px;height:48px;padding:0 28px;
     display:inline-flex;align-items:center;justify-content:center;gap:10px;
-    border:none;border-radius:999px;background:var(--carrier);color:#EAF3EC;
+    border:none;border-radius:999px;background:var(--carrier);color:var(--color-hush);
     font-family:var(--font-family);font-size:16px;font-weight:600;letter-spacing:.01em;
     cursor:pointer;transition:background .2s ease;
   }
-  .submit-btn:hover{background:#2E6B52;transform:none}
+  .submit-btn:hover{background:var(--color-action-hover);transform:none}
   .submit-btn:active{transform:none}
   .submit-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
 
@@ -159,7 +160,7 @@
 
   .spinner{
     display:none;width:18px;height:18px;
-    border:2px solid rgba(255,255,255,.35);border-top-color:#FFFFFF;
+    border:2px solid var(--glass-2-edge);border-top-color:var(--color-white);
     border-radius:50%;animation:spin .7s linear infinite;margin:0 auto;
   }
   .submit-btn.loading .btn-text{display:none}
@@ -335,7 +336,7 @@
       if (!name || !email || !message) {
         // Simple shake on required fields
         [document.getElementById('name'), document.getElementById('email'), document.getElementById('message')]
-          .forEach(el => { if (!el.value.trim()) el.style.borderColor = '#9C3B2F'; });
+          .forEach(el => { if (!el.value.trim()) el.style.borderColor = 'var(--color-error)'; });
         return;
       }
 

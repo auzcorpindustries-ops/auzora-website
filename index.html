@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -23,14 +23,15 @@
      Tokens first: every colour/font below resolves from :root.
      ============================================================ */
   :root{
-    --lowend:#0C1D1B; --under:#12332A; --carrier:#265B46; --pulse:#478C67;
-    --tint:#7CBC8B; --ground:#E3EFE6; --paper:#FAFAF6;
-    --card:#FFFFFF; --card2:#F3F7F3; --hover:#EEF4EF;
-    --ink:#0C1D1B; --mu:#4A5E57; --sub:#5B6E67;
-    --line:rgba(38,91,70,.12); --line2:rgba(38,91,70,.22);
-    --onDark:#E3EFE6; --onDarkMu:#A9BDB2; --onDarkSub:#7F958A; --onDarkSoft:#D6E6DA;
-    --warn:#8A5A12; --warnbg:#F6EBD3; --bad:#9C3B2F; --badbg:#F6DDD8;
-    --sweep:linear-gradient(135deg,#0C1D1B 0%,#265B46 60%,#7CBC8B 100%);
+    --lowend:var(--color-sub); --under:var(--color-drone); --carrier:var(--color-timbre); --pulse:var(--color-action-hover);
+    --tint:var(--color-crest); --ground:var(--color-hush); --paper:var(--color-ground);
+    --card:var(--color-white); --card2:var(--color-room); --hover:var(--color-hush);
+    --ink:var(--color-text); --mu:var(--color-text-muted); --sub:var(--color-cue);
+    --line:var(--color-border-subtle); --line2:var(--color-border-default);
+    --onDark:var(--color-hush); --onDarkMu:var(--color-mute); --onDarkSub:var(--color-fader); --onDarkSoft:var(--color-hush);
+    --warn:var(--color-warning); --warnbg:var(--color-room); --bad:var(--color-error); --badbg:var(--color-room);
+    --sweep:linear-gradient(135deg,var(--color-sub) 0%,var(--color-timbre) 60%,var(--color-crest) 100%);
+    --shadow:0 1px 2px rgb(7 26 28 / .05),0 8px 24px rgb(7 26 28 / .06);
     --nav-h:80px;
   }
 
@@ -60,24 +61,24 @@
   .aurora::before{
     content:"";position:absolute;inset:-10%;z-index:0;
     background:
-      radial-gradient(520px 340px at 12% 8%,rgba(124,188,139,.9),transparent 72%),
-      radial-gradient(640px 380px at 92% 30%,rgba(124,188,139,.8),transparent 70%),
-      radial-gradient(700px 420px at 62% 112%,rgba(124,188,139,.8),transparent 70%),
-      radial-gradient(500px 300px at 30% 90%,rgba(71,140,103,.75),transparent 70%);
+      radial-gradient(520px 340px at 12% 8%,var(--color-crest),transparent 72%),
+      radial-gradient(640px 380px at 92% 30%,var(--color-crest),transparent 70%),
+      radial-gradient(700px 420px at 62% 112%,var(--color-crest),transparent 70%),
+      radial-gradient(500px 300px at 30% 90%,var(--color-timbre),transparent 70%);
     filter:blur(46px);
   }
   .aurora::after{
     content:"";position:absolute;inset:0;z-index:0;
-    background:linear-gradient(180deg,rgba(12,29,27,.05),rgba(12,29,27,.25));
+    background:linear-gradient(180deg,var(--color-overlay),var(--color-overlay));
   }
   .aurora>*{position:relative;z-index:2}
   /* contrast layer: text sits on a darkened field over the aurora */
   .aurora>.sn-hero-bg{
     position:absolute;inset:0;z-index:1;display:block;pointer-events:none;
-    background:linear-gradient(180deg,rgba(12,29,27,.76),rgba(12,29,27,.70));
+    background:linear-gradient(180deg,var(--color-overlay),var(--color-overlay));
   }
   .glass{
-    background:rgba(12,29,27,.42);border:1px solid rgba(227,239,230,.22);
+    background:var(--glass-1-bg);border:1px solid var(--glass-1-edge);
     border-radius:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   }
 
@@ -105,16 +106,16 @@
   .sn-mark{width:24px;height:27px;display:block;color:var(--tint);flex:none}
   .sn-navlinks{display:flex;align-items:center;gap:30px;font-size:15px;font-weight:500;color:var(--onDarkSoft)}
   .sn-navlinks a{transition:color .2s ease}
-  .sn-navlinks a:hover{color:#FFFFFF}
+  .sn-navlinks a:hover{color:var(--color-white)}
   .sn-nav-badge{
     font-family:var(--font-family);font-size:9px;letter-spacing:.12em;
     margin-left:6px;padding:2px 5px;border-radius:4px;
-    background:rgba(124,188,139,.18);color:var(--tint);vertical-align:2px;
+    background:var(--glass-1-bg);color:var(--tint);vertical-align:2px;
   }
   .sn-navactions{display:flex;align-items:center;gap:12px;flex:none}
   .sn-signin{
     display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 20px;
-    border-radius:999px;border:1px solid rgba(227,239,230,.32);color:var(--onDark);
+    border-radius:999px;border:1px solid var(--glass-1-edge);color:var(--onDark);
     font-weight:600;font-size:15px;transition:background .2s ease;white-space:nowrap;flex:none;
   }
   .sn-signin:hover{background:rgba(227,239,230,.10)}
@@ -123,7 +124,7 @@
     border-radius:999px;background:var(--tint);border:1px solid var(--tint);
     color:var(--lowend);font-weight:600;font-size:15px;transition:background .2s ease;white-space:nowrap;flex:none;
   }
-  .sn-cta:hover{background:#8FCCA0;border-color:#8FCCA0}
+  .sn-cta:hover{background:var(--color-echo);border-color:var(--color-echo)}
 
   /* ── hero ─────────────────────────────────────────────────── */
   .sn-hero{padding-bottom:96px}
@@ -136,7 +137,7 @@
   .sn-hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
   .sn-hero-badge{
     display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 12px;border-radius:999px;
-    background:rgba(12,29,27,.34);border:1px solid rgba(227,239,230,.20);
+    background:var(--glass-1-bg);border:1px solid var(--glass-1-edge);
     color:var(--onDarkSoft);font-size:12.5px;font-weight:500;
   }
   .sn-hero-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--tint);flex:none}
@@ -149,16 +150,16 @@
     background:var(--tint);border:1px solid var(--tint);color:var(--lowend);font-weight:600;font-size:16px;
     transition:background .2s ease;
   }
-  .sn-ctas .primary:hover{background:#8FCCA0;border-color:#8FCCA0}
+  .sn-ctas .primary:hover{background:var(--color-echo);border-color:var(--color-echo)}
   .sn-ctas .secondary{
     display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:999px;
-    background:transparent;border:1px solid rgba(227,239,230,.30);color:var(--onDark);font-weight:600;font-size:16px;
+    background:transparent;border:1px solid var(--glass-1-edge);color:var(--onDark);font-weight:600;font-size:16px;
     transition:background .2s ease;
   }
   .sn-ctas .secondary:hover{background:rgba(227,239,230,.10)}
   .sn-call-link{
     display:inline-flex;align-items:center;gap:14px;margin-top:28px;padding:10px 18px 10px 10px;
-    border-radius:999px;background:rgba(12,29,27,.42);border:1px solid rgba(227,239,230,.20);
+    border-radius:999px;background:var(--glass-1-bg);border:1px solid var(--glass-1-edge);
     backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   }
   .sn-call-link .avatar{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:none}
@@ -187,7 +188,7 @@
   .sn-chat-header .sub{font-size:12px;color:var(--onDarkMu)}
   .sn-chat-live{
     font-family:var(--font-family);font-size:10px;letter-spacing:.12em;color:var(--tint);
-    border:1px solid rgba(124,188,139,.35);border-radius:999px;padding:3px 8px;flex:none;
+    border:1px solid var(--glass-1-edge);border-radius:999px;padding:3px 8px;flex:none;
   }
   .sn-call-wave{display:flex;align-items:center;justify-content:center;gap:3px;height:44px;padding:0 20px;border-bottom:1px solid rgba(227,239,230,.10)}
   .sn-call-wave span{display:block;width:3px;border-radius:2px;background:var(--tint);opacity:.85;height:8px;animation:wave 1.2s ease-in-out infinite}
@@ -246,7 +247,7 @@
   }
   .sn-why-icon{
     width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
-    background:rgba(124,188,139,.16);color:var(--tint);font-size:19px;margin-bottom:16px;
+    background:var(--glass-1-bg);color:var(--tint);font-size:19px;margin-bottom:16px;
   }
   .sn-why-kicker{
     font-family:var(--font-family);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
@@ -342,10 +343,10 @@
   .sn-pricing-btn{
     display:inline-flex;align-items:center;justify-content:center;width:100%;height:44px;
     margin-top:16px;border-radius:999px;border:1px solid var(--carrier);
-    background:var(--carrier);color:#EAF3EC;font-size:15px;font-weight:600;cursor:pointer;
+    background:var(--carrier);color:var(--color-hush);font-size:15px;font-weight:600;cursor:pointer;
     transition:background .2s ease;
   }
-  .sn-pricing-btn:hover{background:#2E6B52;border-color:#2E6B52}
+  .sn-pricing-btn:hover{background:var(--color-action-hover);border-color:var(--color-action-hover)}
   .sn-pricing-btn.disabled{opacity:.6;cursor:progress}
   .sn-card-sms{
     margin-top:18px;padding-top:18px;border-top:1px solid var(--line);
@@ -380,7 +381,7 @@
   .sn-pricing-card[data-plan="standard"] .sn-pricing-btn{
     background:var(--tint);border-color:var(--tint);color:var(--lowend);
   }
-  .sn-pricing-card[data-plan="standard"] .sn-pricing-btn:hover{background:#8FCCA0;border-color:#8FCCA0}
+  .sn-pricing-card[data-plan="standard"] .sn-pricing-btn:hover{background:var(--color-echo);border-color:var(--color-echo)}
   .sn-pricing-card[data-plan="standard"] .sn-card-sms{border-top-color:rgba(227,239,230,.16)}
   .sn-pricing-card[data-plan="standard"] .sn-sms-note{color:var(--onDarkMu)}
   .sn-pricing-card[data-plan="standard"] .sn-sms-row label{color:var(--onDark)}
@@ -389,7 +390,7 @@
   }
   .sn-pricing-card[data-plan="standard"] .sn-sms-total{color:var(--tint)}
   .sn-pricing-card[data-plan="standard"] .sn-sms-error{color:#F0A598}
-  .sn-pricing-card[data-plan="standard"] .sn-sms-select option{color:var(--ink);background:#FFFFFF}
+  .sn-pricing-card[data-plan="standard"] .sn-sms-select option{color:var(--ink);background:var(--color-white)}
 
   /* ── FAQ (two columns) ────────────────────────────────────── */
   .sn-faq-wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
@@ -420,7 +421,7 @@
   .sn-contact-band .sn-section-lead{color:var(--onDarkSoft)}
   .sn-contact-card{
     margin-top:36px;padding:32px;border-radius:22px;
-    background:rgba(250,250,246,.96);border:1px solid rgba(227,239,230,.5);
+    background:var(--color-surface);border:1px solid var(--glass-2-edge);
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   }
   .sn-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -441,10 +442,10 @@
   .sn-submit-btn{
     display:inline-flex;align-items:center;justify-content:center;width:100%;height:48px;
     margin-top:22px;border-radius:999px;border:1px solid var(--carrier);background:var(--carrier);
-    color:#EAF3EC;font-family:var(--font-family);font-size:16px;font-weight:600;cursor:pointer;
+    color:var(--color-hush);font-family:var(--font-family);font-size:16px;font-weight:600;cursor:pointer;
     transition:background .2s ease;
   }
-  .sn-submit-btn:hover{background:#2E6B52;border-color:#2E6B52}
+  .sn-submit-btn:hover{background:var(--color-action-hover);border-color:var(--color-action-hover)}
 
   /* ── footer (Low End, four columns) ───────────────────────── */
   .sn-footer{background:var(--lowend);color:var(--onDarkMu);padding:64px 0 32px}
@@ -468,7 +469,7 @@
   .sn-footer-col a:hover{color:var(--onDark)}
   .sn-footer-bottom{
     max-width:1200px;margin:40px auto 0;padding:20px 40px 0;
-    border-top:1px solid rgba(227,239,230,.14);
+    border-top:1px solid var(--glass-1-edge);
     display:flex;align-items:center;justify-content:space-between;gap:16px;
     font-size:13px;color:var(--onDarkSub);
   }
