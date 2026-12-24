@@ -42,8 +42,8 @@ const ALL_KEYS = [...PLAN_KEYS, ...SMS_KEYS];
 
 // ── index.html: pricing section structure (PRICING-4 rebuild) ────────────────
 describe('index.html pricing section structure (PRICING-4 rebuild)', () => {
-  const includedBlock = extractBlock('<div class="az-included">', '<div class="az-pricing">');
-  const cardsBlock = extractBlock('<div class="az-pricing">', '<p class="az-pricing-note">');
+  const includedBlock = extractBlock('<div class="sn-included">', '<div class="sn-pricing">');
+  const cardsBlock = extractBlock('<div class="sn-pricing">', '<p class="sn-pricing-note">');
 
   test('shared "Every plan includes" panel renders ABOVE the plan cards', () => {
     expect(includedBlock).not.toBeNull();
@@ -64,15 +64,15 @@ describe('index.html pricing section structure (PRICING-4 rebuild)', () => {
 
   test('exactly 3 plan cards differing only by price, minutes, and CTA', () => {
     expect(cardsBlock).not.toBeNull();
-    const cards = cardsBlock.match(/<div class="az-pricing-card starter" data-plan="(?:basic|standard|enterprise)"/g) || [];
+    const cards = cardsBlock.match(/<div class="sn-pricing-card starter" data-plan="(?:basic|standard|enterprise)"/g) || [];
     expect(cards.length).toBe(3);
     // No per-plan feature lists — the suite lives in the shared panel.
-    expect(cardsBlock).not.toContain('az-pricing-features');
+    expect(cardsBlock).not.toContain('sn-pricing-features');
     // SIGNUP-BUNDLE: the plan CTA is a button (it mints a composed session
     // through the API) — the retired Payment-Link hrefs are gone entirely.
-    const ctas = [...cardsBlock.matchAll(/<button type="button" id="az-plan-cta-(basic|standard|enterprise)" class="az-pricing-btn starter" data-plan="\1">/g)];
+    const ctas = [...cardsBlock.matchAll(/<button type="button" id="sn-plan-cta-(basic|standard|enterprise)" class="sn-pricing-btn starter" data-plan="\1">/g)];
     expect(ctas.map((m) => m[1])).toEqual(PLAN_KEYS);
-    expect(cardsBlock).not.toMatch(/id="az-plan-cta-[a-z]+"[^>]*href=/);
+    expect(cardsBlock).not.toMatch(/id="sn-plan-cta-[a-z]+"[^>]*href=/);
     const prices = [...cardsBlock.matchAll(/<span class="price">(\$299|\$499|\$899)<\/span><span class="period">\/ month<\/span>/g)].map((m) => m[1]);
     expect(prices).toEqual(['$299', '$499', '$899']);
     const minutes = [...cardsBlock.matchAll(/(2,500|5,000|10,000) voice minutes included · Cancel anytime/g)].map((m) => m[1]);
@@ -82,11 +82,11 @@ describe('index.html pricing section structure (PRICING-4 rebuild)', () => {
   });
 
   test('PRICING-7: no standalone SMS block — one contextual dropdown per plan card', () => {
-    // The old standalone .az-sms-addon panel below the grid is gone entirely.
-    expect(html).not.toContain('class="az-sms-addon"');
-    expect(html).not.toContain('az-sms-addon-title');
-    expect(html).not.toContain('id="az-sms-select"');
-    expect(html).not.toContain('id="az-sms-btn"');
+    // The old standalone .sn-sms-addon panel below the grid is gone entirely.
+    expect(html).not.toContain('class="sn-sms-addon"');
+    expect(html).not.toContain('sn-sms-addon-title');
+    expect(html).not.toContain('id="sn-sms-select"');
+    expect(html).not.toContain('id="sn-sms-btn"');
     // Exactly one <select> per plan card (3 total).
     expect((html.match(/<select\b/g) || []).length).toBe(3);
     const options = [...cardsBlock.matchAll(/<option value="(sms_2500|sms_5000|sms_10000)"[^>]*>([^<]+)<\/option>/g)];
@@ -100,9 +100,9 @@ describe('index.html pricing section structure (PRICING-4 rebuild)', () => {
     // "Add SMS" button, no per-row "Coming Soon" badge, and the shared
     // SMS-only payment link survives only as rollback DATA in SMS_ADDONS,
     // never as a clickable href. SMS-only signup is impossible from this page.
-    expect(cardsBlock).not.toContain('az-sms-btn');
+    expect(cardsBlock).not.toContain('sn-sms-btn');
     expect(cardsBlock).not.toContain('>Add SMS<');
-    expect(html).not.toContain('az-sms-coming');
+    expect(html).not.toContain('sn-sms-coming');
     expect(
       (html.match(/href="https:\/\/buy\.stripe\.com\/14A14fdwI86Cenuf8I1ZS0f"/g) || []).length
     ).toBe(0);
@@ -110,8 +110,8 @@ describe('index.html pricing section structure (PRICING-4 rebuild)', () => {
 
   test('NO minutes-tier accordion remains', () => {
     expect(html).not.toContain('PRICING_TIERS');
-    expect(html).not.toContain('az-tier-panel');
-    expect(html).not.toContain('az-tier-row');
+    expect(html).not.toContain('sn-tier-panel');
+    expect(html).not.toContain('sn-tier-row');
     expect(html).not.toContain('renderTierPanel');
     expect(html).not.toContain('togglePricingPanel');
   });
@@ -167,7 +167,7 @@ describe('index.html PLANS / SMS_ADDONS (Q4 catalog, real payment links)', () =>
 
   test('SIGNUP-BUNDLE: the dropdown feeds the plan CTA and the CTA mints the session', () => {
     // The dropdown is the ONLY add-on control (a bundle option, not a purchase).
-    expect(html).toMatch(/\.az-sms-select\[data-plan\]/);
+    expect(html).toMatch(/\.sn-sms-select\[data-plan\]/);
     expect(html).toMatch(/select\.addEventListener\('change'/);
     expect(html).toMatch(/updateSmsTotal\(planKey\)/);
     // The CTA POSTs { plan, sms_sku } to the signup-checkout endpoint...
@@ -368,26 +368,26 @@ describe('netlify plugin stripe-link-mode', () => {
 
 // ── PRICING-7: contextual, plan-gated SMS add-on + radio-style selection ─────
 describe('PRICING-7 plan selection and contextual SMS add-on', () => {
-  const cardsBlock = extractBlock('<div class="az-pricing">', '<p class="az-pricing-note">');
+  const cardsBlock = extractBlock('<div class="sn-pricing">', '<p class="sn-pricing-note">');
 
   test('AC1: no SMS dropdown is revealed until a plan is selected', () => {
     // Every per-card add-on row ships hidden; no card starts selected.
-    const rows = cardsBlock.match(/<div class="az-card-sms" data-sms-row="(?:basic|standard|enterprise)" hidden>/g) || [];
+    const rows = cardsBlock.match(/<div class="sn-card-sms" data-sms-row="(?:basic|standard|enterprise)" hidden>/g) || [];
     expect(rows.length).toBe(3);
-    expect((cardsBlock.match(/class="az-pricing-card starter" data-plan="[a-z]+" aria-selected="false"/g) || []).length).toBe(3);
+    expect((cardsBlock.match(/class="sn-pricing-card starter" data-plan="[a-z]+" aria-selected="false"/g) || []).length).toBe(3);
     // No card is marked selected in the static markup.
-    expect(cardsBlock).not.toMatch(/az-pricing-card[^"]*selected/);
+    expect(cardsBlock).not.toMatch(/sn-pricing-card[^"]*selected/);
   });
 
   test('AC2: each card has its own Select control + hidden add-on row', () => {
     for (const key of PLAN_KEYS) {
-      expect(cardsBlock).toContain(`<button type="button" class="az-plan-select" data-plan="${key}" aria-pressed="false">Select</button>`);
-      expect(cardsBlock).toContain(`<div class="az-card-sms" data-sms-row="${key}" hidden>`);
+      expect(cardsBlock).toContain(`<button type="button" class="sn-plan-select" data-plan="${key}" aria-pressed="false">Select</button>`);
+      expect(cardsBlock).toContain(`<div class="sn-card-sms" data-sms-row="${key}" hidden>`);
       // SIGNUP-BUNDLE: the add-on row carries a dropdown + the combined total,
       // NOT a standalone SMS purchase button.
-      expect(cardsBlock).toContain(`id="az-sms-select-${key}"`);
-      expect(cardsBlock).toContain(`id="az-sms-total-${key}"`);
-      expect(cardsBlock).not.toContain(`id="az-sms-btn-${key}"`);
+      expect(cardsBlock).toContain(`id="sn-sms-select-${key}"`);
+      expect(cardsBlock).toContain(`id="sn-sms-total-${key}"`);
+      expect(cardsBlock).not.toContain(`id="sn-sms-btn-${key}"`);
     }
   });
 
@@ -398,7 +398,7 @@ describe('PRICING-7 plan selection and contextual SMS add-on', () => {
     expect(html).toMatch(/classList\.toggle\('selected', card\.dataset\.plan === planKey\)/);
     expect(html).toMatch(/row\.hidden = !on/);
     // Visibility is derived from the ONE selected card (never two rows open).
-    expect(html).toMatch(/const selected = document\.querySelector\('\.az-pricing-card\[data-plan\]\.selected'\)/);
+    expect(html).toMatch(/const selected = document\.querySelector\('\.sn-pricing-card\[data-plan\]\.selected'\)/);
   });
 
   test('AC3: the plan CTA sends { plan, sms_sku } and redirects to the session url', () => {
@@ -423,13 +423,13 @@ describe('PRICING-7 plan selection and contextual SMS add-on', () => {
   test('AC5(e): mode gating still applies to the checkout CTAs', () => {
     // The gate covers the session-mint CTA; the retired SMS button is gone.
     expect(html).toMatch(/if \(disabled\) setLinkDisabled\(btn, true\)/);
-    expect(html).not.toMatch(/az-sms-btn/);
-    expect(html).not.toMatch(/az-sms-coming/);
+    expect(html).not.toMatch(/sn-sms-btn/);
+    expect(html).not.toMatch(/sn-sms-coming/);
     // Plan CTA is de-emphasised until its card is selected.
     expect(html).toMatch(/setLinkDisabled\(cta, !on \|\| linkModeDisabled\(\)\)/);
   });
 
   test('AC: deep link pre-selects the named plan (not just scroll)', () => {
-    expect(html).toMatch(/if \(document\.querySelector\('\.az-pricing-card\[data-plan="' \+ key \+ '"\]'\)\) selectPlan\(key\)/);
+    expect(html).toMatch(/if \(document\.querySelector\('\.sn-pricing-card\[data-plan="' \+ key \+ '"\]'\)\) selectPlan\(key\)/);
   });
 });

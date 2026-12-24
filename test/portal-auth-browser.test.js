@@ -31,7 +31,7 @@
 // The audit's expected behavior says "reload while the API is unreachable must
 // fail closed" and "admin.html with a client token does not render admin nav".
 // The CURRENT pages trust the stored identity client-side: portal.html's
-// launchApp() and admin.html's auzora_auth restore render the shell BEFORE any
+// launchApp() and admin.html's sonello_auth restore render the shell BEFORE any
 // server validation, and neither page has a 401-logout (only portal.html has a
 // global 401 interceptor). This test-only ticket forbids application-code
 // changes, so those two scenarios are covered as DEVIATION-PINNING tests that
@@ -318,13 +318,13 @@ function seedPortalSession(token, clientRaw) {
   }, { token, clientRaw });
 }
 
-// admin.html stores its session in localStorage: auzora_auth flag + admin key.
+// admin.html stores its session in localStorage: sonello_auth flag + admin key.
 // Here the "stored key" is the CLIENT's portal token — the role-separation
 // scenario from the audit.
 function seedAdminStoredClientToken(page) {
   return page.addInitScript((token) => {
     try {
-      window.localStorage.setItem('auzora_auth', '1');
+      window.localStorage.setItem('sonello_auth', '1');
       window.localStorage.setItem('atlas_admin_key', token);
     } catch (e) { /* about:blank frame */ }
   }, VALID_TOKEN);
@@ -724,7 +724,7 @@ describeBrowser('portal + admin authentication gates — browser-level E2E (audi
   // ── 15. DEVIATION PIN — admin with a stored CLIENT token ──
   // The audit's expected behavior is "admin.html with a client token does not
   // render admin nav". admin.html AS SHIPPED restores the shell client-side
-  // from localStorage (auzora_auth === '1') with NO server validation and has
+  // from localStorage (sonello_auth === '1') with NO server validation and has
   // no 401-logout, so the nav DOES render while every data call is rejected
   // with 401 (zero client data crosses the gate). Fixing that is an
   // application-code change — forbidden by this test-only ticket — so this
@@ -748,6 +748,31 @@ describeBrowser('portal + admin authentication gates — browser-level E2E (audi
       const bodyText = await page.evaluate(() => document.body.textContent);
       expect(bodyText).not.toContain('Admin Seed Client A');
       expectNoExternalEgress(api);
+    });
+  });
+
+  // ── 16. MIGRATION — legacy auzora_auth session flag -> sonello_auth ──
+  // The Dec 2026 rebrand sweep renamed the admin session flag from
+  // 'auzora_auth' to 'sonello_auth'. An existing admin session stored under
+  // the old key must migrate transparently on load (copy to the new key,
+  // drop the old) so no one is logged out by the rename.
+  test('16. MIGRATION: legacy auzora_auth flag migrates to sonello_auth on admin load', async () => {
+    const api = createAuthMock();
+    const seedLegacyFlag = (page) => page.addInitScript(() => {
+      try {
+        window.localStorage.setItem('auzora_auth', '1');
+        window.localStorage.setItem('atlas_admin_key', 'e2e-admin-api-key');
+      } catch (e) { /* about:blank frame */ }
+    });
+    await withPage(api, seedLegacyFlag, async (page) => {
+      await loadAdmin(page);
+      await waitFor(async () => (await adminGateState(page)).appDisplay === 'block');
+      const migrated = await page.evaluate(() => ({
+        sonello: window.localStorage.getItem('sonello_auth'),
+        legacy: window.localStorage.getItem('auzora_auth'),
+      }));
+      expect(migrated.sonello).toBe('1');
+      expect(migrated.legacy).toBeNull();
     });
   });
 });

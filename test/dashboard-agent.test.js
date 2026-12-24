@@ -10,7 +10,7 @@ describe('buildAgentCard', () => {
 
   const baseClient = {
     twilio_number: '+15559876543',
-    agent_name: 'Auzora',
+    agent_name: 'Sonello',
     business_name: 'Demo Biz',
     voice_id: 'voice-1',
     office_hours: '9-5 M-F',
@@ -30,7 +30,7 @@ describe('buildAgentCard', () => {
     expect(html).toContain('+1 (555) 987-6543');
     expect(html).not.toContain('•••• 6543');
     expect(html).toContain('Sarah');
-    expect(html).toContain('Auzora');
+    expect(html).toContain('Sonello');
     expect(html).toContain('Demo Biz');
     expect(html).toContain('ON');
     expect(html).toContain('Native');

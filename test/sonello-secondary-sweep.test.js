@@ -57,12 +57,12 @@ describe('Sonello RB-4: secondary pages brand sweep', () => {
     expect(html).toContain('Back to sonello.ai');
     expect(html).toContain('attached to <strong>Sonello</strong> account:');
     expect(html).toContain('sent to <strong>Sonello</strong> at:');
-    // KEEP: must keep matching the email atlas-ai actually sends today.
-    expect(html).toContain('Look for an email from <strong>Auzora</strong>');
-    expect(html).toContain('Payment Confirmed — Complete Your Auzora Setup');
-    expect(html).toContain('support@auzora.io');
-    // Exactly the two intentional 'Auzora' occurrences in the subject quote.
-    expect(brandMatches(html)).toEqual(['Auzora', 'Auzora']);
+    // Dec 2026 rebrand sweep: sender + subject renamed Auzora -> Sonello.
+    expect(html).toContain('Look for an email from <strong>Sonello</strong>');
+    expect(html).toContain('Payment Confirmed — Complete Your Sonello Setup');
+    expect(html).toContain('support@sonello.ai');
+    // Zero capitalized brand words remain on the page.
+    expect(brandMatches(html)).toEqual([]);
     // KEEP LIST: API-base hosts unchanged.
     expect(html).toContain('atlas-staging.6845165.xyz');
     expect(html).toContain('atlas.6845165.xyz');
@@ -74,7 +74,7 @@ describe('Sonello RB-4: secondary pages brand sweep', () => {
     expect(html).toContain('/assets/brand/logo-black.svg');
     expect(html).toContain('alt="Sonello"');
     expect(html).toContain("'Sonello Website'");
-    expect(html).toContain('hello@auzora.io');
+    expect(html).toContain('hello@sonello.ai');
     expect(brandMatches(html)).toEqual([]);
     // KEEP LIST: webhook host untouched.
     expect(html).toContain('automation.6845165.xyz');
@@ -91,6 +91,12 @@ describe('Sonello RB-4: secondary pages brand sweep', () => {
     // Sonello brand — the RB-4 "do not guess" guard is retired.
     expect(read('legal/privacy.html')).toContain('Sonello ("we," "us," or "our")');
     expect(read('legal/privacy.html')).not.toContain('Auzora ("we," "us," or "our")');
+    // Dec 2026 sweep: zero "Atlas AI" product refs + zero auzora.io in legal.
+    for (const f of ['legal/privacy.html', 'legal/terms.html', 'legal/ai-policy.html']) {
+      const t = read(f);
+      expect(t).not.toContain('Atlas AI');
+      expect(t).not.toContain('auzora.io');
+    }
   });
 
   const docsPages = [
