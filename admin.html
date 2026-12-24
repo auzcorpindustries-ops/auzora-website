@@ -84,7 +84,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
 /* ── AUTH ──────────────────────────────────────────────────────────────── */
 #auth-screen { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 40px; }
 .auth-box {
-  background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);
+  background: var(--surface); border: 1px solid var(--border);
   border-radius: var(--radius); padding: 36px; width: 100%; max-width: 380px; text-align: center;
 }
 .auth-mark { width: 34px; height: 38px; display: block; margin: 0 auto 16px; stroke: var(--lowend); }
@@ -100,7 +100,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
 .btn-primary {
   width: 100%; background: var(--carrier); color: var(--color-on-action); border: 1px solid var(--carrier); border-radius: var(--radius-button);
   padding: 13px; font-size: 14px; font-weight: 600; cursor: pointer;
-  box-shadow: none; transition: background .2s;
+  transition: background .2s;
 }
 .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 .auth-error { color: var(--bad); font-size: 12px; margin-top: 10px; }
@@ -141,7 +141,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   border: none; transition: background .15s, color .15s;
 }
 .nav-item:hover { color: var(--on-dark); background: var(--glass-1-bg); }
-.nav-item.active { color: var(--overtone); background: var(--color-menu-item-hover); font-weight: 600; box-shadow: none; }
+.nav-item.active { color: var(--overtone); background: var(--color-menu-item-hover); font-weight: 600; }
 .nav-icon { display: flex; width: 17px; height: 17px; }
 .nav-icon svg { width: 17px; height: 17px; stroke-width: 1.7; }
 .sidebar-footer { margin-top: auto; padding: 12px 0 0; border-top: 1px solid var(--glass-1-edge); }
@@ -188,7 +188,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
 .stat-card {
   display: flex; flex-direction: column;
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-  padding: 18px 20px; box-shadow: var(--shadow);
+  padding: 18px 20px;
 }
 .stat-icon {
   width: 34px; height: 34px; border-radius: var(--radius-card); margin-bottom: 14px;
@@ -204,7 +204,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
 .stat-sub { order: 2; font-size: 13px; color: var(--muted); margin-top: 8px; }
 
 /* ── TABLE ─────────────────────────────────────────────────────────────── */
-.table-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.table-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
 .table-toolbar { display: flex; align-items: center; gap: 10px; padding: 16px 20px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
 .table-toolbar h2 { font-family: var(--font-family); font-size: 16px; font-weight: 600; letter-spacing: -.01em; flex: 1; }
 .filter-select, .search-input {
@@ -216,7 +216,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
   display: inline-flex; align-items: center; gap: 6px;
   background: var(--carrier); color: var(--color-on-action); border: 1px solid var(--carrier); border-radius: var(--radius-full);
   padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer;
-  box-shadow: none; transition: background .2s;
+  transition: background .2s;
 }
 .btn-sm:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
@@ -313,7 +313,7 @@ tr:hover td { background: var(--tint); }
   display: inline-flex; align-items: center; gap: 7px;
   background: var(--carrier); color: var(--color-on-action); border: 1px solid var(--carrier); border-radius: var(--radius-button);
   padding: 10px 20px; font-size: 13px; font-weight: 600; cursor: pointer;
-  box-shadow: none; transition: background .2s;
+  transition: background .2s;
 }
 .btn-save:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
 .btn-delete {
@@ -340,7 +340,7 @@ tr:hover td { background: var(--tint); }
   position: fixed; bottom: 24px; right: 24px; background: var(--surface);
   border: 1px solid var(--border); border-radius: var(--radius-card); padding: 12px 18px;
   font-size: 13px; z-index: 300; opacity: 0; transition: opacity .3s;
-  pointer-events: none; box-shadow: var(--shadow);
+  pointer-events: none;
 }
 #toast.show { opacity: 1; }
 #toast.success { border-color: var(--carrier); color: var(--carrier); }
@@ -365,7 +365,7 @@ tr:hover td { background: var(--tint); }
 .cost-row.sub { border-bottom: none; font-size: 12px; padding-top: 2px; }
 .cost-row.sub .k, .cost-row.sub .v { color: var(--muted); font-size: 12px; }
 
-.margin-card { background: var(--lowend); border-color: var(--under); box-shadow: none; }
+.margin-card { background: var(--lowend); border-color: var(--under); }
 .margin-card .card-caption { color: var(--overtone); }
 .margin-card .margin-rows { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
 .margin-card .margin-rows > div { display: flex; justify-content: space-between; gap: 16px; font-size: 13px; color: var(--on-dark-muted); }
@@ -378,7 +378,7 @@ tr:hover td { background: var(--tint); }
 
 /* ── VOICE & PERSONA ───────────────────────────────────────────────────── */
 .settings-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(430px, 1fr)); gap: 18px; align-items: start; }
-.persona-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+.persona-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
 .persona-card-title {
   display: flex; align-items: center; gap: 9px;
   font-family: var(--font-family); font-size: 16px; font-weight: 600; text-transform: none; letter-spacing: -.01em;
@@ -393,10 +393,10 @@ tr:hover td { background: var(--tint); }
 .voice-card {
   position: relative; overflow: hidden; background: var(--surface);
   border: 1.5px solid var(--border); border-radius: var(--radius-card);
-  padding: 12px 11px 10px; cursor: pointer; transition: border-color .15s, box-shadow .15s, background .15s;
+  padding: 12px 11px 10px; cursor: pointer; transition: border-color .15s, background .15s;
 }
 .voice-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--voice-accent, var(--carrier)); }
-.voice-card.selected { border-color: var(--voice-accent, var(--carrier)); box-shadow: none; }
+.voice-card.selected { border-color: var(--voice-accent, var(--carrier)); }
 .voice-card.selected.voice-tone-left { background: var(--color-menu-item-hover); }
 .voice-card.selected.voice-tone-right { background: var(--surface2); }
 .voice-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 3px; }

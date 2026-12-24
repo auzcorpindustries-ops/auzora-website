@@ -31,7 +31,6 @@
     --onDark:#E3EFE6; --onDarkMu:#A9BDB2; --onDarkSub:#7F958A; --onDarkSoft:#D6E6DA;
     --warn:#8A5A12; --warnbg:#F6EBD3; --bad:#9C3B2F; --badbg:#F6DDD8;
     --sweep:linear-gradient(135deg,#0C1D1B 0%,#265B46 60%,#7CBC8B 100%);
-    --shadow:0 1px 2px rgba(12,29,27,.05),0 8px 24px rgba(12,29,27,.06);
     --nav-h:80px;
   }
 
@@ -174,10 +173,10 @@
   .sn-chat-card-wrap{position:relative;width:100%}
   .sn-chat-glow{display:none}
   .sn-chat-card{
-    border-radius:22px;background:rgba(12,29,27,.46);
-    border:1px solid rgba(227,239,230,.22);
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    box-shadow:0 24px 60px rgba(0,0,0,.30);overflow:hidden;
+    border-radius:22px;background:var(--glass-1-bg);
+    border:1px solid var(--glass-1-edge);
+    backdrop-filter:blur(var(--glass-1-blur));-webkit-backdrop-filter:blur(var(--glass-1-blur));
+    overflow:hidden;
   }
   .sn-chat-header{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid rgba(227,239,230,.14)}
   .sn-chat-header>span:first-child{position:relative;flex:none;display:block;width:42px;height:42px}
@@ -216,7 +215,7 @@
   .sn-voices{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:44px}
   .sn-voice-card{
     background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;
-    box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px;
+    display:flex;flex-direction:column;gap:14px;
   }
   .sn-voice-header{display:flex;align-items:center;gap:12px}
   .sn-voice-header img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
@@ -298,7 +297,6 @@
   /* ── workflow ─────────────────────────────────────────────── */
   .sn-step{
     background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;
-    box-shadow:var(--shadow);
   }
   .sn-step-num{
     font-family:var(--font-family);font-size:11px;letter-spacing:.14em;
@@ -311,7 +309,7 @@
   /* ── pricing ──────────────────────────────────────────────── */
   .sn-included{
     margin-top:44px;background:var(--card);border:1px solid var(--line);
-    border-radius:16px;padding:28px 30px;box-shadow:var(--shadow);
+    border-radius:16px;padding:28px 30px;
   }
   .sn-included-title{font-size:20px}
   .sn-included-sub{font-size:14.5px;color:var(--mu);margin-top:6px}
@@ -325,9 +323,9 @@
   .sn-pricing-card{
     display:flex;flex-direction:column;background:var(--card);
     border:1px solid var(--line);border-radius:16px;padding:28px;
-    box-shadow:var(--shadow);transition:border-color .2s ease,box-shadow .2s ease;
+    transition:border-color .2s ease;
   }
-  .sn-pricing-card.selected{border-color:var(--carrier);box-shadow:0 0 0 2px rgba(38,91,70,.16),var(--shadow)}
+  .sn-pricing-card.selected{border-color:var(--carrier);outline:2px solid var(--carrier);outline-offset:0}
   .sn-pricing-tier{font-family:var(--font-family);font-size:22px;font-weight:500;letter-spacing:-.01em}
   .sn-pricing-amount{display:flex;align-items:baseline;gap:8px;margin-top:14px}
   .sn-pricing-amount .price{font-family:var(--font-family);font-size:44px;font-weight:500;letter-spacing:-.03em;line-height:1}
@@ -366,7 +364,6 @@
   /* highlighted plan: Standard reads as the dark card */
   .sn-pricing-card[data-plan="standard"]{
     background:var(--lowend);border-color:var(--lowend);color:var(--onDark);
-    box-shadow:0 24px 60px rgba(12,29,27,.18);
   }
   .sn-pricing-card[data-plan="standard"] .sn-pricing-tier,
   .sn-pricing-card[data-plan="standard"] .price{color:var(--onDark)}
@@ -425,7 +422,6 @@
     margin-top:36px;padding:32px;border-radius:22px;
     background:rgba(250,250,246,.96);border:1px solid rgba(227,239,230,.5);
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    box-shadow:0 24px 60px rgba(0,0,0,.24);
   }
   .sn-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   .sn-field{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:600;color:var(--ink)}
