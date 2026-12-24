@@ -264,7 +264,7 @@
         <div class="live-badge"><div class="pulse"></div> Live</div>
       </div>
       <div class="appt-list" id="appt-list">
-        <div class="appt-empty">No appointments yet — call the demo line and book one! 👆</div>
+        <div class="appt-empty">No appointments yet. Call the demo line to book one.</div>
       </div>
     </div>
   </div>
@@ -387,7 +387,7 @@ async function loadAppointments() {
 
     if (!appts.length) {
       if (!knownIds.size) {
-        list.innerHTML = '<div class="appt-empty">No appointments yet — call the demo line and book one! 👆</div>';
+        list.innerHTML = '<div class="appt-empty">No appointments yet. Call the demo line to book one.</div>';
       }
       return;
     }
