@@ -68,12 +68,12 @@ a:hover { color: var(--accent-hover); }
 input, select, textarea, button { font-family: inherit; }
 input[type=range] { width: 100%; accent-color: var(--carrier); }
 input[type=number] { font-family: var(--font-family); font-size: 13px; }
-/* keyboard focus — 2px Timbre ring on every real control.
-   !important because several controls carry an inline outline:none. */
-:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+/* keyboard focus — 2px brand ring on every real control (brand Rule #8:
+   never remove focus outlines). Token-driven so dark mode flips to Echo. */
+:focus-visible { outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: var(--focus-ring-offset); }
 input:focus-visible, select:focus-visible, textarea:focus-visible,
 button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
-  outline: 2px solid var(--color-border-focus) !important; outline-offset: 2px;
+  outline: var(--focus-ring-width) solid var(--color-focus-ring); outline-offset: var(--focus-ring-offset);
 }
 
 /* micro-typography helpers */
@@ -94,7 +94,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
 .auth-box input {
   width: 100%; background: var(--surface); border: 1px solid var(--border-strong);
   border-radius: var(--radius-input); padding: 12px 14px; color: var(--text); font-size: 14px;
-  margin-bottom: 14px; outline: none; transition: border-color .2s;
+  margin-bottom: 14px; transition: border-color .2s;
 }
 .auth-box input:focus { border-color: var(--carrier); }
 .btn-primary {
@@ -209,7 +209,7 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
 .table-toolbar h2 { font-family: var(--font-family); font-size: 16px; font-weight: 600; letter-spacing: -.01em; flex: 1; }
 .filter-select, .search-input {
   background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-input);
-  padding: 8px 11px; color: var(--text); font-size: 13px; outline: none; transition: border-color .2s;
+  padding: 8px 11px; color: var(--text); font-size: 13px; transition: border-color .2s;
 }
 .filter-select:focus, .search-input:focus { border-color: var(--carrier); }
 .btn-sm {
@@ -296,8 +296,7 @@ tr:hover td { background: var(--tint); }
 }
 .form-group input, .form-group select, .form-group textarea {
   width: 100%; background: var(--surface); border: 1px solid var(--border-strong);
-  border-radius: var(--radius-input); padding: 10px 12px; color: var(--text); font-size: 14px;
-  outline: none; transition: border-color .2s;
+  border-radius: var(--radius-input); padding: 10px 12px; color: var(--text); font-size: 14px; transition: border-color .2s;
 }
 .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
   border-color: var(--carrier);
@@ -446,7 +445,7 @@ tr:hover td { background: var(--tint); }
   color: var(--carrier); display: flex; align-items: center; gap: 5px;
 }
 .s-tag-pill button { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 13px; padding: 0; line-height: 1; }
-.s-tags-input { background: none; border: none; outline: none; color: var(--text); font-size: 13px; min-width: 120px; flex: 1; }
+.s-tags-input { background: none; border: none; color: var(--text); font-size: 13px; min-width: 120px; flex: 1; }
 
 .save-bar { display: flex; align-items: center; gap: 12px; justify-content: flex-end; }
 .unsaved { font-size: 12px; font-weight: 600; color: var(--warn); display: none; }
@@ -460,7 +459,7 @@ tr:hover td { background: var(--tint); }
 .hours-times input[type="time"] {
   flex: 1 1 112px; min-width: 112px;
   background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-input);
-  padding: 7px 8px; color: var(--text); font-size: 13px; outline: none;
+  padding: 7px 8px; color: var(--text); font-size: 13px;
   font-family: var(--font-family);
 }
 .hours-times input[type="time"]:focus { border-color: var(--carrier); }
@@ -941,7 +940,7 @@ tr:hover td { background: var(--tint); }
                 <div class="tags-wrap" id="p-avoid-tags"></div>
                 <div style="display:flex;gap:8px;">
                   <input type="text" id="p-avoid-input" placeholder="Add topic, press Enter"
-                    style="flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-card);padding:8px 12px;color:var(--text);font-size:13px;outline:none;"
+                    style="flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-card);padding:8px 12px;color:var(--text);font-size:13px;"
                     onkeydown="if(event.key==='Enter'||event.key===','){event.preventDefault();addAdminAvoidTag();}" />
                   <button onclick="addAdminAvoidTag()" style="background:var(--accent);border:none;border-radius:var(--radius-card);padding:8px 12px;color:var(--color-on-action);font-size:12px;cursor:pointer;">Add</button>
                 </div>
@@ -1055,7 +1054,7 @@ tr:hover td { background: var(--tint); }
         </div>
         <div style="padding:14px 16px 0;">
           <label style="display:block;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px;">Client</label>
-          <select id="csv-automation-client" onchange="loadCsvAutomations()" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-card);padding:10px 14px;font-size:14px;color:var(--text);outline:none;margin-bottom:8px;">
+          <select id="csv-automation-client" onchange="loadCsvAutomations()" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-card);padding:10px 14px;font-size:14px;color:var(--text);margin-bottom:8px;">
             <option value="">Loading clients...</option>
           </select>
         </div>
@@ -1091,7 +1090,7 @@ tr:hover td { background: var(--tint); }
           <h2>Select Client</h2>
           <button onclick="loadTestLeadClients()" style="background:none;border:1px solid var(--border);border-radius:var(--radius-card);padding:4px 10px;font-size:12px;color:var(--muted);cursor:pointer;">Refresh</button>
         </div>
-        <select id="test-lead-client" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-card);padding:10px 14px;font-size:14px;color:var(--text);outline:none;margin-bottom:20px;">
+        <select id="test-lead-client" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-card);padding:10px 14px;font-size:14px;color:var(--text);margin-bottom:20px;">
           <option value="">Loading clients...</option>
         </select>
       </div>
@@ -1100,10 +1099,10 @@ tr:hover td { background: var(--tint); }
           <h2>Lead Details (Optional)</h2>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;">
-          <input id="test-lead-name" type="text" placeholder="Name" style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-card);padding:10px 14px;font-size:14px;color:var(--text);outline:none;">
-          <input id="test-lead-phone" type="text" placeholder="Phone (+15551234567)" style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-card);padding:10px 14px;font-size:14px;color:var(--text);outline:none;">
-          <input id="test-lead-email" type="text" placeholder="Email" style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-card);padding:10px 14px;font-size:14px;color:var(--text);outline:none;">
-          <input id="test-lead-intent" type="text" placeholder="Intent (e.g. Pool cleaning quote)" style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-card);padding:10px 14px;font-size:14px;color:var(--text);outline:none;">
+          <input id="test-lead-name" type="text" placeholder="Name" style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-card);padding:10px 14px;font-size:14px;color:var(--text);">
+          <input id="test-lead-phone" type="text" placeholder="Phone (+15551234567)" style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-card);padding:10px 14px;font-size:14px;color:var(--text);">
+          <input id="test-lead-email" type="text" placeholder="Email" style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-card);padding:10px 14px;font-size:14px;color:var(--text);">
+          <input id="test-lead-intent" type="text" placeholder="Intent (e.g. Pool cleaning quote)" style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-card);padding:10px 14px;font-size:14px;color:var(--text);">
         </div>
       </div>
       <div class="table-card">
@@ -1169,7 +1168,7 @@ tr:hover td { background: var(--tint); }
           <h2>Select Client</h2>
           <button onclick="loadSimulatorClients()" style="background:none;border:1px solid var(--border);border-radius:var(--radius-card);padding:4px 10px;font-size:12px;color:var(--muted);cursor:pointer;">Refresh</button>
         </div>
-        <select id="sim-client" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-card);padding:10px 14px;font-size:14px;color:var(--text);outline:none;margin-bottom:20px;">
+        <select id="sim-client" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-card);padding:10px 14px;font-size:14px;color:var(--text);margin-bottom:20px;">
           <option value="">Loading clients...</option>
         </select>
       </div>
@@ -1178,7 +1177,7 @@ tr:hover td { background: var(--tint); }
         <div class="table-toolbar">
           <h2>Scenario (optional)</h2>
         </div>
-        <select id="sim-scenario" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-card);padding:10px 14px;font-size:14px;color:var(--text);outline:none;margin-bottom:20px;">
+        <select id="sim-scenario" style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-card);padding:10px 14px;font-size:14px;color:var(--text);margin-bottom:20px;">
           <option value="">Random scenario</option>
         </select>
         <div style="display:flex;gap:12px;align-items:center;">
@@ -1232,7 +1231,7 @@ tr:hover td { background: var(--tint); }
       </ul>
       <p style="font-size:13px;margin-bottom:14px">Type <strong id="delete-confirm-name-label"></strong> to confirm:</p>
       <input id="delete-confirm-input" type="text" placeholder="Type business name…"
-        style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-card);padding:10px 14px;font-size:14px;color:var(--text);outline:none;"
+        style="width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-card);padding:10px 14px;font-size:14px;color:var(--text);"
         oninput="checkDeleteConfirm()" />
       <div id="delete-error" style="color:var(--red);font-size:12px;margin-top:8px;display:none"></div>
     </div>
@@ -1846,10 +1845,10 @@ async function openDetail(clientId) {
           <div id="edit-cv-unsupported" style="display:none;margin-bottom:8px;"></div>
           <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Voice the AI answers this client's calls with. OpenAI GPT-Live uses the custom Voice ID directly in the call session. Saved with "Save Changes".</div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-            <select id="edit-cv-provider" onchange="onAdminCvProviderChange()" style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-card);padding:8px 10px;color:var(--text);font-size:13px;outline:none;cursor:pointer;">
+            <select id="edit-cv-provider" onchange="onAdminCvProviderChange()" style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-card);padding:8px 10px;color:var(--text);font-size:13px;cursor:pointer;">
               <option value="openai">OpenAI GPT-Live</option>
             </select>
-            <input type="text" id="edit-cv-voice-id" placeholder="Custom Voice ID" oninput="onAdminCvVoiceIdInput()" style="flex:1;min-width:200px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-card);padding:8px 10px;color:var(--text);font-size:13px;outline:none;" />
+            <input type="text" id="edit-cv-voice-id" placeholder="Custom Voice ID" oninput="onAdminCvVoiceIdInput()" style="flex:1;min-width:200px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-card);padding:8px 10px;color:var(--text);font-size:13px;" />
           </div>
           <div id="edit-cv-voice-id-hint" style="font-size:12px;color:var(--muted);margin-top:6px;"></div>
         </div>
@@ -2541,9 +2540,9 @@ function renderAdminFaqs(faqs) {
         <button onclick="removeAdminFaq(${i})" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:14px;">✕</button>
       </div>
       <input type="text" value="${(f.q||'').replace(/"/g,'&quot;')}" placeholder="Question" oninput="markDirty()"
-        style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-button);padding:8px 10px;color:var(--text);font-size:12px;outline:none;margin-bottom:8px;" />
+        style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-button);padding:8px 10px;color:var(--text);font-size:12px;margin-bottom:8px;" />
       <textarea placeholder="Answer" rows="2" oninput="markDirty()"
-        style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-button);padding:8px 10px;color:var(--text);font-size:12px;outline:none;resize:vertical;">${f.a||''}</textarea>
+        style="width:100%;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-button);padding:8px 10px;color:var(--text);font-size:12px;resize:vertical;">${f.a||''}</textarea>
     </div>
   `).join('');
   if (typeof lucide !== 'undefined') lucide.createIcons();
