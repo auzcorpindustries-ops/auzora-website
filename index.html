@@ -125,6 +125,57 @@
   }
   .sn-cta:hover{background:var(--color-echo);border-color:var(--color-echo)}
 
+  /* ── mobile nav drawer (Sonello §8 — top bar one row, no sideways scroll) ── */
+  .sn-hamburger{
+    display:none;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    width:44px;height:44px;flex:none;cursor:pointer;
+    background:none;border:1px solid var(--glass-1-edge);border-radius:999px;padding:0;
+    transition:background .2s ease;
+  }
+  .sn-hamburger span{display:block;width:20px;height:2px;background:var(--onDark);border-radius:2px;transition:transform .25s ease,opacity .25s ease}
+  .sn-hamburger:hover{background:rgba(227,239,230,.10)}
+  .sn-hamburger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .sn-hamburger[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .sn-hamburger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  /* Brand §9 focus ring: 2px #146B55 (--color-focus-ring). Scoped under .aurora
+     to win specificity over the .aurora button:focus-visible tint override. */
+  .aurora .sn-hamburger:focus-visible{outline:2px solid var(--color-focus-ring);outline-offset:2px;border-radius:999px}
+
+  .sn-drawer-overlay{display:none;position:fixed;inset:0;z-index:140;background:rgb(7 26 28 / .5);opacity:0;transition:opacity .3s ease}
+  .sn-drawer-overlay.is-open{display:block;opacity:1}
+
+  .sn-drawer{
+    position:fixed;top:0;right:0;z-index:150;
+    width:min(var(--layout-drawer-width),86vw);height:100vh;height:100dvh;
+    background:var(--under);border-left:1px solid var(--glass-2-edge);
+    box-shadow:var(--glass-3-shadow);
+    transform:translateX(100%);visibility:hidden;
+    transition:transform .3s ease,visibility .3s ease;
+    display:flex;flex-direction:column;
+    padding:calc(var(--nav-h) + var(--space-4)) var(--space-4) var(--space-4);
+    overflow-y:auto;-webkit-overflow-scrolling:touch;
+  }
+  .sn-drawer.is-open{transform:translateX(0);visibility:visible}
+  .sn-drawer-nav{display:flex;flex-direction:column;gap:var(--space-5)}
+  .sn-drawer-close{
+    position:absolute;top:var(--space-4);right:var(--space-4);z-index:1;
+    width:44px;height:44px;display:flex;align-items:center;justify-content:center;
+    background:none;border:1px solid var(--glass-1-edge);border-radius:999px;cursor:pointer;padding:0;
+    transition:background .2s ease;
+  }
+  .sn-drawer-close span{display:block;width:20px;height:2px;background:var(--onDark);border-radius:2px;position:absolute}
+  .sn-drawer-close span:nth-child(1){transform:rotate(45deg)}
+  .sn-drawer-close span:nth-child(2){transform:rotate(-45deg)}
+  .sn-drawer-close:hover{background:rgba(227,239,230,.10)}
+  .sn-drawer .sn-drawer-close:focus-visible{outline:2px solid var(--color-focus-ring);outline-offset:2px;border-radius:999px}
+  .sn-drawer .sn-navlinks{display:flex;flex-direction:column;align-items:stretch;gap:var(--space-4);font-size:17px}
+  .sn-drawer .sn-navlinks a{padding:8px 0;color:var(--onDark)}
+  .sn-drawer .sn-navactions{display:flex;flex-direction:column;align-items:stretch;gap:var(--space-4);margin-top:var(--space-5)}
+  .sn-drawer .sn-navactions .sn-signin,.sn-drawer .sn-navactions .sn-cta{
+    height:48px;width:100%;justify-content:center;font-size:15px;flex:auto;
+  }
+  .sn-drawer .sn-nav-badge{display:none}
+
   /* ── hero ─────────────────────────────────────────────────── */
   .sn-hero{padding-bottom:96px}
   .sn-hero-grid{
@@ -504,6 +555,8 @@
   }
   @media (max-width:768px){
     .sn-navlinks{display:none}
+    .sn-navactions{display:none}
+    .sn-hamburger{display:flex}
     .sn-nav,.sn-hero-grid,.sn-section-inner,.sn-integrations-inner,.sn-contact-inner,.sn-footer-inner,.sn-footer-bottom{padding-left:24px;padding-right:24px}
     .sn-nav{gap:12px}
     .sn-nav-brand{font-size:20px}
@@ -559,6 +612,10 @@
       <a href="/portal" class="sn-signin">Sign in</a>
       <a href="#contact" class="sn-cta">Book a demo</a>
     </div>
+    <button class="sn-hamburger" id="sn-hamburger" type="button"
+            aria-label="Open menu" aria-expanded="false" aria-controls="sn-drawer">
+      <span></span><span></span><span></span>
+    </button>
   </nav>
 
 
@@ -625,6 +682,16 @@
       </div>
     </div>
   </header>
+
+  <!-- Mobile nav drawer (Sonello §8) -->
+  <div class="sn-drawer-overlay" id="sn-drawer-overlay"></div>
+  <aside class="sn-drawer" id="sn-drawer" role="dialog" aria-modal="true"
+         aria-label="Site navigation" aria-hidden="true">
+    <button class="sn-drawer-close" id="sn-drawer-close" type="button" aria-label="Close menu">
+      <span></span><span></span>
+    </button>
+    <div class="sn-drawer-nav" aria-label="Mobile"></div>
+  </aside>
 
   <!-- VOICES -->
   <section id="voices" class="sn-section">
@@ -1380,6 +1447,61 @@
     document.querySelectorAll('.sn-voice-play[data-voice]').forEach(btn => {
       btn.addEventListener('click', () => playVoice(btn.dataset.voice, btn));
     });
+
+    // ── Mobile nav drawer (Sonello §8 — top bar one row, no sideways scroll) ──
+    // Single source of truth: clone the desktop .sn-navlinks + .sn-navactions
+    // into the drawer so nav copy never drifts between desktop and mobile.
+    (function () {
+      var drawer = document.getElementById('sn-drawer');
+      if (!drawer) return;
+      var nav = drawer.querySelector('.sn-drawer-nav');
+      var links = document.querySelector('.sn-nav > .sn-navlinks');
+      var actions = document.querySelector('.sn-nav > .sn-navactions');
+      if (links) nav.appendChild(links.cloneNode(true));
+      if (actions) nav.appendChild(actions.cloneNode(true));
+
+      var hamburger = document.getElementById('sn-hamburger');
+      var overlay = document.getElementById('sn-drawer-overlay');
+      var lastFocus = null;
+
+      function openDrawer() {
+        drawer.classList.add('is-open');
+        overlay.classList.add('is-open');
+        hamburger.setAttribute('aria-expanded', 'true');
+        hamburger.setAttribute('aria-label', 'Close menu');
+        drawer.setAttribute('aria-hidden', 'false');
+        lastFocus = document.activeElement;
+        document.body.style.overflow = 'hidden';
+        var first = drawer.querySelector('a,button');
+        if (first) first.focus();
+      }
+      function closeDrawer() {
+        drawer.classList.remove('is-open');
+        overlay.classList.remove('is-open');
+        hamburger.setAttribute('aria-expanded', 'false');
+        hamburger.setAttribute('aria-label', 'Open menu');
+        drawer.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+      function toggleDrawer() {
+        if (drawer.classList.contains('is-open')) closeDrawer();
+        else openDrawer();
+      }
+      hamburger.addEventListener('click', toggleDrawer);
+      overlay.addEventListener('click', closeDrawer);
+      var closeBtn = document.getElementById('sn-drawer-close');
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer();
+      });
+      drawer.addEventListener('click', function (e) {
+        if (e.target.closest('a')) closeDrawer();
+      });
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 768 && drawer.classList.contains('is-open')) closeDrawer();
+      });
+    })();
   </script>
 </body>
 </html>
