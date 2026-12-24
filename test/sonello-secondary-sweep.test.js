@@ -38,7 +38,7 @@ describe('Sonello RB-4: secondary pages brand sweep', () => {
   test('demo.html is fully Sonello (title, nav logo, hero copy, copyright)', () => {
     const html = read('demo.html');
     expect(html).toContain('<title>Sonello — Live Demo</title>');
-    expect(html).toContain('class="nav-logo">Sonello</a>');
+    expect(html).toContain('class="nav-logo"><img src="/assets/brand/logo-white.svg" alt="Sonello"');
     expect(html).toContain('What Sonello Can Do');
     expect(html).toContain('© 2026 Sonello');
     expect(brandMatches(html)).toEqual([]);
@@ -53,7 +53,7 @@ describe('Sonello RB-4: secondary pages brand sweep', () => {
   test('payment-success.html title + copy are Sonello; email-subject quote + mailbox intentionally kept', () => {
     const html = read('payment-success.html');
     expect(html).toContain('<title>Payment Confirmed — Sonello</title>');
-    expect(html).toContain('class="nav-logo">Sonello<span>.</span>');
+    expect(html).toContain('class="nav-logo"><img src="/assets/brand/logo-white.svg" alt="Sonello"');
     expect(html).toContain('Back to sonello.ai');
     expect(html).toContain('attached to <strong>Sonello</strong> account:');
     expect(html).toContain('sent to <strong>Sonello</strong> at:');
@@ -71,7 +71,8 @@ describe('Sonello RB-4: secondary pages brand sweep', () => {
   test('contact.html title + logo + lead source are Sonello; hello@ mailbox kept', () => {
     const html = read('contact.html');
     expect(html).toContain('<title>Get a Free Automation Audit · Sonello</title>');
-    expect(html).toContain('<span class="logo-text">Sonello</span>');
+    expect(html).toContain('/assets/brand/logo-black.svg');
+    expect(html).toContain('alt="Sonello"');
     expect(html).toContain("'Sonello Website'");
     expect(html).toContain('hello@auzora.io');
     expect(brandMatches(html)).toEqual([]);
