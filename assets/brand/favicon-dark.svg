@@ -3,20 +3,13 @@
   <defs>
     <style>
       .cls-1 {
-        fill: #eef8f3;
-      }
-
-      .cls-2 {
-        fill: #146b55;
+        fill: #fff;
       }
     </style>
   </defs>
-  <rect class="cls-2" x="0" y="-.17" width="32" height="32.33" rx="6" ry="6"/>
-  <g>
-    <rect class="cls-1" x="15.36" y="2.81" width="1.28" height="26.38"/>
-    <rect class="cls-1" x="20.35" y="8.05" width="1.28" height="15.89"/>
-    <rect class="cls-1" x="25.34" y="11.83" width="1.28" height="8.33"/>
-    <rect class="cls-1" x="5.37" y="13.41" width="1.28" height="5.17"/>
-    <rect class="cls-1" x="10.36" y="5.31" width="1.28" height="21.39"/>
-  </g>
+  <rect class="cls-1" x="15.23" y=".23" width="1.54" height="31.54"/>
+  <rect class="cls-1" x="21.2" y="6.5" width="1.54" height="19"/>
+  <rect class="cls-1" x="27.18" y="11.02" width="1.54" height="9.97"/>
+  <rect class="cls-1" x="3.29" y="12.91" width="1.54" height="6.18"/>
+  <rect class="cls-1" x="9.26" y="3.21" width="1.54" height="25.58"/>
 </svg>
