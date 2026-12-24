@@ -47,10 +47,9 @@
   .redirect-box{
     position:relative;z-index:2;
     text-align:center;padding:44px 40px;max-width:520px;width:100%;
-    background:rgba(12,29,27,.42);border:1px solid rgba(227,239,230,.22);
+    background:var(--glass-1-bg);border:1px solid var(--glass-1-edge);
     border-radius:16px;
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    box-shadow:0 24px 60px rgba(0,0,0,.28);
+    backdrop-filter:blur(var(--glass-1-blur));-webkit-backdrop-filter:blur(var(--glass-1-blur));
   }
   .spinner{
     width:22px;height:22px;
@@ -74,7 +73,7 @@
     font-family:var(--font-family);font-size:16px;font-weight:600;text-decoration:none;
     transition:background .2s ease,border-color .2s ease;
   }
-  .redirect-btn:hover{background:#8FCCA0;border-color:#8FCCA0;box-shadow:none}
+  .redirect-btn:hover{background:#8FCCA0;border-color:#8FCCA0}
   a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
     outline:2px solid var(--tint);outline-offset:3px;border-radius:6px;
   }
