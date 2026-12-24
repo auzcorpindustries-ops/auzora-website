@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon-light.svg" />
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
 <title>Client Portal — Sonello</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1422,8 +1423,8 @@ body { font-feature-settings: 'tnum' 1; -webkit-font-smoothing: antialiased; }
 .topbar h1, .topbar-left h1, .topbar-left .welcome-title { font-weight: 600; letter-spacing: -.02em; }
 .card-title { font-weight: 600; letter-spacing: -.01em; }
 .stat-value { font-weight: 400; letter-spacing: -.04em; font-feature-settings: 'tnum' 1; }
-.login-right-inner h1 { font-weight: 600; letter-spacing: -.025em; font-size: 26px; }
-.login-right-inner label { font-weight: 600; letter-spacing: .12em; font-family: var(--font); }
+.login-right-inner h1 { font: 700 28px/36px var(--font); letter-spacing: -0.4px; }
+.login-right-inner label { font-size: 12px; font-weight: 600; letter-spacing: 0.2px; color: #5D6F6D; font-family: var(--font); }
 
 /* Official wordmark (mask, so it takes the theme's text colour) */
 .brand-wordmark {
@@ -1448,8 +1449,8 @@ body { font-feature-settings: 'tnum' 1; -webkit-font-smoothing: antialiased; }
 
 /* Surfaces: larger radius, glass recipe shared with the mobile app */
 .card, .stat-card, .kpi-card { border-radius: var(--radius-card); }
-.btn-call, .login-btn { border-radius: 12px; }
-.login-right-inner input { border-radius: 12px; border-color: var(--field-border); padding: 13px 14px; }
+.btn-call { border-radius: 12px; }
+.login-right-inner input { border-radius: 4px; border-color: #788A88; padding: 13px 14px; }
 .login-right-inner input:focus { box-shadow: 0 0 0 4px var(--focus-ring); }
 
 /* Dashboard: first KPI becomes the hero, on the fluted-glass texture */
@@ -1470,12 +1471,19 @@ body { font-feature-settings: 'tnum' 1; -webkit-font-smoothing: antialiased; }
 .stats-grid > .kpi-card:first-child .stat-delta { background: rgba(238,248,243,.16); color: #EEF8F3; }
 
 /* Login: the brand kit's fluted glass + the brand line */
-.login-left { background: #071A1C url(/assets/brand/texture-fluted.jpg) center / cover; }
-.login-left::before { background: linear-gradient(180deg, rgba(7,26,28,.20) 0%, rgba(7,26,28,.10) 45%, rgba(7,26,28,.72) 100%); mix-blend-mode: normal; }
-.login-left-hero h2 { font-size: 46px; font-weight: 400; letter-spacing: -.035em; line-height: 1.05; color: #EEF8F3; }
+.login-left { background: #071A1C; }
+.login-left::before { background: url('/assets/brand/texture-fluted.jpg') center / cover; mix-blend-mode: normal; }
+.login-left-hero h2 { font: 700 40px/48px var(--font); letter-spacing: -0.8px; color: #EEF8F3; }
 .login-left-hero h2 strong { font-weight: 700; }
-.login-left-hero p { font-size: 15px; color: rgba(238,248,243,.78); margin-top: 14px; max-width: 380px; }
-.login-left-brand .brand-wordmark { height: 34px; width: 140px; }
+.login-left-hero p { font-size: 15px; color: #EEF8F3; margin-top: 14px; max-width: 380px; }
+.login-left-brand .brand-lockup { height: 34px; width: auto; aspect-ratio: 717.01 / 173.8; display: block; object-fit: contain; }
+.login-btn { border-radius: 6px; box-shadow: none; background: #146B55; }
+.login-btn:hover { background: #115948; filter: none; }
+.login-btn:disabled { background: #C5D2CF; color: #5D6F6D; opacity: 1; filter: none; }
+/* Keep logo + hero above the opaque Fluted Glass ::before texture (on mobile the
+   hero is position:static, so the positioned ::before would otherwise paint over it). */
+.login-left-brand, .login-left-hero { z-index: 1; }
+@media (max-width: 768px) { .login-left-hero { position: relative; } }
 </style>
 </head>
 <body>
@@ -1485,7 +1493,7 @@ body { font-feature-settings: 'tnum' 1; -webkit-font-smoothing: antialiased; }
   <!-- Left brand panel -->
   <div class="login-left">
     <div class="login-left-brand">
-      <span class="brand-wordmark on-dark" role="img" aria-label="Sonello"></span>
+      <img class="brand-lockup" src="/assets/brand/logo-white.svg" alt="Sonello" height="34" />
     </div>
     <div class="login-left-hero">
       <div class="login-left-hero-inner">
