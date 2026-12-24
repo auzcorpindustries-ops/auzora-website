@@ -85,7 +85,18 @@ button:focus-visible, a:focus-visible, [tabindex]:focus-visible {
 .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 
 /* ── AUTH ──────────────────────────────────────────────────────────────── */
-#auth-screen { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 40px; }
+/* Fluted Glass texture on the sign-in screen (Brand §11: portal sign-in).
+   Muted under a Hush overlay so the white auth-box card sits on a calm,
+   subtly textured ground — texture behind the card, never behind inputs. */
+#auth-screen {
+  display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 40px;
+  position: relative; isolation: isolate;
+  background: url("/assets/brand/textures/fluted-medium.webp") center/cover no-repeat;
+}
+#auth-screen::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: rgb(238 248 243 / 0.84); /* Hush overlay → Fluted Glass reads ~16% */
+}
 .auth-box {
   background: var(--surface); border: 1px solid var(--border);
   border-radius: var(--radius); padding: 36px; width: 100%; max-width: 380px; text-align: center;

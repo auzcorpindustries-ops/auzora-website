@@ -107,7 +107,18 @@
   }
 
   /* right column — form card */
-  .form-section{max-width:none;margin:0;padding:0}
+  /* Fluted Glass panel behind the form card (Brand §11: "behind cards",
+     20–40% under a Hush overlay). The white form-card sits on top, so no
+     texture sits behind the inputs/UI controls (restraint rule). */
+  .form-section{
+    position:relative;max-width:none;margin:0;padding:28px;border-radius:20px;
+    background:url("/assets/brand/textures/fluted-medium.webp") center/cover no-repeat;
+    isolation:isolate;
+  }
+  .form-section::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;
+    background:rgb(238 248 243 / 0.80); /* Hush overlay → Fluted Glass reads ~20% */
+  }
   .form-card{
     background:var(--card);border:1px solid var(--line);
     border-radius:16px;padding:36px;
