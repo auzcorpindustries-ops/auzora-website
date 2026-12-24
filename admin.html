@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon-light.svg" />
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
 <title>Sonello Admin</title>
 <link rel="stylesheet" href="/assets/css/brand-tokens.css">
 <style>
@@ -478,6 +479,11 @@ tr:hover td { background: var(--tint); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+  /* Sonello brand lockup (brand Rule #14 - supplied SVG file, never redrawn) */
+  .brand-lockup{display:block;height:30px;width:auto;min-width:72px;flex:none;object-fit:contain}
+  @media(max-width:600px){.brand-lockup{height:26px}}
+  .sidebar-logo .brand-lockup{height:30px;width:auto;min-width:72px;flex:none;object-fit:contain}
+  .auth-box .brand-lockup{margin:0 auto 18px}
 </style>
 </head>
 <body>
@@ -485,10 +491,7 @@ tr:hover td { background: var(--tint); }
 <!-- AUTH -->
 <div id="auth-screen">
   <div class="auth-box">
-    <svg class="auth-mark" viewBox="0 0 34 38" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-      <line x1="3" x2="3" y1="15" y2="23"/><line x1="10" x2="10" y1="8" y2="30"/><line x1="17" x2="17" y1="2" y2="36"/><line x1="24" x2="24" y1="6" y2="32"/><line x1="31" x2="31" y1="13" y2="25"/>
-    </svg>
-    <div class="auth-logo">sonello</div>
+    <img src="/assets/brand/logo-black.svg" alt="Sonello" class="brand-lockup" width="124" height="30" />
     <div class="auth-sub">Admin Portal</div>
     <input type="password" id="admin-pass" placeholder="Admin password" />
     <button class="btn-primary" onclick="login()">Sign In</button>
@@ -500,10 +503,8 @@ tr:hover td { background: var(--tint); }
 <div id="app">
   <nav class="sidebar">
     <div class="sidebar-logo">
-      <svg class="brand-mark" viewBox="0 0 34 38" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
-        <line x1="3" x2="3" y1="15" y2="23"/><line x1="10" x2="10" y1="8" y2="30"/><line x1="17" x2="17" y1="2" y2="36"/><line x1="24" x2="24" y1="6" y2="32"/><line x1="31" x2="31" y1="13" y2="25"/>
-      </svg>
-      <div class="brand-text"><span class="wordmark">sonello</span><span class="brand-pill">Admin</span></div>
+      <img src="/assets/brand/logo-white.svg" alt="Sonello" class="brand-lockup" width="124" height="30" />
+      <span class="brand-pill">Admin</span>
     </div>
     <div class="sidebar-search">Search clients <kbd>⌘K</kbd></div>
     <div class="nav-group">Overview</div>

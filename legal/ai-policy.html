@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI & Telephony Policy — Sonello</title>
 <link rel="stylesheet" href="/assets/css/brand-tokens.css">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/favicon-light.svg" />
+<link rel="icon" type="image/svg+xml" href="/assets/brand/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
 <style>
 /* Sonello — Frequency skin for the legal pages (privacy / terms / ai-policy).
    One template, injected verbatim into each page's <style> block. */
@@ -162,12 +164,16 @@ footer a{color:var(--carrier);text-decoration:underline;text-underline-offset:2p
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none !important;transition:none !important}
 }
+  /* Sonello brand lockup (brand Rule #14 - supplied SVG file, never redrawn) */
+  .brand-lockup{display:block;height:30px;width:auto;min-width:72px;flex:none;object-fit:contain}
+  @media(max-width:600px){.brand-lockup{height:26px}}
+  .nav-logo::before{content:none}
 </style>
 
 </head>
 <body>
 <nav>
-  <a href="/" class="nav-logo">Sonello</a>
+  <a href="/" class="nav-logo"><img src="/assets/brand/logo-black.svg" alt="Sonello" class="brand-lockup" width="124" height="30" /></a>
   <div class="legal-tabs">
     <a href="/legal/privacy.html" class="legal-tab">Privacy</a>
     <a href="/legal/terms.html" class="legal-tab">Terms</a>
