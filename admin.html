@@ -1267,7 +1267,7 @@ async function login() {
       return;
     }
     const { apiKey } = await res.json();
-    localStorage.setItem('auzora_auth', '1');
+    localStorage.setItem('sonello_auth', '1');
     localStorage.setItem('atlas_admin_key', apiKey);
     document.getElementById('auth-screen').style.display = 'none';
     document.getElementById('app').style.display = 'block';
@@ -1277,11 +1277,18 @@ async function login() {
   }
 }
 function logout() {
-  localStorage.removeItem('auzora_auth');
+  localStorage.removeItem('sonello_auth');
   location.reload();
 }
 document.getElementById('admin-pass').addEventListener('keydown', e => { if(e.key==='Enter') login(); });
-if (localStorage.getItem('auzora_auth') === '1') {
+// Rebrand sweep: migrate the legacy 'auzora_auth' session flag to
+// 'sonello_auth' so existing admin sessions survive the rename, then drop
+// the old key.
+if (localStorage.getItem('auzora_auth') === '1' && !localStorage.getItem('sonello_auth')) {
+  localStorage.setItem('sonello_auth', '1');
+}
+localStorage.removeItem('auzora_auth');
+if (localStorage.getItem('sonello_auth') === '1') {
   document.getElementById('auth-screen').style.display = 'none';
   document.getElementById('app').style.display = 'block';
   setTimeout(() => { loadAll(); calcCosts(); }, 0);
