@@ -1,29 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071A1C">
 <title>Terms of Service — Sonello</title>
+<link rel="stylesheet" href="/assets/css/brand-tokens.css">
+<link rel="icon" type="image/svg+xml" href="/assets/brand/favicon-light.svg" />
+<link rel="icon" type="image/svg+xml" href="/assets/brand/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
 <style>
 /* Sonello — Frequency skin for the legal pages (privacy / terms / ai-policy).
    One template, injected verbatim into each page's <style> block. */
 :root{
-  --lowend:#0C1D1B; --under:#12332A; --carrier:#265B46; --pulse:#478C67;
-  --tint:#7CBC8B; --ground:#E3EFE6; --paper:#FAFAF6;
-  --card:#FFFFFF; --card2:#F3F7F3;
-  --ink:#0C1D1B; --mu:#4A5E57; --sub:#5B6E67;
-  --line:rgba(38,91,70,.12); --line2:rgba(38,91,70,.22);
-  --font-display:'Outfit',system-ui,sans-serif;
-  --font-ui:'Hanken Grotesk',system-ui,sans-serif;
-  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+  --lowend:var(--color-sub); --under:var(--color-drone); --carrier:var(--color-timbre); --pulse:var(--color-action-hover);
+  --tint:var(--color-crest); --ground:var(--color-hush); --paper:var(--color-ground);
+  --card:var(--color-white); --card2:var(--color-room);
+  --ink:var(--color-text); --mu:var(--color-text-muted); --sub:var(--color-cue);
+  --line:var(--color-border-subtle); --line2:var(--color-border-default);
   /* kept so the inline style="color:var(--accent)" links stay on-brand */
-  --accent:#265B46; --text:#0C1D1B; --muted:#4A5E57; --border:rgba(38,91,70,.12);
+  --accent:var(--color-timbre); --text:var(--color-sub); --muted:var(--color-text-muted); --border:var(--color-border-subtle);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{
   background:var(--paper);color:var(--ink);
-  font-family:var(--font-ui);font-size:16px;line-height:1.6;
+  font:var(--font-body);letter-spacing:var(--tracking-body);
   -webkit-font-smoothing:antialiased;overflow-x:hidden;
 }
 a{color:inherit;text-decoration:none}
@@ -35,12 +36,12 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
 nav{
   display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;
   padding:14px 40px;position:sticky;top:0;z-index:10;
-  background:rgba(250,250,246,.92);border-bottom:1px solid var(--line);
+  background:var(--color-surface);border-bottom:1px solid var(--line);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
 }
 .nav-logo{
   display:inline-flex;align-items:center;gap:10px;flex-shrink:0;
-  font-family:var(--font-display);font-size:23px;font-weight:300;
+  font-family:var(--font-family);font-size:23px;font-weight:300;
   letter-spacing:.01em;color:var(--ink);text-decoration:none;
 }
 .nav-logo::before{
@@ -72,7 +73,7 @@ nav{
 .legal-doc{min-width:0;grid-column:1;grid-row:1}
 .legal-toc{position:sticky;top:88px;align-self:start;grid-column:2;grid-row:1}
 .legal-toc-title{
-  font-family:var(--font-mono);font-size:10px;font-weight:500;
+  font-family:var(--font-family);font-size:10px;font-weight:500;
   letter-spacing:.14em;text-transform:uppercase;color:var(--sub);
   padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line);
 }
@@ -83,20 +84,19 @@ nav{
 /* ── header ─────────────────────────────────────────────────────── */
 .legal-header{margin-bottom:36px;padding-bottom:24px;border-bottom:1px solid var(--line)}
 .legal-header h1{
-  font-family:var(--font-display);font-size:clamp(32px,3.6vw,44px);
-  font-weight:500;letter-spacing:-.02em;line-height:1.1;
+  font:var(--font-h1);letter-spacing:var(--tracking-h1);line-height:1.1;
   color:var(--ink);margin-bottom:10px;
 }
-.legal-header p{color:var(--sub);font-size:13.5px;font-family:var(--font-mono);letter-spacing:.02em}
+.legal-header p{color:var(--sub);font-size:13.5px;font-family:var(--font-family);letter-spacing:.02em}
 
 /* ── body copy ──────────────────────────────────────────────────── */
 h2{
-  font-family:var(--font-display);font-size:23px;font-weight:500;
+  font-family:var(--font-family);font-size:23px;font-weight:500;
   letter-spacing:-.015em;line-height:1.3;
   margin:38px 0 12px;color:var(--carrier);scroll-margin-top:92px;
 }
 h3{
-  font-family:var(--font-ui);font-size:16.5px;font-weight:700;
+  font-family:var(--font-family);font-size:16.5px;font-weight:700;
   color:var(--ink);margin:24px 0 8px;
 }
 p,li{font-size:16px;line-height:1.75;color:var(--mu);margin-bottom:10px;text-wrap:pretty}
@@ -109,18 +109,18 @@ a:hover{color:var(--under)}
 hr{border:none;border-top:1px solid var(--line);margin:32px 0}
 
 .highlight{
-  background:var(--ground);border:1px solid rgba(38,91,70,.22);
+  background:var(--ground);border:1px solid var(--color-border-default);
   border-left:3px solid var(--carrier);
   border-radius:0 12px 12px 0;padding:18px 22px;margin:22px 0;
 }
 .highlight p,.highlight li{font-size:15.5px;color:var(--mu)}
 .warning{
-  background:#F6DDD8;border:1px solid rgba(156,59,47,.28);
-  border-left:3px solid #9C3B2F;
+  background:var(--color-room);border:1px solid var(--color-border-error);
+  border-left:3px solid var(--color-error);
   border-radius:0 12px 12px 0;padding:18px 22px;margin:22px 0;
 }
-.warning p,.warning li{color:#6E2A21;font-size:15.5px}
-.warning strong{color:#9C3B2F}
+.warning p,.warning li{color:var(--color-error);font-size:15.5px}
+.warning strong{color:var(--color-error)}
 
 .provider-table{
   width:100%;border-collapse:separate;border-spacing:0;
@@ -129,7 +129,7 @@ hr{border:none;border-top:1px solid var(--line);margin:32px 0}
 }
 .provider-table th{
   background:var(--card2);text-align:left;
-  font-family:var(--font-mono);font-size:10.5px;font-weight:500;
+  font-family:var(--font-family);font-size:10.5px;font-weight:500;
   letter-spacing:.12em;text-transform:uppercase;color:var(--mu);
   padding:12px 16px;border-bottom:1px solid var(--line);
 }
@@ -157,7 +157,6 @@ footer a{color:var(--carrier);text-decoration:underline;text-underline-offset:2p
   .legal-tab{padding:7px 11px;font-size:13.5px}
   .nav-back{font-size:13px}
   .container{padding:36px 18px 64px}
-  .legal-header h1{font-size:30px}
   h2{font-size:21px;margin-top:30px}
   p,li{font-size:15.5px}
   .provider-table{display:block;overflow-x:auto}
@@ -166,14 +165,16 @@ footer a{color:var(--carrier);text-decoration:underline;text-underline-offset:2p
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none !important;transition:none !important}
 }
+  /* Sonello brand lockup (brand Rule #14 - supplied SVG file, never redrawn) */
+  .brand-lockup{display:block;height:30px;width:auto;min-width:72px;flex:none;object-fit:contain}
+  @media(max-width:600px){.brand-lockup{height:26px}}
+  .nav-logo::before{content:none}
 </style>
 
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" />
 </head>
 <body>
 <nav>
-  <a href="/" class="nav-logo">Sonello</a>
+  <a href="/" class="nav-logo"><img src="/assets/brand/logo-black.svg" alt="Sonello" class="brand-lockup" width="124" height="30" /></a>
   <div class="legal-tabs">
     <a href="/legal/privacy.html" class="legal-tab">Privacy</a>
     <a href="/legal/terms.html" class="legal-tab" aria-current="page">Terms</a>
@@ -194,12 +195,12 @@ footer a{color:var(--carrier);text-decoration:underline;text-underline-offset:2p
   </div>
 
   <h2 id="sec-1">1. Acceptance of Terms</h2>
-  <p>By accessing or using any service provided by Sonello ("Company," "we," "us," or "our"), including the Atlas AI phone agent platform, client portal, automation services, or related software, you ("Client" or "you") agree to be bound by these Terms of Service. If you are entering into this agreement on behalf of a business, you represent that you have authority to bind that business.</p>
+  <p>By accessing or using any service provided by Sonello ("Company," "we," "us," or "our"), including the Sonello phone agent platform, client portal, automation services, or related software, you ("Client" or "you") agree to be bound by these Terms of Service. If you are entering into this agreement on behalf of a business, you represent that you have authority to bind that business.</p>
 
   <h2 id="sec-2">2. Services</h2>
   <p>Sonello provides AI-powered business automation services including, but not limited to:</p>
   <ul>
-    <li>Atlas AI — AI phone agent for inbound call handling, appointment booking, and lead qualification</li>
+    <li>Sonello — AI phone agent for inbound call handling, appointment booking, and lead qualification</li>
     <li>Automation workflow setup and management</li>
     <li>CRM integration and lead management systems</li>
     <li>Client portal and administration tools</li>
@@ -230,7 +231,7 @@ footer a{color:var(--carrier);text-decoration:underline;text-underline-offset:2p
   <p>We may terminate your account immediately for material violations of this section.</p>
 
   <h2 id="sec-5">5. AI Disclosure Responsibility</h2>
-  <p><strong>This is your responsibility, not ours.</strong> When you deploy an AI phone agent through Atlas AI, you are solely responsible for:</p>
+  <p><strong>This is your responsibility, not ours.</strong> When you deploy an AI phone agent through Sonello, you are solely responsible for:</p>
   <ul>
     <li>Disclosing to callers that they may be interacting with an artificial intelligence system, as required by applicable laws (including California AB 302, and similar state laws)</li>
     <li>Complying with the Telephone Consumer Protection Act (TCPA) and all applicable telemarketing and call recording laws</li>
@@ -275,7 +276,7 @@ footer a{color:var(--carrier);text-decoration:underline;text-underline-offset:2p
   </ul>
 
   <h2 id="sec-11">10. Indemnification</h2>
-  <p>You agree to indemnify and hold harmless Sonello and its officers, employees, and agents from any claims, damages, or expenses (including legal fees) arising from: (a) your use of our services; (b) your violation of these Terms; (c) your failure to comply with applicable laws, including telemarketing and AI disclosure laws; or (d) any claim by a third party related to your use of Atlas AI.</p>
+  <p>You agree to indemnify and hold harmless Sonello and its officers, employees, and agents from any claims, damages, or expenses (including legal fees) arising from: (a) your use of our services; (b) your violation of these Terms; (c) your failure to comply with applicable laws, including telemarketing and AI disclosure laws; or (d) any claim by a third party related to your use of Sonello.</p>
 
   <h2 id="sec-12">11. Term and Termination</h2>
   <p>Either party may terminate the agreement with 30 days' written notice. We may terminate immediately for material breach, non-payment, or illegal use. Upon termination, your access to the platform will cease and data may be deleted after 30 days.</p>
@@ -287,7 +288,7 @@ footer a{color:var(--carrier);text-decoration:underline;text-underline-offset:2p
   <p>We may update these Terms at any time. Continued use of our services after changes constitutes acceptance. Material changes will be communicated via email or portal notification with at least 14 days' notice.</p>
 
   <h2 id="sec-15">14. Contact</h2>
-  <p>For questions about these Terms, contact us at <a href="mailto:legal@auzora.io" style="color:var(--accent);">legal@auzora.io</a> or through our <a href="/contact.html" style="color:var(--accent);">contact form</a>.</p>
+  <p>For questions about these Terms, contact us at <a href="mailto:legal@sonello.ai" style="color:var(--accent);">legal@sonello.ai</a> or through our <a href="/contact.html" style="color:var(--accent);">contact form</a>.</p>
 
 </div>
 

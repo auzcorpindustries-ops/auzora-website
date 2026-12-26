@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #071A1C;
+      }
+    </style>
+  </defs>
+  <rect class="cls-1" x="15.23" y=".23" width="1.54" height="31.54"/>
+  <rect class="cls-1" x="21.2" y="6.5" width="1.54" height="19"/>
+  <rect class="cls-1" x="27.18" y="11.02" width="1.54" height="9.97"/>
+  <rect class="cls-1" x="3.29" y="12.91" width="1.54" height="6.18"/>
+  <rect class="cls-1" x="9.26" y="3.21" width="1.54" height="25.58"/>
+</svg>

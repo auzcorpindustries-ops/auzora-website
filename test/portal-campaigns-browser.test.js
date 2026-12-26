@@ -627,7 +627,7 @@ describeBrowser('portal campaigns UI (voice + SMS) — browser E2E', () => {
       expect(detail.chip).toBe('draft');
       expect(detail.leadRows).toBe(3);
       // A draft offers Start + Delete, but NOT Pause (only an active one does).
-      expect(detail.actions).toEqual(['▶ Start Dialing', '🗑 Delete']);
+      expect(detail.actions).toEqual(['Start Dialing', 'Delete']);
 
       // START — exact request; mock flips the status; the re-rendered modal
       // chip must follow the response (draft → active).
@@ -642,7 +642,7 @@ describeBrowser('portal campaigns UI (voice + SMS) — browser E2E', () => {
       const activeActions = await page.evaluate(() =>
         Array.from(document.querySelectorAll('#cmp-modal-actions button')).map(b => b.textContent));
       // Active offers Pause (no Start), Delete stays.
-      expect(activeActions).toEqual(['⏸ Pause', '🗑 Delete']);
+      expect(activeActions).toEqual(['Pause', 'Delete']);
 
       // The campaigns list also reloaded and now shows the active chip.
       await waitFor(async () => {
@@ -661,7 +661,7 @@ describeBrowser('portal campaigns UI (voice + SMS) — browser E2E', () => {
         document.getElementById('cmp-modal-status').querySelector('span').textContent)) === 'paused');
       const pausedActions = await page.evaluate(() =>
         Array.from(document.querySelectorAll('#cmp-modal-actions button')).map(b => b.textContent));
-      expect(pausedActions).toEqual(['▶ Start Dialing', '🗑 Delete']);
+      expect(pausedActions).toEqual(['Start Dialing', 'Delete']);
     });
   });
 
@@ -723,7 +723,7 @@ describeBrowser('portal campaigns UI (voice + SMS) — browser E2E', () => {
       // Start remains offered (still a draft), Delete stays.
       const actions = await page.evaluate(() =>
         Array.from(document.querySelectorAll('#cmp-modal-actions button')).map(b => b.textContent));
-      expect(actions).toEqual(['▶ Start Dialing', '🗑 Delete']);
+      expect(actions).toEqual(['Start Dialing', 'Delete']);
     });
   });
 

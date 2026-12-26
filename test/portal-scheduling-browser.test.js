@@ -531,7 +531,7 @@ describeBrowser('portal scheduling / calendar UI — browser-level E2E', () => {
         expect(rows[i].name).toBe(a.caller_name);
         expect(rows[i].service).toBe(a.service);
         expect(rows[i].when).toBe(fmtDT(a.datetime));
-        expect(rows[i].badge).toBe(a.confirmed ? '✓ Confirmed' : '⚠ Unconfirmed');
+        expect(rows[i].badge).toBe(a.confirmed ? '✓ Confirmed' : 'Unconfirmed');
         expect(rows[i].sync).toBe(a.calendar_event_id ? 'Calendar synced' : 'No calendar sync');
       });
 

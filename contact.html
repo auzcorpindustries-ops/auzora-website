@@ -1,40 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#FAFAF6" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" />
-  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon-light.svg" />
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
   <title>Get a Free Automation Audit · Sonello</title>
   <meta name="description" content="Tell us about your business and we'll map out exactly how automation can save you time and money. Free, no pressure." />
-  <style>
+  <link rel="stylesheet" href="/assets/css/brand-tokens.css">
+<style>
   /* ============================================================
      Sonello — Frequency design system (contact / free audit)
      Self-contained: no external global sheet is loaded here.
      ============================================================ */
   :root{
-    --lowend:#0C1D1B; --under:#12332A; --carrier:#265B46; --pulse:#478C67;
-    --tint:#7CBC8B; --ground:#E3EFE6; --paper:#FAFAF6;
-    --card:#FFFFFF; --card2:#F3F7F3;
-    --ink:#0C1D1B; --mu:#4A5E57; --sub:#5B6E67;
-    --line:rgba(38,91,70,.12); --line2:rgba(38,91,70,.22);
-    --onDark:#E3EFE6; --onDarkMu:#A9BDB2;
-    --sweep:linear-gradient(135deg,#0C1D1B 0%,#265B46 60%,#7CBC8B 100%);
-    --font-display:'Outfit',system-ui,sans-serif;
-    --font-ui:'Hanken Grotesk',system-ui,sans-serif;
-    --font-mono:'JetBrains Mono',ui-monospace,monospace;
-    --shadow:0 1px 2px rgba(12,29,27,.05),0 14px 34px rgba(12,29,27,.07);
+    --lowend:var(--color-sub); --under:var(--color-drone); --carrier:var(--color-timbre); --pulse:var(--color-action-hover);
+    --tint:var(--color-crest); --ground:var(--color-hush); --paper:var(--color-ground);
+    --card:var(--color-white); --card2:var(--color-room);
+    --ink:var(--color-text); --mu:var(--color-text-muted); --sub:var(--color-cue);
+    --line:var(--color-border-subtle); --line2:var(--color-border-default);
+    --onDark:var(--color-hush); --onDarkMu:var(--color-mute);
+    --sweep:linear-gradient(135deg,var(--color-sub) 0%,var(--color-timbre) 60%,var(--color-crest) 100%);
+    --shadow:0 1px 2px rgb(7 26 28 / .05),0 14px 34px rgb(7 26 28 / .07);
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;scroll-padding-top:96px}
   body{
     background:var(--paper);color:var(--ink);
-    font-family:var(--font-ui);font-size:16px;line-height:1.6;
+    font:var(--font-body);letter-spacing:var(--tracking-body);
     -webkit-font-smoothing:antialiased;overflow-x:hidden;
   }
-  h1,h2,h3{font-family:var(--font-display);font-weight:500;letter-spacing:-.02em;line-height:1.08}
+  h1,h2,h3{font-family:var(--font-family);font-weight:500;letter-spacing:-.02em;line-height:1.08}
   a{color:inherit;text-decoration:none}
   img,svg{max-width:100%}
   a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,
@@ -45,12 +42,12 @@
   /* ── nav (light) ─────────────────────────────────────────── */
   .nav{
     position:sticky;top:0;z-index:100;
-    background:rgba(250,250,246,.92);
+    background:var(--color-surface);
     border-bottom:1px solid var(--line);
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    transition:box-shadow .2s ease;
+    transition:background .2s ease,border-color .2s ease;
   }
-  .nav.scrolled{box-shadow:0 6px 24px rgba(12,29,27,.07)}
+  .nav.scrolled{background:rgba(250,250,246,.96)}
   .nav-inner{
     max-width:1200px;margin:0 auto;padding:0 40px;height:80px;
     display:flex;align-items:center;justify-content:space-between;gap:24px;
@@ -58,7 +55,7 @@
   .nav-logo{display:inline-flex;align-items:center;gap:10px;color:var(--ink)}
   .nav-logo .logo-mark{display:block;color:var(--carrier);flex:none}
   .logo-text{
-    font-family:var(--font-display);font-weight:300;font-size:25px;
+    font-family:var(--font-family);font-weight:300;font-size:25px;
     letter-spacing:.01em;line-height:1;
   }
   .nav-links{display:flex;align-items:center;gap:30px;font-size:15px;font-weight:500;color:var(--mu)}
@@ -67,12 +64,12 @@
   .nav-cta{
     display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;
     border-radius:999px;background:var(--carrier);border:1px solid var(--carrier);
-    color:#EAF3EC;font-size:15px;font-weight:600;transition:background .2s ease,border-color .2s ease;
+    color:var(--color-hush);font-size:15px;font-weight:600;transition:background .2s ease,border-color .2s ease;
   }
-  .nav-cta:hover{background:#2E6B52;border-color:#2E6B52}
+  .nav-cta:hover{background:var(--color-action-hover);border-color:var(--color-action-hover)}
 
   /* ── two-column layout ───────────────────────────────────── */
-  .az-contact-grid{
+  .sn-contact-grid{
     max-width:1200px;margin:0 auto;padding:72px 40px 96px;
     display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);
     gap:72px;align-items:start;
@@ -85,14 +82,14 @@
   }
   .contact-hero .badge{
     display:inline-flex;align-items:center;gap:9px;
-    background:var(--ground);border:1px solid rgba(38,91,70,.18);
+    background:var(--ground);border:1px solid var(--color-border-default);
     border-radius:999px;padding:7px 15px;margin-bottom:26px;
-    font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;
+    font-family:var(--font-family);font-size:11px;letter-spacing:.14em;
     text-transform:uppercase;color:var(--carrier);
   }
   .contact-hero .badge svg{width:7px;height:7px;flex:none}
   .contact-hero h1{
-    font-size:clamp(36px,4.4vw,60px);color:var(--ink);
+    font:var(--font-display);letter-spacing:var(--tracking-display);line-height:1.05;color:var(--ink);
     margin-bottom:20px;text-wrap:balance;
   }
   .gradient-text{color:var(--carrier)}
@@ -106,14 +103,25 @@
   .trust-item svg{
     width:36px;height:36px;padding:9px;flex:none;
     border-radius:10px;background:var(--ground);color:var(--carrier);
-    border:1px solid rgba(38,91,70,.14);
+    border:1px solid var(--color-border-subtle);
   }
 
   /* right column — form card */
-  .form-section{max-width:none;margin:0;padding:0}
+  /* Fluted Glass panel behind the form card (Brand §11: "behind cards",
+     20–40% under a Hush overlay). The white form-card sits on top, so no
+     texture sits behind the inputs/UI controls (restraint rule). */
+  .form-section{
+    position:relative;max-width:none;margin:0;padding:28px;border-radius:20px;
+    background:url("/assets/brand/textures/fluted-medium.webp") center/cover no-repeat;
+    isolation:isolate;
+  }
+  .form-section::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;
+    background:rgb(238 248 243 / 0.80); /* Hush overlay → Fluted Glass reads ~20% */
+  }
   .form-card{
     background:var(--card);border:1px solid var(--line);
-    border-radius:16px;padding:36px;box-shadow:var(--shadow);
+    border-radius:16px;padding:36px;
     position:relative;
   }
   .form-card::before{content:none}
@@ -121,19 +129,18 @@
   .form-group{display:flex;flex-direction:column;gap:7px}
   .form-group.full{grid-column:1/-1}
   .form-group label{
-    font-family:var(--font-mono);font-size:10.5px;letter-spacing:.12em;
+    font-family:var(--font-family);font-size:10.5px;letter-spacing:.12em;
     text-transform:uppercase;color:var(--mu);font-weight:500;
   }
   .form-group input,.form-group select,.form-group textarea{
     width:100%;background:var(--paper);border:1px solid var(--line2);
     border-radius:10px;color:var(--ink);font-size:15px;
-    font-family:var(--font-ui);padding:12px 14px;min-height:44px;
-    transition:border-color .18s ease,box-shadow .18s ease,background .18s ease;
+    font-family:var(--font-family);padding:12px 14px;min-height:44px;
+    transition:border-color .18s ease,background .18s ease;
   }
   .form-group input::placeholder,.form-group textarea::placeholder{color:var(--sub);opacity:1}
   .form-group input:focus,.form-group select:focus,.form-group textarea:focus{
-    border-color:var(--carrier);background:#FFFFFF;
-    box-shadow:0 0 0 3px rgba(38,91,70,.12);
+    border:2px solid var(--color-border-focus);background:var(--color-white);
   }
   .form-group textarea{resize:vertical;min-height:120px}
   .form-group select{
@@ -144,11 +151,11 @@
   .submit-btn{
     width:100%;margin-top:20px;height:48px;padding:0 28px;
     display:inline-flex;align-items:center;justify-content:center;gap:10px;
-    border:none;border-radius:999px;background:var(--carrier);color:#EAF3EC;
-    font-family:var(--font-ui);font-size:16px;font-weight:600;letter-spacing:.01em;
+    border:none;border-radius:999px;background:var(--carrier);color:var(--color-hush);
+    font-family:var(--font-family);font-size:16px;font-weight:600;letter-spacing:.01em;
     cursor:pointer;transition:background .2s ease;
   }
-  .submit-btn:hover{background:#2E6B52;transform:none}
+  .submit-btn:hover{background:var(--color-action-hover);transform:none}
   .submit-btn:active{transform:none}
   .submit-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
 
@@ -156,7 +163,7 @@
   .form-feedback{display:none;text-align:center;padding:40px 12px}
   .form-feedback.visible{display:block}
   .feedback-icon{font-size:2.4rem;margin-bottom:14px;line-height:1}
-  .feedback-title{font-family:var(--font-display);font-size:1.5rem;font-weight:500;margin-bottom:8px;color:var(--ink)}
+  .feedback-title{font-family:var(--font-family);font-size:1.5rem;font-weight:500;margin-bottom:8px;color:var(--ink)}
   .feedback-subtitle{color:var(--mu);font-size:.95rem}
   .feedback-subtitle a{color:var(--carrier);text-decoration:underline;text-underline-offset:2px}
   .form-body{transition:opacity .3s ease}
@@ -164,7 +171,7 @@
 
   .spinner{
     display:none;width:18px;height:18px;
-    border:2px solid rgba(255,255,255,.35);border-top-color:#FFFFFF;
+    border:2px solid var(--glass-2-edge);border-top-color:var(--color-white);
     border-radius:50%;animation:spin .7s linear infinite;margin:0 auto;
   }
   .submit-btn.loading .btn-text{display:none}
@@ -173,10 +180,10 @@
 
   /* ── responsive ──────────────────────────────────────────── */
   @media (max-width:1024px){
-    .az-contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:44px;padding:56px 32px 80px}
+    .sn-contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:44px;padding:56px 32px 80px}
   }
   @media (max-width:900px){
-    .az-contact-grid{grid-template-columns:1fr;gap:40px;padding:48px 28px 72px}
+    .sn-contact-grid{grid-template-columns:1fr;gap:40px;padding:48px 28px 72px}
     .contact-hero p{max-width:none}
     .nav-inner{padding:0 24px}
   }
@@ -189,8 +196,7 @@
     .form-group.full{grid-column:1}
   }
   @media (max-width:390px){
-    .az-contact-grid{padding:36px 18px 64px}
-    .contact-hero h1{font-size:32px}
+    .sn-contact-grid{padding:36px 18px 64px}
     .nav-inner{padding:10px 18px}
     .logo-text{font-size:22px}
     .trust-item{font-size:14px}
@@ -199,6 +205,9 @@
     html{scroll-behavior:auto}
     *,*::before,*::after{animation:none !important;transition:none !important}
   }
+  /* Sonello brand lockup (brand Rule #14 - supplied SVG file, never redrawn) */
+  .brand-lockup{display:block;height:30px;width:auto;min-width:72px;flex:none;object-fit:contain}
+  @media(max-width:600px){.brand-lockup{height:26px}}
 </style>
 </head>
 <body>
@@ -207,14 +216,7 @@
   <nav class="nav" id="nav">
     <div class="nav-inner">
       <a href="index.html" class="nav-logo">
-        <svg class="logo-mark" width="26" height="29" viewBox="0 0 34 38" fill="currentColor" aria-hidden="true" focusable="false">
-          <rect x="1.9" y="15" width="2.2" height="8" rx="1.1"/>
-          <rect x="8.9" y="8" width="2.2" height="22" rx="1.1"/>
-          <rect x="15.9" y="2" width="2.2" height="34" rx="1.1"/>
-          <rect x="22.9" y="6" width="2.2" height="26" rx="1.1"/>
-          <rect x="29.9" y="13" width="2.2" height="12" rx="1.1"/>
-        </svg>
-        <span class="logo-text">Sonello</span>
+        <img src="/assets/brand/logo-black.svg" alt="Sonello" class="brand-lockup" width="124" height="30" />
       </a>
       <div class="nav-links">
         <a href="index.html#services">Services</a>
@@ -225,7 +227,7 @@
     </div>
   </nav>
 
-  <main class="az-contact-grid">
+  <main class="sn-contact-grid">
 
   <!-- HERO -->
   <section class="contact-hero">
@@ -258,7 +260,7 @@
       <!-- Success state -->
       <div class="form-feedback" id="successState">
         <div class="feedback-icon">🎉</div>
-        <div class="feedback-title">You're in!</div>
+        <div class="feedback-title">You're in.</div>
         <div class="feedback-subtitle">We got your info and will be in touch within a few hours. Check your email for a confirmation.</div>
       </div>
 
@@ -266,7 +268,7 @@
       <div class="form-feedback" id="errorState">
         <div class="feedback-icon">⚠️</div>
         <div class="feedback-title">Something went wrong</div>
-        <div class="feedback-subtitle">Your submission didn't go through. Please email us directly at <a href="mailto:hello@auzora.io">hello@auzora.io</a></div>
+        <div class="feedback-subtitle">Your submission didn't go through. Please email us directly at <a href="mailto:hello@sonello.ai">hello@sonello.ai</a></div>
       </div>
 
       <!-- Form body -->
@@ -345,7 +347,7 @@
       if (!name || !email || !message) {
         // Simple shake on required fields
         [document.getElementById('name'), document.getElementById('email'), document.getElementById('message')]
-          .forEach(el => { if (!el.value.trim()) el.style.borderColor = '#9C3B2F'; });
+          .forEach(el => { if (!el.value.trim()) el.style.borderColor = 'var(--color-error)'; });
         return;
       }
 

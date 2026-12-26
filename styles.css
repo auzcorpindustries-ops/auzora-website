@@ -1,3 +1,4 @@
+@import url("/assets/css/brand-tokens.css");
 /* =====================================================
    RESET & BASE
    ===================================================== */
@@ -8,24 +9,48 @@
 }
 
 :root {
-  --blue:    #3B82F6;
-  --purple:  #7C3AED;
-  --pink:    #EC4899;
-  --orange:  #F97316;
-  --red:     #EF4444;
-  --bg:      #ffffff;
-  --bg-card: #ffffff;
-  --bg-glass: rgba(255, 255, 255, 0.78);
-  --border:  rgba(16, 24, 38, 0.08);
-  --border-hover: rgba(16, 24, 38, 0.14);
-  --text:    #101826;
-  --text-dim: #5f687a;
+  --blue:    var(--color-timbre);
+  --purple:  var(--color-drone);
+  --pink:    var(--color-crest);
+  --orange:  var(--color-warning);
+  --red:     var(--color-error);
+  --bg:      var(--color-white);
+  --bg-card: var(--color-white);
+  --bg-glass: var(--glass-2-bg);
+  --border:  var(--color-border-subtle);
+  --border-hover: var(--color-border-default);
+  --text:    var(--color-text);
+  --text-dim: var(--color-text-muted);
   --radius:  16px;
   --radius-sm: 10px;
   --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   --gradient: linear-gradient(135deg, var(--blue), var(--purple), var(--pink), var(--orange), var(--red));
   --gradient-border: linear-gradient(135deg, var(--blue), var(--purple), var(--pink), var(--orange), var(--red));
   --nav-h: 72px;
+
+  /* Sonello brand focus ring (brand Rule #8: never remove focus outlines).
+     Mirrors assets/css/brand-tokens.css for pages that load styles.css
+     without it (docs microsite). Light: Timbre #146B55 on white; dark:
+     Echo #A8EBCF on Sub #071A1C. */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --color-focus-ring: #146B55;
+  --color-focus-ring-offset: #FFFFFF;
+}
+
+/* Dark-mode ring flips only on an explicit dark theme — never on OS-dark while
+   the page itself stays light (this sheet has no dark page theme), which would
+   put a low-contrast Echo ring on a white ground. Mirrors brand-tokens.css. */
+:root[data-theme="dark"] {
+  --color-focus-ring: #A8EBCF;
+  --color-focus-ring-offset: #071A1C;
+}
+
+/* keyboard focus — 2px brand ring on every interactive control (brand Rule #8). */
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus-ring);
+  outline-offset: var(--focus-ring-offset);
 }
 
 html {
@@ -36,7 +61,7 @@ html {
 body {
   background-color: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   font-size: 16px;
   line-height: 1.6;
   overflow-x: hidden;
@@ -76,7 +101,7 @@ img { display: block; max-width: 100%; }
   background-clip: text;
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: rgba(236, 72, 153, 0.4);
+  text-decoration-color: var(--color-crest);
 }
 
 .glass-card {
@@ -115,14 +140,12 @@ img { display: block; max-width: 100%; }
 .btn-primary {
   background: var(--gradient);
   background-size: 200% 200%;
-  color: #fff;
-  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+  color: var(--color-white);
   animation: gradientShift 4s ease infinite;
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(124, 58, 237, 0.45);
 }
 
 .btn-outline {
@@ -132,8 +155,8 @@ img { display: block; max-width: 100%; }
 }
 
 .btn-outline:hover {
-  background: rgba(16,24,38,0.04);
-  border-color: rgba(16,24,38,0.12);
+  background: var(--color-border-subtle);
+  border-color: var(--color-border-default);
   transform: translateY(-2px);
 }
 
@@ -154,14 +177,14 @@ img { display: block; max-width: 100%; }
   right: 0;
   z-index: 100;
   height: var(--nav-h);
-  transition: background var(--transition), box-shadow var(--transition);
+  transition: background var(--transition);
 }
 
 #navbar.scrolled {
-  background: rgba(255, 255, 255, 0.84);
+  background: var(--glass-2-bg);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  box-shadow: 0 12px 32px rgba(24,33,47,0.06);
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 
 .nav-inner {
@@ -217,7 +240,7 @@ img { display: block; max-width: 100%; }
 
 .nav-links a:hover {
   color: var(--text);
-  background: rgba(16,24,38,0.04);
+  background: var(--color-border-subtle);
 }
 
 .nav-cta { margin-left: 0.5rem; }
@@ -318,9 +341,9 @@ img { display: block; max-width: 100%; }
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-  background: rgba(59, 130, 246, 0.12);
-  border: 1px solid rgba(59, 130, 246, 0.3);
-  color: #93c5fd;
+  background: var(--glass-1-bg);
+  border: 1px solid var(--color-border-default);
+  color: var(--color-echo);
   margin-bottom: 1.5rem;
 }
 
@@ -361,7 +384,6 @@ img { display: block; max-width: 100%; }
   border: 1px solid transparent;
   background-clip: padding-box;
   position: relative;
-  box-shadow: 0 20px 60px rgba(24,33,47,0.08), 0 0 0 1px rgba(16,24,38,0.06);
 }
 
 .phone-card::before {
@@ -371,7 +393,7 @@ img { display: block; max-width: 100%; }
   border-radius: var(--radius);
   padding: 1px;
   background: var(--gradient-border);
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(var(--color-white) 0 0) content-box, linear-gradient(var(--color-white) 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
@@ -389,8 +411,7 @@ img { display: block; max-width: 100%; }
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 8px #22c55e;
+  background: var(--color-success);
   animation: pulse 2s ease-in-out infinite;
 }
 
@@ -402,7 +423,7 @@ img { display: block; max-width: 100%; }
 .status-text {
   font-size: 0.8125rem;
   font-weight: 600;
-  color: #22c55e;
+  color: var(--color-success);
 }
 
 .phone-card-body {
@@ -422,16 +443,16 @@ img { display: block; max-width: 100%; }
 }
 
 .chat-line.ai {
-  background: rgba(59, 130, 246, 0.15);
-  border: 1px solid rgba(59, 130, 246, 0.25);
-  color: #bfdbfe;
+  background: var(--glass-1-bg);
+  border: 1px solid var(--color-border-default);
+  color: var(--color-hush);
   align-self: flex-start;
   border-bottom-left-radius: 4px;
 }
 
 .chat-line.user {
-  background: rgba(124, 58, 237, 0.2);
-  border: 1px solid rgba(124, 58, 237, 0.3);
+  background: var(--glass-1-bg);
+  border: 1px solid var(--color-border-default);
   color: var(--text);
   align-self: flex-end;
   border-bottom-right-radius: 4px;
@@ -441,8 +462,8 @@ img { display: block; max-width: 100%; }
   display: flex;
   align-items: center;
   gap: 4px;
-  background: rgba(59, 130, 246, 0.1);
-  border: 1px solid rgba(59, 130, 246, 0.2);
+  background: var(--glass-1-bg);
+  border: 1px solid var(--color-border-default);
   padding: 0.75rem 1rem;
   border-radius: 12px;
   border-bottom-left-radius: 4px;
@@ -453,7 +474,7 @@ img { display: block; max-width: 100%; }
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #60a5fa;
+  background: var(--color-crest);
   animation: typingDot 1.4s ease-in-out infinite;
 }
 
@@ -489,7 +510,7 @@ img { display: block; max-width: 100%; }
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: #818cf8;
+  color: var(--color-timbre);
   margin-bottom: 1rem;
 }
 
@@ -539,7 +560,7 @@ img { display: block; max-width: 100%; }
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #fff;
+  color: var(--color-white);
 }
 
 .service-body { flex: 1; }
@@ -552,9 +573,9 @@ img { display: block; max-width: 100%; }
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  background: rgba(124, 58, 237, 0.15);
-  border: 1px solid rgba(124, 58, 237, 0.35);
-  color: #c4b5fd;
+  background: var(--glass-1-bg);
+  border: 1px solid var(--color-border-default);
+  color: var(--color-echo);
   margin-bottom: 0.75rem;
 }
 
@@ -588,7 +609,7 @@ img { display: block; max-width: 100%; }
 
 .service-features li svg {
   flex-shrink: 0;
-  color: #22c55e;
+  color: var(--color-success);
 }
 
 .service-cta {
@@ -645,7 +666,7 @@ img { display: block; max-width: 100%; }
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent, rgba(124, 58, 237, 0.04) 50%, transparent);
+  background: linear-gradient(180deg, transparent, var(--color-drone) 50%, transparent);
   pointer-events: none;
 }
 
@@ -693,7 +714,7 @@ img { display: block; max-width: 100%; }
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: #fff;
+  color: var(--color-white);
 }
 
 .about-card-content {
@@ -753,7 +774,7 @@ img { display: block; max-width: 100%; }
 .form-group textarea {
   width: 100%;
   padding: 0.75rem 1rem;
-  background: rgba(16,24,38,0.03);
+  background: var(--color-border-subtle);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   color: var(--text);
@@ -761,26 +782,24 @@ img { display: block; max-width: 100%; }
   font-family: inherit;
   transition: var(--transition);
   resize: vertical;
-  outline: none;
 }
 
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-  color: rgba(148, 163, 184, 0.5);
+  color: var(--color-text-muted);
 }
 
 .form-group input:focus,
 .form-group textarea:focus {
-  border-color: rgba(124, 58, 237, 0.5);
+  border: 2px solid var(--color-border-focus);
   background: rgba(16,24,38,0.04);
-  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
 }
 
 .form-success {
   margin-top: 1rem;
   font-size: 0.9375rem;
   font-weight: 600;
-  color: #22c55e;
+  color: var(--color-success);
   min-height: 1.5rem;
   text-align: center;
 }
@@ -911,7 +930,7 @@ img { display: block; max-width: 100%; }
     flex-direction: column;
     position: fixed;
     inset: var(--nav-h) 0 0 0;
-    background: rgba(10, 10, 15, 0.97);
+    background: var(--color-sub);
     backdrop-filter: blur(20px);
     align-items: center;
     justify-content: center;
@@ -972,12 +991,11 @@ img { display: block; max-width: 100%; }
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .auto-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
 }
 
 .auto-card-icon {
@@ -1060,17 +1078,15 @@ img { display: block; max-width: 100%; }
   flex-direction: column;
   gap: 1rem;
   position: relative;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease;
 }
 
 .pricing-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 24px 48px rgba(0,0,0,0.35);
 }
 
 .pricing-popular {
-  border: 1px solid var(--accent);
-  box-shadow: 0 0 0 1px var(--accent), 0 20px 40px rgba(99,102,241,0.15);
+  border: 2px solid var(--accent);
 }
 
 .pricing-badge {
@@ -1079,7 +1095,7 @@ img { display: block; max-width: 100%; }
   left: 50%;
   transform: translateX(-50%);
   background: var(--accent);
-  color: #fff;
+  color: var(--color-white);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;

@@ -1,34 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="theme-color" content="#0C1D1B"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" />
-  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon-light.svg" />
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
 <title>Checkout — Sonello</title>
 <!-- Legacy bookmark shim (ticket zeus_1788214888355_14fc36fe): the old
      /checkout.html?plan=… "Coming Soon" flow is retired. Pricing moved to
      index.html#pricing with per-plan tier lists. This page carries the
      ?plan= param into the new deep link and redirects immediately. -->
 <noscript><meta http-equiv="refresh" content="0;url=/index.html#pricing"/></noscript>
+<link rel="stylesheet" href="/assets/css/brand-tokens.css">
 <style>
   :root{
-    --lowend:#0C1D1B; --under:#12332A; --carrier:#265B46; --pulse:#478C67;
-    --tint:#7CBC8B; --ground:#E3EFE6; --paper:#FAFAF6;
-    --ink:#0C1D1B; --mu:#4A5E57; --sub:#5B6E67;
-    --onDark:#E3EFE6; --onDarkMu:#A9BDB2; --onDarkSoft:#D6E6DA;
-    --font-display:'Outfit',system-ui,sans-serif;
-    --font-ui:'Hanken Grotesk',system-ui,sans-serif;
-    --font-mono:'JetBrains Mono',ui-monospace,monospace;
+    --lowend:var(--color-sub); --under:var(--color-drone); --carrier:var(--color-timbre); --pulse:var(--color-action-hover);
+    --tint:var(--color-crest); --ground:var(--color-hush); --paper:var(--color-ground);
+    --ink:var(--color-text); --mu:var(--color-text-muted); --sub:var(--color-cue);
+    --onDark:var(--color-hush); --onDarkMu:var(--color-mute); --onDarkSoft:var(--color-hush);
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   html,body{min-height:100%}
   html{overflow-x:hidden}
   body{
     background:var(--lowend);color:var(--onDark);
-    font-family:var(--font-ui);
+    font:var(--font-body);letter-spacing:var(--tracking-body);
     min-height:100vh;display:flex;align-items:center;justify-content:center;
     padding:24px;position:relative;overflow:hidden;isolation:isolate;
     -webkit-font-smoothing:antialiased;
@@ -37,37 +34,35 @@
   body::before{
     content:"";position:absolute;inset:0;z-index:0;
     background:
-      radial-gradient(520px 340px at 12% 8%,rgba(124,188,139,.9),transparent 72%),
-      radial-gradient(640px 380px at 92% 30%,rgba(124,188,139,.8),transparent 70%),
-      radial-gradient(700px 420px at 62% 112%,rgba(124,188,139,.8),transparent 70%),
-      radial-gradient(500px 300px at 30% 90%,rgba(71,140,103,.75),transparent 70%);
+      radial-gradient(520px 340px at 12% 8%,var(--color-crest),transparent 72%),
+      radial-gradient(640px 380px at 92% 30%,var(--color-crest),transparent 70%),
+      radial-gradient(700px 420px at 62% 112%,var(--color-crest),transparent 70%),
+      radial-gradient(500px 300px at 30% 90%,var(--color-timbre),transparent 70%);
     filter:blur(46px);
   }
   body::after{
     content:"";position:absolute;inset:0;z-index:0;
-    background:linear-gradient(180deg,rgba(12,29,27,.76),rgba(12,29,27,.70));
+    background:linear-gradient(180deg,var(--color-overlay),var(--color-overlay));
   }
   .redirect-box{
     position:relative;z-index:2;
     text-align:center;padding:44px 40px;max-width:520px;width:100%;
-    background:rgba(12,29,27,.42);border:1px solid rgba(227,239,230,.22);
+    background:var(--glass-1-bg);border:1px solid var(--glass-1-edge);
     border-radius:16px;
-    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    box-shadow:0 24px 60px rgba(0,0,0,.28);
+    backdrop-filter:blur(var(--glass-1-blur));-webkit-backdrop-filter:blur(var(--glass-1-blur));
   }
   .spinner{
     width:22px;height:22px;
-    border:2px solid rgba(227,239,230,.25);border-top-color:var(--tint);
+    border:2px solid var(--glass-1-edge);border-top-color:var(--tint);
     border-radius:50%;animation:azspin .9s linear infinite;margin:0 auto 20px;
   }
   @keyframes azspin{to{transform:rotate(360deg)}}
   .redirect-label{
-    font-family:var(--font-mono);font-size:11px;font-weight:500;
+    font-family:var(--font-family);font-size:11px;font-weight:500;
     text-transform:uppercase;letter-spacing:.14em;color:var(--tint);margin-bottom:12px;
   }
   .redirect-title{
-    font-family:var(--font-display);font-size:clamp(26px,4vw,34px);font-weight:500;
-    letter-spacing:-.02em;line-height:1.15;color:var(--onDark);
+    font:var(--font-h1);letter-spacing:var(--tracking-h1);line-height:1.15;color:var(--onDark);
     margin-bottom:12px;text-wrap:balance;
   }
   .redirect-sub{font-size:15px;line-height:1.6;color:var(--onDarkSoft);margin-bottom:26px}
@@ -75,16 +70,15 @@
     display:inline-flex;align-items:center;justify-content:center;
     height:48px;padding:0 30px;border-radius:999px;
     background:var(--tint);border:1px solid var(--tint);color:var(--lowend);
-    font-family:var(--font-ui);font-size:16px;font-weight:600;text-decoration:none;
+    font-family:var(--font-family);font-size:16px;font-weight:600;text-decoration:none;
     transition:background .2s ease,border-color .2s ease;
   }
-  .redirect-btn:hover{background:#8FCCA0;border-color:#8FCCA0;box-shadow:none}
+  .redirect-btn:hover{background:var(--color-echo);border-color:var(--color-echo)}
   a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
     outline:2px solid var(--tint);outline-offset:3px;border-radius:6px;
   }
   @media (max-width:390px){
     .redirect-box{padding:34px 22px}
-    .redirect-title{font-size:24px}
     .redirect-sub{font-size:14.5px}
   }
   @media (prefers-reduced-motion:reduce){

@@ -1,29 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="theme-color" content="#0C1D1B"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" />
-  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon-light.svg" />
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon-dark.svg" media="(prefers-color-scheme: dark)" />
 <title>Payment Confirmed — Sonello</title>
+<link rel="stylesheet" href="/assets/css/brand-tokens.css">
 <style>
   :root{
-    --lowend:#0C1D1B; --under:#12332A; --carrier:#265B46; --pulse:#478C67;
-    --tint:#7CBC8B; --ground:#E3EFE6; --paper:#FAFAF6;
-    --card:#FFFFFF; --card2:#F3F7F3;
-    --ink:#0C1D1B; --mu:#4A5E57; --sub:#5B6E67;
-    --line:rgba(38,91,70,.12); --line2:rgba(38,91,70,.22);
-    --onDark:#E3EFE6; --onDarkMu:#A9BDB2; --onDarkSoft:#D6E6DA;
-    --font-display:'Outfit',system-ui,sans-serif;
-    --font-ui:'Hanken Grotesk',system-ui,sans-serif;
-    --font-mono:'JetBrains Mono',ui-monospace,monospace;
+    --lowend:var(--color-sub); --under:var(--color-drone); --carrier:var(--color-timbre); --pulse:var(--color-action-hover);
+    --tint:var(--color-crest); --ground:var(--color-hush); --paper:var(--color-ground);
+    --card:var(--color-white); --card2:var(--color-room);
+    --ink:var(--color-text); --mu:var(--color-text-muted); --sub:var(--color-cue);
+    --line:var(--color-border-subtle); --line2:var(--color-border-default);
+    --onDark:var(--color-hush); --onDarkMu:var(--color-mute); --onDarkSoft:var(--color-hush);
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
   html{overflow-x:hidden}
   body{
-    background:var(--lowend);color:var(--ink);font-family:var(--font-ui);
+    background:var(--lowend);color:var(--ink);font:var(--font-body);letter-spacing:var(--tracking-body);
     min-height:100vh;display:flex;flex-direction:column;
     position:relative;isolation:isolate;overflow-x:hidden;
     -webkit-font-smoothing:antialiased;
@@ -31,15 +28,15 @@
   body::before{
     content:"";position:absolute;inset:0;z-index:0;
     background:
-      radial-gradient(520px 340px at 12% 8%,rgba(124,188,139,.9),transparent 72%),
-      radial-gradient(640px 380px at 92% 30%,rgba(124,188,139,.8),transparent 70%),
-      radial-gradient(700px 420px at 62% 112%,rgba(124,188,139,.8),transparent 70%),
-      radial-gradient(500px 300px at 30% 90%,rgba(71,140,103,.75),transparent 70%);
+      radial-gradient(520px 340px at 12% 8%,var(--color-crest),transparent 72%),
+      radial-gradient(640px 380px at 92% 30%,var(--color-crest),transparent 70%),
+      radial-gradient(700px 420px at 62% 112%,var(--color-crest),transparent 70%),
+      radial-gradient(500px 300px at 30% 90%,var(--color-timbre),transparent 70%);
     filter:blur(46px);
   }
   body::after{
     content:"";position:absolute;inset:0;z-index:0;
-    background:linear-gradient(180deg,rgba(12,29,27,.76),rgba(12,29,27,.70));
+    background:linear-gradient(180deg,var(--color-overlay),var(--color-overlay));
   }
 
   /* ── nav (logo only, on the aurora) ──────────────────────── */
@@ -47,12 +44,12 @@
     position:sticky;top:0;z-index:100;
     display:flex;align-items:center;justify-content:space-between;gap:20px;
     padding:18px 40px;
-    background:rgba(12,29,27,.55);border-bottom:1px solid rgba(227,239,230,.14);
+    background:var(--glass-1-bg);border-bottom:1px solid var(--glass-1-edge);
     backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   }
   .nav-logo{
     display:inline-flex;align-items:center;gap:10px;
-    font-family:var(--font-display);font-size:24px;font-weight:300;
+    font-family:var(--font-family);font-size:24px;font-weight:300;
     letter-spacing:.01em;color:var(--onDark);text-decoration:none;
   }
   .nav-logo span{color:var(--tint)}
@@ -74,9 +71,8 @@
     max-width:640px;margin:0 auto;padding:48px 24px 72px;width:100%;
   }
   .success-card{
-    background:var(--paper);border:1px solid rgba(227,239,230,.5);
+    background:var(--paper);border:1px solid var(--glass-2-edge);
     border-radius:24px;overflow:hidden;position:relative;
-    box-shadow:0 30px 80px rgba(0,0,0,.38);
   }
   .success-card::before{content:none}
 
@@ -89,19 +85,18 @@
   }
   .check-circle::after{
     content:"";width:16px;height:9px;
-    border-left:2.5px solid #FFFFFF;border-bottom:2.5px solid #FFFFFF;
+    border-left:2.5px solid var(--color-white);border-bottom:2.5px solid var(--color-white);
     transform:rotate(-45deg) translate(1px,-2px);
   }
   .success-header h1{
-    font-family:var(--font-display);font-size:clamp(28px,4vw,38px);
-    font-weight:500;letter-spacing:-.02em;color:var(--ink);
-    margin-bottom:8px;line-height:1.12;
+    font:var(--font-h1);letter-spacing:var(--tracking-h1);line-height:1.12;color:var(--ink);
+    margin-bottom:8px;
   }
   .success-header p{font-size:15px;color:var(--mu)}
 
   .success-body{padding:30px 40px 40px}
   .success-body h2{
-    font-family:var(--font-display);font-size:22px;font-weight:500;
+    font-family:var(--font-family);font-size:22px;font-weight:500;
     letter-spacing:-.01em;color:var(--ink);margin-bottom:10px;
   }
   .success-body p{font-size:15px;line-height:1.7;color:var(--mu);margin-bottom:20px}
@@ -115,7 +110,7 @@
   }
   .email-icon{
     width:44px;height:44px;border-radius:12px;flex:none;
-    background:var(--ground);border:1px solid rgba(38,91,70,.16);
+    background:var(--ground);border:1px solid var(--color-border-subtle);
     display:flex;align-items:center;justify-content:center;font-size:20px;
   }
   .email-text{font-size:14px;color:var(--mu);line-height:1.6}
@@ -129,7 +124,7 @@
   /* next steps */
   .next-steps{margin-top:8px}
   .next-title{
-    font-family:var(--font-mono);font-size:10.5px;font-weight:500;
+    font-family:var(--font-family);font-size:10.5px;font-weight:500;
     text-transform:uppercase;letter-spacing:.14em;color:var(--mu);
     margin-bottom:16px;
   }
@@ -137,8 +132,8 @@
   .step:last-child{margin-bottom:0}
   .step-num{
     width:28px;height:28px;border-radius:50%;flex:none;
-    background:transparent;border:1.5px solid rgba(38,91,70,.35);
-    color:var(--carrier);font-family:var(--font-mono);font-weight:500;font-size:12px;
+    background:transparent;border:1.5px solid var(--color-border-default);
+    color:var(--carrier);font-family:var(--font-family);font-weight:500;font-size:12px;
     display:flex;align-items:center;justify-content:center;
   }
   .step-body .step-title{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:3px}
@@ -154,7 +149,7 @@
   /* SMS add-on banner — hidden unless the session is an add-on purchase */
   .addon-banner{
     display:none;
-    background:var(--ground);border:1px solid rgba(38,91,70,.3);
+    background:var(--ground);border:1px solid var(--color-border-default);
     border-radius:12px;padding:18px 20px;margin-bottom:24px;
   }
   .addon-banner .addon-title{font-size:15px;font-weight:700;color:var(--carrier);margin-bottom:4px}
@@ -165,7 +160,7 @@
     font-size:14px;color:var(--onDarkSoft);text-decoration:none;
     transition:color .2s ease;
   }
-  .home-link:hover{color:#FFFFFF}
+  .home-link:hover{color:var(--color-white)}
 
   a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
     outline:2px solid var(--carrier);outline-offset:3px;border-radius:6px;
@@ -177,7 +172,6 @@
     .page{padding:32px 16px 56px}
     .success-header{padding:34px 24px 0}
     .success-body{padding:26px 24px 32px}
-    .success-header h1{font-size:26px}
     .success-body h2{font-size:20px}
     .email-box{padding:16px}
   }
@@ -190,12 +184,16 @@
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none !important;transition:none !important}
   }
+  /* Sonello brand lockup (brand Rule #14 - supplied SVG file, never redrawn) */
+  .brand-lockup{display:block;height:30px;width:auto;min-width:72px;flex:none;object-fit:contain}
+  @media(max-width:600px){.brand-lockup{height:26px}}
+  .nav-logo::before{content:none}
 </style>
 </head>
 <body>
 
 <nav>
-  <a href="index.html" class="nav-logo">Sonello<span>.</span></a>
+  <a href="index.html" class="nav-logo"><img src="/assets/brand/logo-white.svg" alt="Sonello" class="brand-lockup" width="124" height="30" /></a>
   <a href="index.html" class="nav-back">← Back to home</a>
 </nav>
 
@@ -214,7 +212,7 @@
         <div class="email-icon">📬</div>
         <div class="email-text">
           <strong>Check your inbox</strong><br/>
-          <span id="email-label">Look for an email from <strong>Auzora</strong> with the subject "Payment Confirmed — Complete Your Auzora Setup."</span>
+          <span id="email-label">Look for an email from <strong>Sonello</strong> with the subject "Payment Confirmed — Complete Your Sonello Setup."</span>
           <div id="email-display" class="email-loading">Loading your email address…</div>
         </div>
       </div>
@@ -250,7 +248,7 @@
       </div>
 
       <div class="spam-note">
-        Didn't get the email within 5 minutes? Check your spam folder, then contact us at <a href="mailto:support@auzora.io">support@auzora.io</a>.
+        Didn't get the email within 5 minutes? Check your spam folder, then contact us at <a href="mailto:support@sonello.ai">support@sonello.ai</a>.
       </div>
     </div>
   </div>
