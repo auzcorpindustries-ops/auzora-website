@@ -602,6 +602,16 @@
   .brand-lockup{display:block;height:30px;width:auto;min-width:72px;flex:none;object-fit:contain}
   @media(max-width:600px){.brand-lockup{height:26px}}
   .sn-footer-logo .brand-lockup{display:block}
+
+  /* ── client portal ────────────────────────────────────────── */
+  .sn-portal img{display:block;height:auto}
+  .sn-portal-a{background:var(--ground)}
+  .sn-portal-a .sn-portal-stage{display:grid;grid-template-columns:minmax(0,3.9fr) minmax(0,1fr) minmax(0,1fr);gap:0 22px;align-items:end;margin-top:52px}
+  .sn-portal-a .sn-portal-stage img{width:100%}
+  @media (max-width:768px){
+    .sn-portal-a .sn-portal-stage{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 14px;margin-top:36px}
+    .sn-portal-a .sn-portal-desk{grid-column:1/-1}
+  }
 </style>
 </head>
 <body>
@@ -725,6 +735,20 @@
       <audio data-voice-audio="bobby" preload="auto" src="/assets/audio/jordan-preview.mp3" hidden></audio>
       <audio data-voice-audio="tiffany" preload="auto" src="https://storage.googleapis.com/eleven-public-prod/database/workspace/1da06ea679a54975ad96a2221fe6530d/voices/6aDn1KB0hjpdcocrUkmq/rpx5WDhu18UBjesNKE8S.mp3" hidden></audio>
       <audio data-voice-audio="josh" preload="auto" src="https://storage.googleapis.com/eleven-public-prod/database/workspace/110a0b43b87c4dc3a74adc986d39917c/voices/ZoiZ8fuDWInAcwPXaVeq/9EwzECjtvTDxjoH3F7fg.mp3" hidden></audio>
+    </div>
+  </section>
+
+  <!-- CLIENT PORTAL -->
+  <section id="portal" class="sn-section sn-portal sn-portal-a">
+    <div class="sn-section-inner">
+      <div class="sn-kicker">Client portal</div>
+      <h2 class="sn-h2">See it all in your client portal.</h2>
+      <p class="sn-section-lead">Calls, leads and appointments, on your computer or your phone.</p>
+      <div class="sn-portal-stage">
+        <img class="sn-portal-desk" src="/assets/portal/monitor.webp" alt="The Sonello client portal dashboard on a desktop monitor, showing calls answered, voice minutes, messages and leads" width="1872" height="1406" loading="lazy" />
+        <img class="sn-portal-phone p1" src="/assets/portal/phone-dashboard.webp" alt="The Sonello mobile app dashboard on a phone, showing calls answered and voice minutes" width="640" height="1212" loading="lazy" />
+        <img class="sn-portal-phone p2" src="/assets/portal/phone-schedule.webp" alt="The Sonello mobile app schedule on a phone, showing booked appointments" width="640" height="1212" loading="lazy" />
+      </div>
     </div>
   </section>
 
