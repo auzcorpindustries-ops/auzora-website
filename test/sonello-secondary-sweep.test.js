@@ -59,8 +59,9 @@ describe('Sonello RB-4: secondary pages brand sweep', () => {
     expect(html).toContain('sent to <strong>Sonello</strong> at:');
     // Dec 2026 rebrand sweep: sender + subject renamed Auzora -> Sonello.
     expect(html).toContain('Look for an email from <strong>Sonello</strong>');
-    expect(html).toContain('Payment Confirmed — Complete Your Sonello Setup');
-    expect(html).toContain('support@sonello.ai');
+    expect(html).toContain('Payment received. Set up your line.');
+    expect(html).toContain('support@sonello.io');
+    expect(html).not.toMatch(/3 minutes|Complete My Setup/);
     // Zero capitalized brand words remain on the page.
     expect(brandMatches(html)).toEqual([]);
     // KEEP LIST: API-base hosts unchanged.
