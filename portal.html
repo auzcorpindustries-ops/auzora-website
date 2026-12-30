@@ -11900,7 +11900,14 @@ async function loadAccount() {
     updatePhotoPreview();
 
     // Security
+    // The session record is sanitized (sanitizeClient strips access_code), so
+    // this load always resets acAccessCode to ''. Reset the lazy-fetch gate
+    // with it: visibilitychange re-runs showPage('account') -> loadAccount()
+    // when the user returns to the tab, and without this reset the next Show
+    // skipped the re-fetch and rendered the 'Unavailable' fallback
+    // (ticket zeus_1798652709309_8cc2950c).
     acAccessCode = portalClient.access_code || '';
+    acAccessCodeFetched = false;
     document.getElementById('ac-access-code').textContent = '••••••••';
     acAccessCodeVisible = false;
     document.getElementById('ac-toggle-btn').textContent = 'Show';
