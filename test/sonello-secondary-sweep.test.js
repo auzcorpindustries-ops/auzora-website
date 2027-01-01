@@ -10,14 +10,19 @@
 //   - docs page slugs containing 'atlas' (shared links: /docs/using-your-
 //     atlas-phone-number/, /docs/forwarding-personal-phone-to-atlas/) and the
 //     lowercase `const slug` values that drive the /docs-md/<slug>.md fetch;
-//   - mailbox addresses (@auzora.io: support@, hello@, ahoward@) — no
-//     @sonello mailboxes provisioned yet (audit P1-8/P3-5; RB-3 precedent);
-//   - payment-success.html line 167 quotes the LIVE email sender + subject
-//     still sent by atlas-ai src/services/email.js (From 'Auzora
-//     <noreply@auzora.io>', subject 'Payment Confirmed — Complete Your Auzora
-//     Setup') — the page copy must keep matching reality until the Phase 3
-//     email flip (P3-1/P3-3), so its two capitalized 'Auzora' occurrences are
-//     intentional and asserted here;
+//   - FUNCTIONAL @auzora.io identities only (contact mailboxes are RETIRED as
+//     of ticket zeus_1798763456677_866400e9: @sonello.io mailboxes are now
+//     provisioned and user-visible contact/CTA addresses read
+//     support@sonello.io). Remaining keep-listed: automation@auzora.io
+//     (portal.html Outlook calendar display + Copy — live atlas-ai
+//     OUTLOOK_AUTOMATION_EMAIL identity; swapping it without provisioning that
+//     mailbox breaks setup truth) and ahoward@auzora.io in
+//     docs-md/google-calendar-setup.md (the real Google account users must
+//     share their calendar with — setup truth, not contact copy);
+//   - payment-success.html email copy must match the LIVE sender: atlas-ai
+//     src/services/email.js now sends From 'Sonello <noreply@sonello.io>'
+//     (flipped in the Dec rebrand PRs) — the page copy asserts Sonello
+//     accordingly;
 //   - internal hosts (atlas.6845165.xyz / atlas-staging.6845165.xyz API bases).
 
 const fs = require('fs');
@@ -145,9 +150,10 @@ describe('Sonello RB-4: secondary pages brand sweep', () => {
     for (const f of sources) {
       const md = read(f);
       expect(brandMatches(md)).toEqual([]);
-      // Mailboxes keep their auzora.io addresses (no @sonello mailboxes yet).
+      // Support mailboxes now read support@sonello.io (@sonello mailboxes
+      // provisioned; ticket zeus_1798763456677_866400e9).
       if (f === 'docs-md/account-tiers.md' || f === 'docs-md/outbound-sms-and-callbacks.md') {
-        expect(md).toContain('support@auzora.io');
+        expect(md).toContain('support@sonello.io');
       }
     }
     // Portal links point at the live primary domain (RB-1 canonical target).
@@ -160,7 +166,7 @@ describe('Sonello RB-4: secondary pages brand sweep', () => {
     const html = read('docs/portal-config-guide.html');
     expect(html).toContain('Sonello Configuration Docs');
     expect(html).toContain('dials your Sonello number');
-    expect(html).toContain('support@auzora.io');
+    expect(html).toContain('support@sonello.io');
     expect(brandMatches(html)).toEqual([]);
   });
 

@@ -103,7 +103,7 @@ describe('CV-3: the Custom Voice section exists inside Tone & Style', () => {
     expect(section).toContain('$49/mo add-on');
     expect(section).toContain('Bring your own custom voice');
     expect(section).not.toContain('Bring your own ElevenLabs voice');
-    expect(section).toContain('mailto:ahoward@auzora.io');
+    expect(section).toContain('mailto:support@sonello.io');
   });
 
   test('no Test-voice control remains (CVX-3 — the server route was removed)', () => {
@@ -159,7 +159,7 @@ describe('CV-3: entitlement gate (stored field voice_addon_elevenlabs — NOT re
   test('the locked hint carries the $49/mo copy + upgrade CTA (Call-a-Lead pattern)', () => {
     const section = cvSectionHtml();
     expect(section).toContain('$49/mo add-on');
-    expect(section).toContain('mailto:ahoward@auzora.io');
+    expect(section).toContain('mailto:support@sonello.io');
   });
 
   test('the gate re-applies on entitlements fetch AND on session-cache restore', () => {
