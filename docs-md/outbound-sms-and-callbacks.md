@@ -90,4 +90,4 @@ Leads who say "stop calling" or "don't call" are opted out automatically.
 
 ## Need help?
 
-Contact [support@auzora.io](mailto:support@auzora.io) for configuration changes, enabling auto-callback, or any questions.
+Contact [support@sonello.io](mailto:support@sonello.io) for configuration changes, enabling auto-callback, or any questions.
