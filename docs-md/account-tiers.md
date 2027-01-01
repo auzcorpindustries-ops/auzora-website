@@ -194,4 +194,4 @@ If you exceed your voice minute or SMS cap for your tier, additional usage will 
 
 ## Need help?
 
-Not sure which tier is right for your business? Call our AI receptionist at **(469) 306-9784** and she'll help you find the answers, or reach us at [support@auzora.io](mailto:support@auzora.io).
+Not sure which tier is right for your business? Call our AI receptionist at **(469) 306-9784** and she'll help you find the answers, or reach us at [support@sonello.io](mailto:support@sonello.io).

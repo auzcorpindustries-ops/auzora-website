@@ -109,5 +109,5 @@ Holiday events are automatically marked **Busy** — Sonello will treat those da
 
 If you get stuck, reach out:
 
-- Email: [support@auzora.io](mailto:support@auzora.io)
+- Email: [support@sonello.io](mailto:support@sonello.io)
 - Or use the chat on [sonello.ai](https://sonello.ai)
