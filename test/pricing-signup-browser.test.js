@@ -5,7 +5,7 @@
 //
 // WHY THIS FILE EXISTS
 // SIGNUP-BUNDLE (34e47f5) turned the three plan CTAs from Stripe Payment-Link
-// anchors into <button id="sn-plan-cta-<plan>"> that mint a Checkout Session
+// anchors into <button id="az-plan-cta-<plan>"> that mint a Checkout Session
 // server-side, deleted the standalone "Add SMS" purchase button, and made each
 // card's SMS row a BUNDLE dropdown that feeds the CTA (updateSmsTotal). The
 // only in-repo coverage was test/stripe-links.test.js, which string-matches
@@ -268,7 +268,7 @@ describeBrowser('landing signup CTA (money path) — browser-level smoke', () =>
 
   async function loadPricing(page) {
     await page.goto(baseUrl + '/index.html', { waitUntil: 'domcontentloaded' });
-    await waitFor(async () => page.evaluate(() => !!document.getElementById('sn-plan-cta-basic')));
+    await waitFor(async () => page.evaluate(() => !!document.getElementById('az-plan-cta-basic')));
   }
 
   function totalText(page, plan) {
@@ -279,7 +279,7 @@ describeBrowser('landing signup CTA (money path) — browser-level smoke', () =>
     return page.evaluate((p) => {
       const card = document.querySelector('.sn-pricing-card[data-plan="' + p + '"]');
       const row = document.querySelector('.sn-card-sms[data-sms-row="' + p + '"]');
-      const cta = document.getElementById('sn-plan-cta-' + p);
+      const cta = document.getElementById('az-plan-cta-' + p);
       const sel = card.querySelector('.sn-plan-select');
       return {
         ariaSelected: card.getAttribute('aria-selected'),
@@ -370,7 +370,7 @@ describeBrowser('landing signup CTA (money path) — browser-level smoke', () =>
         await loadPricing(page);
 
         // (a) The gate is real: an UNSELECTED plan's CTA mints nothing.
-        await page.evaluate(() => document.getElementById('sn-plan-cta-enterprise').click());
+        await page.evaluate(() => document.getElementById('az-plan-cta-enterprise').click());
         await new Promise(r => setTimeout(r, 250));
         expect(api.signupPosts().length).toBe(0);
 
@@ -380,7 +380,7 @@ describeBrowser('landing signup CTA (money path) — browser-level smoke', () =>
         await page.selectOption('#sn-sms-select-standard', { value: 'sms_10000' });
         await waitFor(async () => (await totalText(page, 'standard')) === '$499 plan + $100 SMS = $599/mo');
 
-        await page.click('#sn-plan-cta-standard');
+        await page.click('#az-plan-cta-standard');
         await waitFor(() => api.signupPosts().length === 1);
 
         const post = api.signupPosts()[0];
@@ -411,7 +411,7 @@ describeBrowser('landing signup CTA (money path) — browser-level smoke', () =>
       await page.selectOption('#sn-sms-select-enterprise', { value: '' });
       expect(await totalText(page, 'enterprise')).toBe('$899/mo — no SMS add-on');
 
-      await page.click('#sn-plan-cta-enterprise');
+      await page.click('#az-plan-cta-enterprise');
       await waitFor(() => api.signupPosts().length === 1);
 
       const post = api.signupPosts()[0];
@@ -432,7 +432,7 @@ describeBrowser('landing signup CTA (money path) — browser-level smoke', () =>
       await page.selectOption('#sn-sms-select-basic', { value: 'sms_5000' });
       await waitFor(async () => (await totalText(page, 'basic')) === '$299 plan + $50 SMS = $349/mo');
 
-      await page.click('#sn-plan-cta-basic');
+      await page.click('#az-plan-cta-basic');
       await page.waitForURL(CHECKOUT_RETURN_URL, { timeout: 20000 });
 
       // The browser really left the landing page for the minted session url.
@@ -456,7 +456,7 @@ describeBrowser('landing signup CTA (money path) — browser-level smoke', () =>
       await waitFor(async () => (await cardState(page, 'standard')).ariaSelected === 'true');
       const urlBefore = page.url();
 
-      await page.click('#sn-plan-cta-standard');
+      await page.click('#az-plan-cta-standard');
       await waitFor(() => api.signupPosts().length === 1);
       await waitFor(async () => page.evaluate(() =>
         document.getElementById('sn-sms-error-standard').hidden === false));
@@ -492,7 +492,7 @@ describeBrowser('landing signup CTA (money path) — browser-level smoke', () =>
       await waitFor(async () => (await cardState(page, 'basic')).ariaSelected === 'true');
       const urlBefore = page.url();
 
-      await page.click('#sn-plan-cta-basic');
+      await page.click('#az-plan-cta-basic');
       await waitFor(() => api.signupPosts().length === 1);
       await waitFor(async () => page.evaluate(() =>
         document.getElementById('sn-sms-error-basic').hidden === false));
