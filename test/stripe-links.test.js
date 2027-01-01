@@ -70,9 +70,9 @@ describe('index.html pricing section structure (PRICING-4 rebuild)', () => {
     expect(cardsBlock).not.toContain('sn-pricing-features');
     // SIGNUP-BUNDLE: the plan CTA is a button (it mints a composed session
     // through the API) — the retired Payment-Link hrefs are gone entirely.
-    const ctas = [...cardsBlock.matchAll(/<button type="button" id="sn-plan-cta-(basic|standard|enterprise)" class="sn-pricing-btn starter" data-plan="\1">/g)];
+    const ctas = [...cardsBlock.matchAll(/<button type="button" id="az-plan-cta-(basic|standard|enterprise)" class="sn-pricing-btn starter" data-plan="\1">/g)];
     expect(ctas.map((m) => m[1])).toEqual(PLAN_KEYS);
-    expect(cardsBlock).not.toMatch(/id="sn-plan-cta-[a-z]+"[^>]*href=/);
+    expect(cardsBlock).not.toMatch(/id="az-plan-cta-[a-z]+"[^>]*href=/);
     const prices = [...cardsBlock.matchAll(/<span class="price">(\$299|\$499|\$899)<\/span><span class="period">\/ month<\/span>/g)].map((m) => m[1]);
     expect(prices).toEqual(['$299', '$499', '$899']);
     const minutes = [...cardsBlock.matchAll(/(2,500|5,000|10,000) voice minutes included · Cancel anytime/g)].map((m) => m[1]);
