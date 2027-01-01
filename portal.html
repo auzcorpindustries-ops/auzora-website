@@ -1528,7 +1528,7 @@ body { font-feature-settings: 'tnum' 1; -webkit-font-smoothing: antialiased; }
         Sign in with Google
       </a>
       <a href="#" class="google-signup-link" onclick="googleSignUp(event)">New to Sonello? Sign up with Google →</a>
-      <div class="login-hint">Need access? Contact <a href="mailto:support@auzora.io">support@auzora.io</a></div>
+      <div class="login-hint">Need access? Contact <a href="mailto:support@sonello.io">support@sonello.io</a></div>
 <!-- TODO(sonello): repoint after P1-8 mailboxes provisioned -->
     </div>
   </div>
@@ -2072,7 +2072,7 @@ body { font-feature-settings: 'tnum' 1; -webkit-font-smoothing: antialiased; }
                 <div id="s-cv-locked" style="display:none;text-align:center;padding:14px 10px;">
                   <div style="font-size:13.5px;color:var(--text);font-weight:600;margin-bottom:6px;">Custom voices are a $49/mo add-on</div>
                   <div style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">Bring your own custom voice and your AI agent will answer every call with it — configured here once an operator provisions your account.</div>
-                  <a href="mailto:ahoward@auzora.io?subject=Custom%20Voice%20add-on%20inquiry" style="display:inline-block;background:var(--grad);color:var(--btn-text);font-size:13px;font-weight:600;padding:8px 20px;border-radius:10px;text-decoration:none;">Ask about Custom Voice</a>
+                  <a href="mailto:support@sonello.io?subject=Custom%20Voice%20add-on%20inquiry" style="display:inline-block;background:var(--grad);color:var(--btn-text);font-size:13px;font-weight:600;padding:8px 20px;border-radius:10px;text-decoration:none;">Ask about Custom Voice</a>
                 </div>
               </div>
             </div>
@@ -2568,8 +2568,8 @@ body { font-feature-settings: 'tnum' 1; -webkit-font-smoothing: antialiased; }
                 <div style="font-size:13px;font-weight:600;margin-bottom:4px;">Share your Google Calendar with our team</div>
                 <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">Open Google Calendar → Settings → select your calendar → Share with specific people</div>
                 <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:13px;font-family:monospace;display:flex;align-items:center;justify-content:space-between;">
-                  <span id="sa-email-display">ahoward@auzora.io</span>
-                  <button onclick="copyText('ahoward@auzora.io')" style="background:var(--accent);border:none;border-radius:6px;padding:4px 10px;color:#fff;font-size:11px;cursor:pointer;">Copy</button>
+                  <span id="sa-email-display">support@sonello.io</span>
+                  <button onclick="copyText('support@sonello.io')" style="background:var(--accent);border:none;border-radius:6px;padding:4px 10px;color:#fff;font-size:11px;cursor:pointer;">Copy</button>
 <!-- TODO(sonello): repoint after P1-8 mailboxes provisioned -->
                 </div>
                 <div style="font-size:11px;color:var(--muted);margin-top:6px;">Set permission to <strong>Make changes to events</strong> (Editor)</div>
@@ -3022,7 +3022,7 @@ body { font-feature-settings: 'tnum' 1; -webkit-font-smoothing: antialiased; }
         <div style="text-align:center;padding:32px 16px;">
           <div style="font-size:15px;color:var(--text);font-weight:600;margin-bottom:8px;">Manual outbound calls aren't included in your plan</div>
           <div style="font-size:13px;color:var(--muted);margin-bottom:20px;">Upgrade to have your AI agent dial leads directly from the portal — including booking appointments during the call.</div>
-          <a href="mailto:ahoward@auzora.io?subject=Upgrade%20inquiry" style="display:inline-block;background:var(--grad);color:var(--btn-text);font-size:14px;font-weight:600;padding:10px 24px;border-radius:10px;text-decoration:none;">Ask about upgrading</a>
+          <a href="mailto:support@sonello.io?subject=Upgrade%20inquiry" style="display:inline-block;background:var(--grad);color:var(--btn-text);font-size:14px;font-weight:600;padding:10px 24px;border-radius:10px;text-decoration:none;">Ask about upgrading</a>
 <!-- TODO(sonello): repoint after P1-8 mailboxes provisioned -->
         </div>
       </div>
@@ -11900,7 +11900,14 @@ async function loadAccount() {
     updatePhotoPreview();
 
     // Security
+    // The session record is sanitized (sanitizeClient strips access_code), so
+    // this load always resets acAccessCode to ''. Reset the lazy-fetch gate
+    // with it: visibilitychange re-runs showPage('account') -> loadAccount()
+    // when the user returns to the tab, and without this reset the next Show
+    // skipped the re-fetch and rendered the 'Unavailable' fallback
+    // (ticket zeus_1798652709309_8cc2950c).
     acAccessCode = portalClient.access_code || '';
+    acAccessCodeFetched = false;
     document.getElementById('ac-access-code').textContent = '••••••••';
     acAccessCodeVisible = false;
     document.getElementById('ac-toggle-btn').textContent = 'Show';
@@ -12286,7 +12293,7 @@ async function loadDocs() {
       </ol>
       <hr style="margin:24px 0;border:none;border-top:1px solid var(--border);">
       <h2>Need Help?</h2>
-      <p>Contact <a href="mailto:support@auzora.io" style="color:var(--accent);">support@auzora.io</a> for configuration changes or questions.</p>
+      <p>Contact <a href="mailto:support@sonello.io" style="color:var(--accent);">support@sonello.io</a> for configuration changes or questions.</p>
 <!-- TODO(sonello): repoint after P1-8 mailboxes provisioned -->
     `;
   }
