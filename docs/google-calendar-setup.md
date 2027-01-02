@@ -65,4 +65,4 @@ You can also click **🧪 Send Test Event** in the portal to create a test event
 
 ## Need help?
 
-Contact us at [sonello.ai/#contact](https://sonello.ai/#contact) and we will help you verify the setup.
+Contact us at [sonello.io/#contact](https://sonello.io/#contact) and we will help you verify the setup.

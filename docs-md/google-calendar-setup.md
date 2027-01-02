@@ -37,7 +37,7 @@ Sonello writes appointments to your calendar using a Google Workspace service ac
 2. Copy the **Calendar ID**. It looks like one of these:
    - Your primary calendar: `yourname@gmail.com`
    - A secondary calendar: `abc123xyz@group.calendar.google.com`
-3. Paste this ID into the **Google Calendar ID** field in your [Sonello portal](https://sonello.ai/portal).
+3. Paste this ID into the **Google Calendar ID** field in your [Sonello portal](https://sonello.io/portal).
 
 ## Step 3 — Set your working hours
 
@@ -89,7 +89,7 @@ Holiday events are automatically marked **Busy** — Sonello will treat those da
 
 ## Step 6 — Verify the connection
 
-1. Log in to your [Sonello portal](https://sonello.ai/portal).
+1. Log in to your [Sonello portal](https://sonello.io/portal).
 2. Go to **Settings** → **Google Calendar**.
 3. Click **Verify Connection**. You should see a green checkmark.
 4. Make a test booking by calling your Sonello number.
@@ -110,4 +110,4 @@ Holiday events are automatically marked **Busy** — Sonello will treat those da
 If you get stuck, reach out:
 
 - Email: [support@sonello.io](mailto:support@sonello.io)
-- Or use the chat on [sonello.ai](https://sonello.ai)
+- Or use the chat on [sonello.io](https://sonello.io)
