@@ -59,7 +59,7 @@ describe('Sonello RB-4: secondary pages brand sweep', () => {
     const html = read('payment-success.html');
     expect(html).toContain('<title>Payment Confirmed — Sonello</title>');
     expect(html).toContain('class="nav-logo"><img src="/assets/brand/logo-white.svg" alt="Sonello"');
-    expect(html).toContain('Back to sonello.ai');
+    expect(html).toContain('Back to sonello.io');
     expect(html).toContain('attached to <strong>Sonello</strong> account:');
     expect(html).toContain('sent to <strong>Sonello</strong> at:');
     // Dec 2026 rebrand sweep: sender + subject renamed Auzora -> Sonello.
@@ -74,13 +74,13 @@ describe('Sonello RB-4: secondary pages brand sweep', () => {
     expect(html).toContain('atlas.6845165.xyz');
   });
 
-  test('contact.html title + logo + lead source are Sonello; hello@ mailbox kept', () => {
+  test('contact.html title + logo + lead source are Sonello; support@ fallback (hello@sonello.ai retired in the domain cutover)', () => {
     const html = read('contact.html');
     expect(html).toContain('<title>Get a Free Automation Audit · Sonello</title>');
     expect(html).toContain('/assets/brand/logo-black.svg');
     expect(html).toContain('alt="Sonello"');
     expect(html).toContain("'Sonello Website'");
-    expect(html).toContain('hello@sonello.ai');
+    expect(html).toContain('support@sonello.io');
     expect(brandMatches(html)).toEqual([]);
     // KEEP LIST: webhook host untouched.
     expect(html).toContain('automation.6845165.xyz');
@@ -158,7 +158,7 @@ describe('Sonello RB-4: secondary pages brand sweep', () => {
     }
     // Portal links point at the live primary domain (RB-1 canonical target).
     const gcal = read('docs-md/google-calendar-setup.md');
-    expect(gcal).toContain('https://sonello.ai/portal');
+    expect(gcal).toContain('https://sonello.io/portal');
     expect(gcal).toContain('ahoward@auzora.io');
   });
 

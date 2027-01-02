@@ -1,3 +1,11 @@
+# ── Domain cutover: sonello.ai -> sonello.io (301, forced, host-scoped) ──
+# Absolute-URL "from" makes Netlify match the HOST, so sonello.io requests
+# never match (no redirect loop); "!" forces these ahead of file resolution.
+# Placed FIRST: _redirects rules process before netlify.toml and before the
+# path rules below, so even /portal or /checkout on the old domain bounce.
+https://sonello.ai/*     https://sonello.io/:splat  301!
+https://www.sonello.ai/* https://sonello.io/:splat  301!
+
 /redesign-v2 /redesign-v2/index.html 200
 /redesign-v2/ /redesign-v2/index.html 200
 /redesign-light /redesign-light/index.html 200
